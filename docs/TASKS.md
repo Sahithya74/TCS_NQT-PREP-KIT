@@ -8,6 +8,7 @@
 - [x] JWT auth (signup, login, me, profile update, forgot-password stub), guest/student/admin guards
 - [x] Full syllabus content (7 subjects, ~150 topics)
 - [x] Content API: subjects, topics, lessons, lesson progress
+- [x] Database migrated and seeded; API smoke-tested end to end
 - [ ] Client scaffold (Vite, React, TS, Tailwind, Router, Zustand)
 - [ ] Design system (lavender/violet, light + dark), layout, sidebar + mobile bottom nav
 - [ ] Landing, auth pages, dashboard, subject cards, subject & topic pages
