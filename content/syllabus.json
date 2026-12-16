@@ -71,6 +71,15 @@
       ]
     },
     {
+      "slug": "programming-logic", "title": "Programming Logic", "section": "foundation", "icon": "workflow",
+      "description": "Read code like a computer: trace pseudocode, loops, recursion and operators to predict the exact output.",
+      "topics": [
+        ["Pseudocode Basics", "b", 10], ["Tracing Loops", "b", 12], ["Nested Loops and Patterns", "i", 12], ["Conditional Logic", "b", 10],
+        ["Operator Precedence", "i", 10], ["Bitwise Operators", "i", 12], ["Function Calls and Scope", "i", 12], ["Recursion Tracing", "a", 15],
+        ["Array Index Logic", "i", 10], ["Output Prediction Drills", "a", 15]
+      ]
+    },
+    {
       "slug": "dsa", "title": "Data Structures and Algorithms", "section": "coding", "icon": "network",
       "description": "The structures and patterns behind coding questions, from arrays and stacks to DP and graphs.",
       "topics": [
