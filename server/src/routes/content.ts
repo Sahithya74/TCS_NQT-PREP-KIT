@@ -84,9 +84,9 @@ r.post('/lessons/:id/progress', requireAuth, ah(async (req, res) => {
     [uid, id, body.lastScene, body.completed ? 1 : 0, body.secondsSpent]);
   const newlyDone = body.completed && !prev?.completed ? 1 : 0;
   await pool.query(`
-    INSERT INTO student_analytics (user_id, day, minutes_spent, lessons_done) VALUES (?, CURDATE(), ?, ?)
-    ON DUPLICATE KEY UPDATE minutes_spent=minutes_spent+VALUES(minutes_spent), lessons_done=lessons_done+VALUES(lessons_done)`,
-    [uid, Math.round(body.secondsSpent / 60), newlyDone]);
+    INSERT INTO student_analytics (user_id, day, seconds_spent, lessons_done) VALUES (?, CURDATE(), ?, ?)
+    ON DUPLICATE KEY UPDATE seconds_spent=seconds_spent+VALUES(seconds_spent), lessons_done=lessons_done+VALUES(lessons_done)`,
+    [uid, body.secondsSpent, newlyDone]);
   res.json({ ok: true });
 }));
 

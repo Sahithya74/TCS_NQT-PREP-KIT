@@ -25,7 +25,7 @@ r.get('/me/summary', requireAuth, ah(async (req, res) => {
       (SELECT COUNT(*) FROM lessons) AS totalLessons,
       (SELECT COUNT(*) FROM question_attempts WHERE user_id=?) AS questionsAttempted,
       (SELECT COALESCE(SUM(is_correct),0) FROM question_attempts WHERE user_id=?) AS correct,
-      (SELECT COALESCE(minutes_spent,0) FROM student_analytics WHERE user_id=? AND day=CURDATE()) AS todayMinutes,
+      (SELECT FLOOR(COALESCE(SUM(seconds_spent),0) / 60) FROM student_analytics WHERE user_id=? AND day=CURDATE()) AS todayMinutes,
       (SELECT daily_goal_minutes FROM users WHERE id=?) AS dailyGoal`, [uid, uid, uid, uid, uid]);
 
   const [days] = await pool.query<RowDataPacket[]>(
