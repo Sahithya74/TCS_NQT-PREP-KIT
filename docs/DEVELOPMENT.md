@@ -16,6 +16,20 @@ docs/      TASKS.md, DEVELOPMENT.md, API.md
 - Node.js 20+
 - MySQL 8 running locally (MySQL Community Server or XAMPP)
 
+## Local database (this machine)
+The project uses its own MySQL 8.0 instance, run as a normal user process, so no admin rights are needed.
+- Config: `%LOCALAPPDATA%
+qt-prepversemy.ini`
+- Data: `%LOCALAPPDATA%
+qt-prepversemysql-data` (kept outside OneDrive on purpose)
+- Root password: `%LOCALAPPDATA%
+qt-prepverseoot-password.txt`
+- The app connects as `nqt_app`, which only has rights on `nqt_prepverse`. Credentials are in `server/.env`.
+
+Start it with `cd server && npm run db:start` and keep that terminal open.
+
+The local `nqt_app` user uses `mysql_native_password`, because the default `caching_sha2_password` requires TLS or RSA key retrieval for the Node driver. For a hosted database, use TLS instead.
+
 ## First run
 ```bash
 cp .env.example server/.env     # then set DB_PASSWORD and a long JWT_SECRET
