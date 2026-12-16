@@ -1,0 +1,5 @@
+import type { HTMLAttributes } from 'react'
+
+export function Card({ className = '', ...p }: HTMLAttributes<HTMLDivElement>) {
+  return <div className={`rounded-2xl border border-border bg-surface shadow-card ${className}`} {...p} />
+}
