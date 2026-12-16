@@ -10,6 +10,7 @@ import bcrypt from 'bcryptjs';
 import type { ResultSetHeader, RowDataPacket } from 'mysql2';
 import { pool } from './pool.js';
 import { slugify } from '../lib/slug.js';
+import { lessonSchema } from '../lib/lessonSchema.js';
 
 const root = path.resolve('../content');
 const readJson = (p: string) => JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -53,7 +54,12 @@ const tid = (subject: string, topic: string) => {
 async function seedLessons() {
   const files = jsonFiles(path.join(root, 'lessons'));
   for (const f of files) {
-    const l = readJson(f);
+    const parsed = lessonSchema.safeParse(readJson(f));
+    if (!parsed.success) {
+      const i = parsed.error.issues[0];
+      throw new Error(`${path.basename(f)}: ${i.path.join('.')} ${i.message}`);
+    }
+    const l = parsed.data;
     const topic = tid(l.subject, l.topic);
     await pool.query(
       `INSERT INTO lessons (topic_id, title, summary, duration_sec, video_url) VALUES (?,?,?,?,?)
@@ -62,10 +68,10 @@ async function seedLessons() {
     const [[{ id }]] = await pool.query<RowDataPacket[]>('SELECT id FROM lessons WHERE topic_id=?', [topic]);
     await pool.query('DELETE FROM lesson_scenes WHERE lesson_id=?', [id]);
     for (const [i, sc] of l.scenes.entries()) {
-      const { type, narration, caption, audioUrl, ...payload } = sc;
+      const { type, narration, ...payload } = sc;
       await pool.query(
-        'INSERT INTO lesson_scenes (lesson_id, position, type, narration, caption, audio_url, payload) VALUES (?,?,?,?,?,?,?)',
-        [id, i, type, narration, caption ?? null, audioUrl ?? null, JSON.stringify(payload)]);
+        'INSERT INTO lesson_scenes (lesson_id, position, type, narration, payload) VALUES (?,?,?,?,?)',
+        [id, i, type, narration.join('\n'), JSON.stringify(payload)]);
     }
   }
   console.log(`lessons: ${files.length}`);

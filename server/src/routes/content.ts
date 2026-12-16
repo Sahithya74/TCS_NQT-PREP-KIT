@@ -60,13 +60,13 @@ r.get('/lessons/:id', ah(async (req, res) => {
     FROM lessons l JOIN topics t ON t.id = l.topic_id JOIN subjects s ON s.id = t.subject_id WHERE l.id = ?`, [id]);
   if (!lesson) throw new HttpError(404, 'Lesson not found');
   const [scenes] = await pool.query<RowDataPacket[]>(
-    'SELECT position, type, narration, caption, audio_url AS audioUrl, payload FROM lesson_scenes WHERE lesson_id=? ORDER BY position', [id]);
+    'SELECT position, type, narration, payload FROM lesson_scenes WHERE lesson_id=? ORDER BY position', [id]);
   let progress = null;
   if (req.user) {
     const [[p]] = await pool.query<RowDataPacket[]>('SELECT last_scene AS lastScene, completed FROM lesson_progress WHERE user_id=? AND lesson_id=?', [req.user.id, id]);
     progress = p ? { lastScene: p.lastScene, completed: !!p.completed } : null;
   }
-  res.json({ lesson: { ...lesson, scenes: scenes.map((s) => ({ ...s.payload, type: s.type, narration: s.narration, caption: s.caption, audioUrl: s.audioUrl })) }, progress });
+  res.json({ lesson: { ...lesson, scenes: scenes.map((s) => ({ ...s.payload, type: s.type, narration: String(s.narration).split('\n') })) }, progress });
 }));
 
 r.post('/lessons/:id/progress', requireAuth, ah(async (req, res) => {
