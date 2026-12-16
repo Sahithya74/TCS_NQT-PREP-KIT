@@ -1,0 +1,147 @@
+/**
+ * Loads educational content from /content into MySQL. Idempotent: re-running
+ * updates existing rows (matched by slug) and replaces lesson scenes/questions
+ * for any topic present in the content files.
+ */
+import 'dotenv/config';
+import fs from 'node:fs';
+import path from 'node:path';
+import bcrypt from 'bcryptjs';
+import type { ResultSetHeader, RowDataPacket } from 'mysql2';
+import { pool } from './pool.js';
+import { slugify } from '../lib/slug.js';
+
+const root = path.resolve('../content');
+const readJson = (p: string) => JSON.parse(fs.readFileSync(p, 'utf8'));
+const jsonFiles = (dir: string) =>
+  fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => path.join(dir, f)) : [];
+const LEVEL: Record<string, string> = { b: 'beginner', i: 'intermediate', a: 'advanced' };
+
+const topicId = new Map<string, number>(); // "subject/topic" -> id
+
+async function seedSyllabus() {
+  const { subjects } = readJson(path.join(root, 'syllabus.json'));
+  const notes: Record<string, Record<string, unknown>> = {};
+  for (const f of jsonFiles(path.join(root, 'notes'))) Object.assign(notes, { [path.basename(f, '.json')]: readJson(f) });
+
+  for (const [si, s] of subjects.entries()) {
+    await pool.query(
+      `INSERT INTO subjects (slug, title, section, description, icon, sort_order) VALUES (?,?,?,?,?,?)
+       ON DUPLICATE KEY UPDATE title=VALUES(title), section=VALUES(section), description=VALUES(description), icon=VALUES(icon), sort_order=VALUES(sort_order)`,
+      [s.slug, s.title, s.section, s.description, s.icon, si]);
+    const [[{ id: subjectId }]] = await pool.query<RowDataPacket[]>('SELECT id FROM subjects WHERE slug=?', [s.slug]);
+    for (const [ti, [title, lvl, mins]] of s.topics.entries()) {
+      const slug = slugify(title);
+      const n = notes[s.slug]?.[slug];
+      await pool.query(
+        `INSERT INTO topics (subject_id, slug, title, level, est_minutes, notes, sort_order) VALUES (?,?,?,?,?,?,?)
+         ON DUPLICATE KEY UPDATE title=VALUES(title), level=VALUES(level), est_minutes=VALUES(est_minutes), notes=VALUES(notes), sort_order=VALUES(sort_order)`,
+        [subjectId, slug, title, LEVEL[lvl], mins, n ? JSON.stringify(n) : null, ti]);
+      const [[{ id }]] = await pool.query<RowDataPacket[]>('SELECT id FROM topics WHERE subject_id=? AND slug=?', [subjectId, slug]);
+      topicId.set(`${s.slug}/${slug}`, id);
+    }
+  }
+  console.log(`syllabus: ${subjects.length} subjects, ${topicId.size} topics`);
+}
+
+const tid = (subject: string, topic: string) => {
+  const id = topicId.get(`${subject}/${topic}`);
+  if (!id) throw new Error(`Unknown topic ${subject}/${topic}`);
+  return id;
+};
+
+async function seedLessons() {
+  const files = jsonFiles(path.join(root, 'lessons'));
+  for (const f of files) {
+    const l = readJson(f);
+    const topic = tid(l.subject, l.topic);
+    await pool.query(
+      `INSERT INTO lessons (topic_id, title, summary, duration_sec, video_url) VALUES (?,?,?,?,?)
+       ON DUPLICATE KEY UPDATE title=VALUES(title), summary=VALUES(summary), duration_sec=VALUES(duration_sec), video_url=VALUES(video_url)`,
+      [topic, l.title, l.summary, l.durationSec ?? 150, l.videoUrl ?? null]);
+    const [[{ id }]] = await pool.query<RowDataPacket[]>('SELECT id FROM lessons WHERE topic_id=?', [topic]);
+    await pool.query('DELETE FROM lesson_scenes WHERE lesson_id=?', [id]);
+    for (const [i, sc] of l.scenes.entries()) {
+      const { type, narration, caption, audioUrl, ...payload } = sc;
+      await pool.query(
+        'INSERT INTO lesson_scenes (lesson_id, position, type, narration, caption, audio_url, payload) VALUES (?,?,?,?,?,?,?)',
+        [id, i, type, narration, caption ?? null, audioUrl ?? null, JSON.stringify(payload)]);
+    }
+  }
+  console.log(`lessons: ${files.length}`);
+}
+
+async function seedQuestions() {
+  let count = 0;
+  for (const f of jsonFiles(path.join(root, 'questions'))) {
+    const { subject, topics } = readJson(f);
+    for (const [topicSlug, qs] of Object.entries<any[]>(topics)) {
+      const topic = tid(subject, topicSlug);
+      await pool.query('DELETE FROM questions WHERE topic_id=?', [topic]);
+      for (const q of qs) {
+        const [ins] = await pool.query<ResultSetHeader>(
+          'INSERT INTO questions (topic_id, type, statement, code, correct_answer, explanation, difficulty) VALUES (?,?,?,?,?,?,?)',
+          [topic, q.type ?? 'mcq', q.statement, q.code ?? null, String(q.answer), q.explanation, q.difficulty ?? 'easy']);
+        for (const [i, o] of (q.options ?? []).entries())
+          await pool.query('INSERT INTO question_options (question_id, position, text) VALUES (?,?,?)', [ins.insertId, i, o]);
+        count++;
+      }
+    }
+  }
+  console.log(`questions: ${count}`);
+}
+
+async function seedFlashcards() {
+  const p = path.join(root, 'flashcards.json');
+  if (!fs.existsSync(p)) return;
+  const cards: { category: string; front: string; back: string }[] = readJson(p);
+  await pool.query('DELETE FROM flashcards');
+  for (const c of cards) await pool.query('INSERT INTO flashcards (category, front, back) VALUES (?,?,?)', [c.category, c.front, c.back]);
+  console.log(`flashcards: ${cards.length}`);
+}
+
+async function seedCoding() {
+  const p = path.join(root, 'coding.json');
+  if (!fs.existsSync(p)) return;
+  const probs = readJson(p);
+  for (const c of probs) {
+    await pool.query(
+      `INSERT INTO coding_problems (slug, title, difficulty, tags, description, samples, hints, solution_explanation, starter_code) VALUES (?,?,?,?,?,?,?,?,?)
+       ON DUPLICATE KEY UPDATE title=VALUES(title), difficulty=VALUES(difficulty), tags=VALUES(tags), description=VALUES(description), samples=VALUES(samples), hints=VALUES(hints), solution_explanation=VALUES(solution_explanation), starter_code=VALUES(starter_code)`,
+      [c.slug, c.title, c.difficulty, c.tags.join(','), c.description, JSON.stringify(c.samples), JSON.stringify(c.hints ?? []), c.solution, JSON.stringify(c.starter ?? {})]);
+  }
+  console.log(`coding problems: ${probs.length}`);
+}
+
+async function seedMockTemplate() {
+  const p = path.join(root, 'mock-template.json');
+  if (!fs.existsSync(p)) return;
+  const t = readJson(p);
+  const [rows] = await pool.query<RowDataPacket[]>("SELECT id FROM tests WHERE level='mock' AND title=?", [t.title]);
+  if (rows.length) await pool.query('UPDATE tests SET duration_min=?, config=? WHERE id=?', [t.durationMin, JSON.stringify(t), rows[0].id]);
+  else await pool.query("INSERT INTO tests (title, level, duration_min, config) VALUES (?, 'mock', ?, ?)", [t.title, t.durationMin, JSON.stringify(t)]);
+  console.log('mock template: ok');
+}
+
+async function seedAdmin() {
+  const email = process.env.ADMIN_EMAIL;
+  const password = process.env.ADMIN_PASSWORD;
+  if (!email || !password) return console.log('admin: skipped (set ADMIN_EMAIL and ADMIN_PASSWORD to create one)');
+  const hash = await bcrypt.hash(password, 10);
+  await pool.query(
+    `INSERT INTO users (name, email, password_hash, role_id) VALUES ('Admin', ?, ?, 2)
+     ON DUPLICATE KEY UPDATE role_id=2, password_hash=VALUES(password_hash)`, [email.toLowerCase(), hash]);
+  console.log(`admin: ${email}`);
+}
+
+try {
+  await seedSyllabus();
+  await seedLessons();
+  await seedQuestions();
+  await seedFlashcards();
+  await seedCoding();
+  await seedMockTemplate();
+  await seedAdmin();
+} finally {
+  await pool.end();
+}
