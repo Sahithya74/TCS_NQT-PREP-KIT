@@ -1,0 +1,88 @@
+{
+  "_note": "Recommended preparation coverage. Not a claim that every topic appears in every TCS NQT version. Topic format: [title, level (b|i|a), estimated minutes].",
+  "subjects": [
+    {
+      "slug": "numerical-ability", "title": "Numerical Ability", "section": "foundation", "icon": "calculator",
+      "description": "Core arithmetic for the Foundation section: percentages, ratios, work, speed and the number skills everything else builds on.",
+      "topics": [
+        ["Number System", "b", 15], ["HCF and LCM", "b", 12], ["Simplification", "b", 10], ["Percentages", "b", 15],
+        ["Profit and Loss", "b", 15], ["Ratio and Proportion", "b", 12], ["Averages", "b", 10], ["Simple Interest", "b", 10],
+        ["Compound Interest", "i", 12], ["Time and Work", "i", 15], ["Pipes and Cisterns", "i", 12], ["Time, Speed and Distance", "i", 15],
+        ["Problems on Trains", "i", 12], ["Boats and Streams", "i", 12], ["Mixtures and Alligation", "i", 12], ["Problems on Ages", "b", 10],
+        ["Partnership", "i", 10], ["Permutations and Combinations", "a", 18], ["Probability", "a", 15], ["Statistics", "i", 12],
+        ["Data Interpretation", "i", 15], ["Mensuration", "i", 15], ["Geometry", "a", 15]
+      ]
+    },
+    {
+      "slug": "verbal-ability", "title": "Verbal Ability", "section": "foundation", "icon": "book-open",
+      "description": "Grammar, vocabulary and reading skills, from parts of speech up to comprehension and para jumbles.",
+      "topics": [
+        ["Parts of Speech", "b", 10], ["Tenses", "b", 12], ["Subject-Verb Agreement", "b", 10], ["Articles", "b", 8],
+        ["Prepositions", "b", 8], ["Conjunctions", "b", 8], ["Active and Passive Voice", "i", 10], ["Direct and Indirect Speech", "i", 10],
+        ["Error Spotting", "i", 12], ["Sentence Correction", "i", 12], ["Sentence Completion", "i", 10], ["Synonyms", "b", 8],
+        ["Antonyms", "b", 8], ["Idioms and Phrases", "i", 10], ["One-word Substitution", "i", 8], ["Reading Comprehension", "i", 15],
+        ["Para Jumbles", "a", 12], ["Cloze Test", "i", 10], ["Sentence Arrangement", "a", 10], ["Word Usage", "i", 8],
+        ["Paragraph Completion", "a", 10]
+      ]
+    },
+    {
+      "slug": "reasoning-ability", "title": "Reasoning Ability", "section": "foundation", "icon": "brain",
+      "description": "Series, coding, relations, arrangements and visual reasoning, solved step by step with diagrams.",
+      "topics": [
+        ["Number Series", "b", 12], ["Alphabet Series", "b", 10], ["Alphanumeric Series", "i", 10], ["Coding and Decoding", "b", 12],
+        ["Blood Relations", "b", 12], ["Direction Sense", "b", 10], ["Seating Arrangements", "i", 15], ["Logical Puzzles", "a", 15],
+        ["Syllogisms", "i", 12], ["Analogies", "b", 8], ["Classification", "b", 8], ["Data Sufficiency", "a", 12],
+        ["Statement and Conclusion", "i", 10], ["Statement and Assumption", "i", 10], ["Statement and Argument", "i", 10], ["Decision Making", "a", 10],
+        ["Ranking and Ordering", "b", 10], ["Clocks", "i", 12], ["Calendars", "i", 12], ["Mathematical Operations", "b", 8],
+        ["Non-verbal Reasoning", "i", 10], ["Mirror Images", "b", 8], ["Water Images", "b", 8], ["Paper Folding and Cutting", "i", 10],
+        ["Cubes and Dice", "a", 12], ["Visual-Spatial Reasoning", "a", 12]
+      ]
+    },
+    {
+      "slug": "advanced-quant", "title": "Advanced Quantitative Aptitude", "section": "advanced", "icon": "sigma",
+      "description": "Harder multi-step arithmetic, algebra and data interpretation for the Advanced section.",
+      "topics": [
+        ["Advanced Number System", "a", 18], ["Advanced Percentages", "i", 15], ["Advanced Profit and Loss", "i", 15], ["Ratio and Proportion", "i", 12],
+        ["Advanced Time and Work", "a", 18], ["Pipes and Cisterns", "i", 12], ["Advanced Speed and Distance", "a", 18], ["Mixtures and Alligation", "i", 12],
+        ["Simple and Compound Interest", "i", 15], ["Algebra", "i", 15], ["Linear Equations", "b", 12], ["Quadratic Equations", "i", 15],
+        ["Inequalities", "i", 12], ["Geometry", "a", 18], ["Mensuration", "a", 18], ["Permutations and Combinations", "a", 18],
+        ["Probability", "a", 18], ["Advanced Data Interpretation", "a", 18], ["Caselet DI", "a", 15], ["Statistics", "i", 12]
+      ]
+    },
+    {
+      "slug": "advanced-reasoning", "title": "Advanced Logical Reasoning", "section": "advanced", "icon": "puzzle",
+      "description": "Multi-constraint puzzles and arrangements, solved with a repeatable grid-and-eliminate method.",
+      "topics": [
+        ["Complex Seating Arrangements", "a", 18], ["Circular Arrangements", "i", 15], ["Linear Arrangements", "i", 15], ["Floor-based Puzzles", "a", 15],
+        ["Scheduling Puzzles", "a", 15], ["Matrix Arrangements", "a", 15], ["Advanced Blood Relations", "a", 12], ["Complex Direction Problems", "a", 12],
+        ["Advanced Coding-Decoding", "a", 12], ["Number and Letter Patterns", "i", 12], ["Logical Deductions", "a", 12], ["Advanced Syllogisms", "a", 12],
+        ["Data Sufficiency", "a", 12], ["Constraint-based Puzzles", "a", 18]
+      ]
+    },
+    {
+      "slug": "programming-fundamentals", "title": "Programming Fundamentals", "section": "foundation", "icon": "code",
+      "description": "How programs actually run: variables, loops, arrays, functions and recursion, traced line by line.",
+      "topics": [
+        ["Introduction to Programming", "b", 10], ["Variables", "b", 10], ["Data Types", "b", 10], ["Operators", "b", 10],
+        ["Conditional Statements", "b", 12], ["Loops", "b", 15], ["Arrays", "b", 15], ["Multidimensional Arrays", "i", 12],
+        ["Strings", "i", 12], ["Functions", "i", 12], ["Recursion", "i", 15], ["Pointers", "a", 15],
+        ["Call by Value", "i", 10], ["Call by Reference", "i", 10], ["Output Prediction", "i", 15], ["Debugging", "i", 12],
+        ["Time Complexity", "i", 15], ["Space Complexity", "i", 10]
+      ]
+    },
+    {
+      "slug": "dsa", "title": "Data Structures and Algorithms", "section": "coding", "icon": "network",
+      "description": "The structures and patterns behind coding questions, from arrays and stacks to DP and graphs.",
+      "topics": [
+        ["Arrays", "b", 15], ["Strings", "b", 15], ["Singly Linked Lists", "i", 15], ["Doubly Linked Lists", "i", 12],
+        ["Circular Linked Lists", "i", 12], ["Stacks", "b", 12], ["Queues", "b", 12], ["Priority Queues", "i", 12],
+        ["Hashing", "i", 15], ["Trees", "i", 15], ["Binary Search Trees", "i", 15], ["Heaps", "a", 15],
+        ["Graphs", "a", 15], ["BFS", "a", 15], ["DFS", "a", 15], ["Searching", "b", 12],
+        ["Sorting", "i", 18], ["Two Pointers", "i", 12], ["Sliding Window", "i", 12], ["Prefix Sum", "i", 10],
+        ["Greedy Algorithms", "a", 15], ["Recursion", "i", 15], ["Backtracking", "a", 18], ["Dynamic Programming", "a", 20],
+        ["Basic Graph Algorithms", "a", 18]
+      ]
+    }
+  ],
+  "officialPatternNote": "Mock template follows the publicly described TCS NQT hiring pattern (Foundation 75 min, Advanced 115 min, total 190 min). Patterns change: administrators can edit it. Always confirm against the latest official TCS notification."
+}
