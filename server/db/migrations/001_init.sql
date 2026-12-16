@@ -1,0 +1,215 @@
+CREATE TABLE IF NOT EXISTS roles (
+  id TINYINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
+  name VARCHAR(20) NOT NULL UNIQUE
+);
+INSERT IGNORE INTO roles (id, name) VALUES (1,'student'),(2,'admin');
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(190) NOT NULL UNIQUE,
+  password_hash VARCHAR(100) NOT NULL,
+  role_id TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  daily_goal_minutes SMALLINT UNSIGNED NOT NULL DEFAULT 30,
+  preferences JSON NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (role_id) REFERENCES roles(id)
+);
+
+CREATE TABLE IF NOT EXISTS subjects (
+  id INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
+  slug VARCHAR(60) NOT NULL UNIQUE,
+  title VARCHAR(120) NOT NULL,
+  section ENUM('foundation','advanced','coding') NOT NULL DEFAULT 'foundation',
+  description TEXT,
+  icon VARCHAR(40),
+  sort_order SMALLINT NOT NULL DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS topics (
+  id INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
+  subject_id INT UNSIGNED NOT NULL,
+  slug VARCHAR(80) NOT NULL,
+  title VARCHAR(150) NOT NULL,
+  level ENUM('beginner','intermediate','advanced') NOT NULL DEFAULT 'beginner',
+  est_minutes SMALLINT UNSIGNED NOT NULL DEFAULT 10,
+  notes JSON NULL,
+  sort_order SMALLINT NOT NULL DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_topic (subject_id, slug),
+  FOREIGN KEY (subject_id) REFERENCES subjects(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS lessons (
+  id INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
+  topic_id INT UNSIGNED NOT NULL UNIQUE,
+  title VARCHAR(150) NOT NULL,
+  summary VARCHAR(300),
+  duration_sec SMALLINT UNSIGNED NOT NULL DEFAULT 150,
+  video_url VARCHAR(300) NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (topic_id) REFERENCES topics(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS lesson_scenes (
+  id INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
+  lesson_id INT UNSIGNED NOT NULL,
+  position SMALLINT UNSIGNED NOT NULL,
+  type VARCHAR(30) NOT NULL,
+  narration TEXT NOT NULL,
+  caption VARCHAR(300),
+  audio_url VARCHAR(300) NULL,
+  payload JSON NOT NULL,
+  UNIQUE KEY uq_scene (lesson_id, position),
+  FOREIGN KEY (lesson_id) REFERENCES lessons(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS lesson_progress (
+  user_id INT UNSIGNED NOT NULL,
+  lesson_id INT UNSIGNED NOT NULL,
+  last_scene SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  completed TINYINT(1) NOT NULL DEFAULT 0,
+  seconds_spent INT UNSIGNED NOT NULL DEFAULT 0,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (user_id, lesson_id),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (lesson_id) REFERENCES lessons(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS questions (
+  id INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
+  topic_id INT UNSIGNED NOT NULL,
+  type ENUM('mcq','numeric','fill','match','output','logic') NOT NULL DEFAULT 'mcq',
+  statement TEXT NOT NULL,
+  code TEXT NULL,
+  correct_answer VARCHAR(255) NOT NULL,
+  explanation TEXT NOT NULL,
+  difficulty ENUM('easy','medium','hard') NOT NULL DEFAULT 'easy',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_q_topic (topic_id, difficulty),
+  FOREIGN KEY (topic_id) REFERENCES topics(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS question_options (
+  id INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
+  question_id INT UNSIGNED NOT NULL,
+  position TINYINT UNSIGNED NOT NULL,
+  text VARCHAR(300) NOT NULL,
+  UNIQUE KEY uq_opt (question_id, position),
+  FOREIGN KEY (question_id) REFERENCES questions(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS tests (
+  id INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
+  title VARCHAR(150) NOT NULL,
+  level ENUM('topic','subject','sectional','mock') NOT NULL,
+  duration_min SMALLINT UNSIGNED NOT NULL,
+  config JSON NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS test_questions (
+  test_id INT UNSIGNED NOT NULL,
+  question_id INT UNSIGNED NOT NULL,
+  section VARCHAR(60) NULL,
+  position SMALLINT UNSIGNED NOT NULL,
+  PRIMARY KEY (test_id, question_id),
+  FOREIGN KEY (test_id) REFERENCES tests(id) ON DELETE CASCADE,
+  FOREIGN KEY (question_id) REFERENCES questions(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS test_attempts (
+  id INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
+  user_id INT UNSIGNED NOT NULL,
+  test_id INT UNSIGNED NULL,
+  label VARCHAR(150) NOT NULL,
+  score SMALLINT UNSIGNED NOT NULL,
+  total SMALLINT UNSIGNED NOT NULL,
+  seconds_taken INT UNSIGNED NOT NULL DEFAULT 0,
+  detail JSON NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_ta_user (user_id, created_at),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (test_id) REFERENCES tests(id) ON DELETE SET NULL
+);
+
+CREATE TABLE IF NOT EXISTS question_attempts (
+  id INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
+  user_id INT UNSIGNED NOT NULL,
+  question_id INT UNSIGNED NOT NULL,
+  test_attempt_id INT UNSIGNED NULL,
+  answer VARCHAR(255) NULL,
+  is_correct TINYINT(1) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_qa_user (user_id, is_correct),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (question_id) REFERENCES questions(id) ON DELETE CASCADE,
+  FOREIGN KEY (test_attempt_id) REFERENCES test_attempts(id) ON DELETE SET NULL
+);
+
+CREATE TABLE IF NOT EXISTS flashcards (
+  id INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
+  category VARCHAR(60) NOT NULL,
+  front VARCHAR(300) NOT NULL,
+  back TEXT NOT NULL,
+  INDEX idx_fc_cat (category)
+);
+
+CREATE TABLE IF NOT EXISTS flashcard_reviews (
+  user_id INT UNSIGNED NOT NULL,
+  flashcard_id INT UNSIGNED NOT NULL,
+  known TINYINT(1) NOT NULL,
+  reviewed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (user_id, flashcard_id),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (flashcard_id) REFERENCES flashcards(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS bookmarks (
+  id INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
+  user_id INT UNSIGNED NOT NULL,
+  kind ENUM('lesson','question','topic') NOT NULL,
+  ref_id INT UNSIGNED NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_bm (user_id, kind, ref_id),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS coding_problems (
+  id INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
+  slug VARCHAR(80) NOT NULL UNIQUE,
+  title VARCHAR(150) NOT NULL,
+  difficulty ENUM('easy','medium','hard') NOT NULL DEFAULT 'easy',
+  tags VARCHAR(200),
+  description TEXT NOT NULL,
+  samples JSON NOT NULL,
+  hints JSON NULL,
+  solution_explanation TEXT,
+  starter_code JSON NULL
+);
+
+CREATE TABLE IF NOT EXISTS coding_submissions (
+  id INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
+  user_id INT UNSIGNED NOT NULL,
+  problem_id INT UNSIGNED NOT NULL,
+  language VARCHAR(10) NOT NULL,
+  code MEDIUMTEXT NOT NULL,
+  simulated TINYINT(1) NOT NULL DEFAULT 1,
+  passed TINYINT(1) NOT NULL DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (problem_id) REFERENCES coding_problems(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS student_analytics (
+  user_id INT UNSIGNED NOT NULL,
+  day DATE NOT NULL,
+  minutes_spent INT UNSIGNED NOT NULL DEFAULT 0,
+  lessons_done SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  questions_done SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  correct SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  PRIMARY KEY (user_id, day),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
