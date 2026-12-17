@@ -10,6 +10,7 @@ import contentRoutes from './routes/content.js';
 import meRoutes from './routes/me.js';
 import practiceRoutes from './routes/practice.js';
 import testRoutes from './routes/tests.js';
+import revisionRoutes from './routes/revision.js';
 
 const app = express();
 app.use(helmet());
@@ -24,6 +25,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api', meRoutes);
 app.use('/api', practiceRoutes);
 app.use('/api', testRoutes);
+app.use('/api', revisionRoutes);
 app.use('/api', contentRoutes);
 
 app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found' }));
