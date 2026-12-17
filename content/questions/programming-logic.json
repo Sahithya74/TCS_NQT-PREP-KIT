@@ -1,0 +1,58 @@
+{
+  "subject": "programming-logic",
+  "_note": "Original practice questions written for this platform. Not previous-year or official TCS questions.",
+  "topics": {
+    "pseudocode-basics": [
+      {"type":"output","difficulty":"easy","statement":"What is printed? (Integer variables, integer division.)","code":"Integer a = 10, b = 3\na = (a mod b) + (a / b)\nPrint a","answer":"4","explanation":"10 mod 3 = 1 and 10 / 3 = 3 (integer division). 1 + 3 = 4."},
+      {"type":"output","difficulty":"easy","statement":"What is printed?","code":"Integer x = 2\nx = x * x * x\nx = x - 3\nPrint x","answer":"5","explanation":"x = 8, then 8 − 3 = 5."},
+      {"type":"output","difficulty":"easy","statement":"What is printed?","code":"Integer p = 5, q = 8\nif (p > q)\n    Print p\nelse\n    Print q","answer":"8","explanation":"5 > 8 is false, so the else branch prints q = 8."}
+    ],
+    "tracing-loops": [
+      {"type":"numeric","difficulty":"easy","statement":"What is s at the end? Integer s = 0; for i = 1 to 5: if (i mod 2 == 1) then s = s + i","answer":9,"explanation":"Odd values of i are added: 1 + 3 + 5 = 9."},
+      {"type":"numeric","difficulty":"medium","statement":"What is c at the end? Integer n = 1234, c = 0; while (n > 0) { c = c + 1; n = n / 10 }","answer":4,"explanation":"Each iteration removes one digit: 1234 → 123 → 12 → 1 → 0. Four iterations, so c = 4 (the number of digits)."},
+      {"type":"numeric","difficulty":"easy","statement":"What is f at the end? Integer n = 5, f = 1; while (n > 1) { f = f * n; n = n - 1 }","answer":120,"explanation":"f = 5 × 4 × 3 × 2 = 120 (5 factorial)."}
+    ],
+    "nested-loops-and-patterns": [
+      {"type":"numeric","difficulty":"easy","statement":"How many times does count++ run? for i = 1 to 3 { for j = 1 to 4 { count++ } }","answer":12,"explanation":"The inner loop runs 4 times for each of the 3 outer iterations: 3 × 4 = 12."},
+      {"type":"numeric","difficulty":"medium","statement":"How many times does count++ run? for i = 1 to 5 { for j = i to 5 { count++ } }","answer":15,"explanation":"Inner counts are 5, 4, 3, 2, 1. Total = 15."},
+      {"type":"numeric","difficulty":"easy","statement":"In Python, for i in range(1, 4): print(\"*\" * i). How many stars are printed in total?","answer":6,"explanation":"Lines have 1, 2 and 3 stars: 1 + 2 + 3 = 6."}
+    ],
+    "conditional-logic": [
+      {"type":"output","difficulty":"easy","statement":"What is printed?","code":"Integer a = 7\nif (a > 5 and a < 10)\n    Print \"X\"\nelse\n    Print \"Y\"","answer":"X","explanation":"7 is greater than 5 and less than 10, so both conditions hold."},
+      {"type":"output","difficulty":"hard","statement":"What is printed? (C-style rules: an else belongs to the nearest if.)","code":"Integer x = 2\nif (x > 5)\n    if (x > 1)\n        Print \"P\"\nelse\n    Print \"Q\"\nPrint \"R\"","answer":"R","explanation":"Despite the indentation, the else belongs to the inner if (x > 1). The outer if (x > 5) is false, so neither P nor Q runs. Only R is printed."},
+      {"type":"output","difficulty":"medium","statement":"What does this C code print?","code":"int a = 0, b = 5;\nif (a != 0 && b / a > 1) printf(\"big\");\nelse printf(\"safe\");","answer":"safe","explanation":"a != 0 is false, so && short-circuits and b / a is never evaluated (no division by zero). The else branch runs."}
+    ],
+    "operator-precedence": [
+      {"type":"numeric","difficulty":"easy","statement":"Evaluate 10 - 4 - 3 (C rules).","answer":3,"explanation":"Subtraction is left-associative: (10 − 4) − 3 = 3, not 10 − (4 − 3) = 9."},
+      {"type":"numeric","difficulty":"medium","statement":"Evaluate 3 * 4 + 10 % 4 (C rules).","answer":14,"explanation":"* and % come before +: 3 * 4 = 12 and 10 % 4 = 2, then 12 + 2 = 14."},
+      {"type":"output","difficulty":"medium","statement":"What does this C code print?","code":"int a = 5;\nint b = a++ * 2;\nprintf(\"%d %d\", a, b);","answer":"6 10","explanation":"a++ gives 5 to the expression (b = 10), then a becomes 6."}
+    ],
+    "bitwise-operators": [
+      {"type":"numeric","difficulty":"easy","statement":"What is 12 & 10?","answer":8,"explanation":"12 = 1100, 10 = 1010. AND keeps bits set in both: 1000 = 8."},
+      {"type":"numeric","difficulty":"easy","statement":"What is 12 | 10?","answer":14,"explanation":"OR keeps bits set in either: 1110 = 14."},
+      {"type":"numeric","difficulty":"medium","statement":"What is 12 ^ 10 (XOR)?","answer":6,"explanation":"XOR keeps bits that differ: 1100 ^ 1010 = 0110 = 6."},
+      {"type":"numeric","difficulty":"easy","statement":"What is 3 << 3?","answer":24,"explanation":"Shifting left by 3 multiplies by 2³ = 8: 3 × 8 = 24."}
+    ],
+    "function-calls-and-scope": [
+      {"type":"output","difficulty":"medium","statement":"What does this Python code print?","code":"x = 10\n\ndef f():\n    x = 5\n    return x\n\nprint(f(), x)","answer":"5 10","explanation":"Inside f, x = 5 creates a local variable. The global x stays 10."},
+      {"type":"output","difficulty":"medium","statement":"What does this C code print when f() is called three times?","code":"void f() {\n  static int c = 0;\n  c += 2;\n  printf(\"%d \", c);\n}","answer":"2 4 6","explanation":"A static local is initialised once and keeps its value between calls: 2, then 4, then 6."},
+      {"type":"output","difficulty":"medium","statement":"What does this Python code print?","code":"def f(n):\n    n = n + 1\n    return n\n\na = 3\nf(a)\nprint(a)","answer":"3","explanation":"n is a local name; rebinding it doesn't change a. The return value was also ignored."}
+    ],
+    "recursion-tracing": [
+      {"type":"output","difficulty":"easy","statement":"What does p(3) print?","code":"void p(int n) {\n  if (n == 0) return;\n  printf(\"%d \", n);\n  p(n - 1);\n}","answer":"3 2 1","explanation":"The print happens before the recursive call, so numbers come out on the way down: 3, 2, 1."},
+      {"type":"numeric","difficulty":"hard","statement":"What does f(472) return? int f(int n) { if (n < 10) return n; return f(n / 10) + n % 10; }","answer":13,"explanation":"f(472) = f(47) + 2 = (f(4) + 7) + 2 = 4 + 7 + 2 = 13 — the sum of the digits."},
+      {"type":"numeric","difficulty":"medium","statement":"What does pw(2, 5) return? int pw(int b, int e) { if (e == 0) return 1; return b * pw(b, e - 1); }","answer":32,"explanation":"pw computes b^e: 2⁵ = 32."}
+    ],
+    "array-index-logic": [
+      {"type":"numeric","difficulty":"medium","statement":"a = [4, 0, 3, 1, 2] (0-indexed). What is a[a[a[0]]]?","answer":3,"explanation":"a[0] = 4, a[4] = 2, a[2] = 3."},
+      {"type":"numeric","difficulty":"easy","statement":"a = [10, 20, 30, 40, 50] and n = 5. What is a[n - 2]?","answer":40,"explanation":"a[3] = 40 — the second-to-last element."},
+      {"type":"output","difficulty":"easy","statement":"What does this Python code print?","code":"a = [1, 2, 3, 4, 5]\nprint(a[1:4])","answer":"[2, 3, 4]","explanation":"Slicing [1:4] takes indices 1, 2 and 3 (the end index is excluded)."}
+    ],
+    "output-prediction-drills": [
+      {"type":"output","difficulty":"medium","statement":"What does this C code print?","code":"printf(\"%d\", 'a' - 'A');","answer":"32","explanation":"'a' is 97 and 'A' is 65 in ASCII. 97 − 65 = 32."},
+      {"type":"output","difficulty":"easy","statement":"What does this C code print?","code":"printf(\"%c\", 'B' + 3);","answer":"E","explanation":"'B' is 66; 66 + 3 = 69, which is 'E'."},
+      {"type":"output","difficulty":"medium","statement":"What does this C code print?","code":"printf(\"%d\", -7 % 3);","answer":"-1","explanation":"In C, the result of % takes the sign of the left operand: −7 = 3 × (−2) + (−1)."},
+      {"type":"output","difficulty":"medium","statement":"What does this Python code print?","code":"print(-7 % 3)","answer":"2","explanation":"In Python, % takes the sign of the right operand: −7 = 3 × (−3) + 2."}
+    ]
+  }
+}
