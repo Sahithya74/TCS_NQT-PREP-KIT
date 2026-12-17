@@ -1,0 +1,104 @@
+{
+  "subject": "verbal-ability",
+  "topic": "tenses",
+  "title": "Tenses on a timeline",
+  "summary": "Place each tense on a timeline, learn the simple, continuous and perfect patterns, and avoid two common errors.",
+  "durationSec": 150,
+  "scenes": [
+    {
+      "type": "visual",
+      "heading": "Three times",
+      "visual": {
+        "kind": "timeline",
+        "marks": [
+          { "label": "Past", "sub": "I walked", "pos": 0.1, "tone": "accent", "at": 1 },
+          { "label": "Now", "sub": "I walk", "pos": 0.5, "tone": "primary", "at": 0 },
+          { "label": "Future", "sub": "I will walk", "pos": 0.9, "tone": "success", "at": 2 }
+        ]
+      },
+      "narration": [
+        "Every tense answers one question: when does the action happen? Picture a timeline with now in the middle.",
+        "To the left is the past. I walked.",
+        "To the right is the future. I will walk."
+      ]
+    },
+    {
+      "type": "formula",
+      "heading": "Continuous: in progress",
+      "lines": [
+        { "text": "be + verb-ing", "at": 0, "emphasis": true },
+        { "text": "She is reading now.", "at": 1 },
+        { "text": "She was reading when I called.", "at": 2 },
+        { "text": "She will be reading at 9 pm.", "at": 2 }
+      ],
+      "narration": [
+        "Continuous tenses show an action in progress. The pattern is a form of be, plus the verb with i-n-g.",
+        "She is reading now: it's happening at this moment.",
+        "She was reading when I called, and she will be reading at 9 pm. Only the form of be changes."
+      ]
+    },
+    {
+      "type": "visual",
+      "heading": "Perfect: done before a point",
+      "visual": {
+        "kind": "timeline",
+        "marks": [
+          { "label": "Action", "sub": "finished", "pos": 0.2, "tone": "accent", "at": 0 },
+          { "label": "Now", "sub": "result matters", "pos": 0.5, "tone": "primary", "at": 1 }
+        ]
+      },
+      "points": [
+        { "text": "have/has + past participle", "at": 0 },
+        { "text": "I have finished my project.", "at": 1 },
+        { "text": "Since / for → often perfect: I have lived here since 2020.", "at": 2 }
+      ],
+      "narration": [
+        "Perfect tenses link an earlier action to a later point. The present perfect uses have or has plus the past participle.",
+        "I have finished my project: it happened before now, and the result matters now.",
+        "Words like since and for are strong clues. I have lived here since 2020."
+      ]
+    },
+    {
+      "type": "example",
+      "heading": "Spot the error",
+      "problem": "Yesterday I have seen him at the market.",
+      "steps": [
+        { "text": "“Yesterday” = a finished past time", "at": 1 },
+        { "text": "Finished time → simple past, not present perfect", "at": 2 }
+      ],
+      "answer": { "text": "Yesterday I saw him at the market.", "at": 2 },
+      "narration": [
+        "Let's find the error in this sentence.",
+        "Yesterday is a finished time in the past.",
+        "With a finished time like yesterday, last week or in 2019, use the simple past. So: yesterday I saw him."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "question": "By the time we reached the station, the train ___.",
+      "options": ["leaves", "has left", "had left", "will leave"],
+      "answer": 2,
+      "explanation": "Two past actions: the train leaving came first, before we reached. The earlier past action takes the past perfect: had left.",
+      "narration": [
+        "Fill the blank. By the time we reached the station, the train blank. Which form fits?"
+      ]
+    },
+    {
+      "type": "explain",
+      "heading": "Recap",
+      "mood": "happy",
+      "points": [
+        { "text": "Continuous = be + -ing (in progress)", "at": 0 },
+        { "text": "Perfect = have/has/had + past participle", "at": 1 },
+        { "text": "Finished time word → simple past", "at": 2 },
+        { "text": "Earlier of two past actions → had + past participle", "at": 3 }
+      ],
+      "narration": [
+        "Recap. Continuous tenses use be plus i-n-g for actions in progress.",
+        "Perfect tenses use have, has or had plus the past participle.",
+        "A finished time word like yesterday needs the simple past.",
+        "And when two things happened in the past, the earlier one takes had."
+      ]
+    }
+  ]
+}
