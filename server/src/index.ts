@@ -2,7 +2,7 @@ import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
-import rateLimit from 'express-rate-limit';
+import { rateLimit } from 'express-rate-limit';
 import { errorHandler } from './lib/http.js';
 import { optionalAuth } from './middleware/auth.js';
 import authRoutes from './routes/auth.js';
