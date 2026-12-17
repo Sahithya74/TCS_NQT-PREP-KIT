@@ -3,54 +3,124 @@
   "_note": "Original practice questions written for this platform. Not previous-year or official TCS questions.",
   "topics": {
     "percentages": [
-      {
-        "type": "mcq", "difficulty": "easy",
-        "statement": "A student scores 36 marks out of 45. What is the percentage score?",
-        "options": ["72%", "80%", "75%", "85%"], "answer": 1,
-        "explanation": "Percentage = (36 ÷ 45) × 100. 36/45 simplifies to 4/5, and 4/5 × 100 = 80%."
-      },
-      {
-        "type": "numeric", "difficulty": "easy",
-        "statement": "What is 15% of 240?",
-        "answer": 36,
-        "explanation": "10% of 240 = 24 and 5% = 12, so 15% = 24 + 12 = 36. (Or 0.15 × 240 = 36.)"
-      },
-      {
-        "type": "match", "difficulty": "easy",
-        "statement": "Match each fraction with its percentage.",
-        "options": ["1/2 => 50%", "1/4 => 25%", "1/5 => 20%", "1/8 => 12.5%"], "answer": "pairs",
-        "explanation": "Divide numerator by denominator and multiply by 100: 1/2 = 50%, 1/4 = 25%, 1/5 = 20%, 1/8 = 12.5%. These are worth memorising."
-      },
-      {
-        "type": "mcq", "difficulty": "easy",
-        "statement": "A phone priced at ₹12,000 is sold at a 15% discount. What is the selling price?",
-        "options": ["₹10,000", "₹10,200", "₹10,800", "₹11,850"], "answer": 1,
-        "explanation": "With 15% off you pay 85%. 85% of 12,000 = 0.85 × 12,000 = ₹10,200."
-      },
-      {
-        "type": "numeric", "difficulty": "medium",
-        "statement": "A town's population grows from 40,000 to 46,000. What is the percentage increase? (Enter the number only.)",
-        "answer": 15,
-        "explanation": "Change = 46,000 − 40,000 = 6,000. Compare with the ORIGINAL: (6,000 ÷ 40,000) × 100 = 15%."
-      },
-      {
-        "type": "fill", "difficulty": "medium",
-        "statement": "If A is 25% more than B, then B is ____% less than A. (Enter the number only.)",
-        "answer": "20||20%",
-        "explanation": "Take B = 100, so A = 125. B is 25 less than A, and compared with A that is (25 ÷ 125) × 100 = 20%. The base changes, so the answer is not 25%."
-      },
-      {
-        "type": "mcq", "difficulty": "medium",
-        "statement": "A price is increased by 20% and then decreased by 20%. What is the net change?",
-        "options": ["No change", "4% decrease", "4% increase", "2% decrease"], "answer": 1,
-        "explanation": "Start at 100 → +20% = 120 → −20% of 120 = −24 → 96. Net 4% decrease. Shortcut for +x% then −x%: a loss of x²/100 % = 400/100 = 4%."
-      },
-      {
-        "type": "numeric", "difficulty": "hard",
-        "statement": "After spending 30% of his salary on rent and 25% of the remainder on food, Ravi has ₹15,750 left. What is his salary in rupees?",
-        "answer": 30000,
-        "explanation": "After rent, 70% remains. After food, 75% of that remains: 0.70 × 0.75 = 0.525 of the salary. So salary = 15,750 ÷ 0.525 = ₹30,000."
-      }
+      {"type":"mcq","difficulty":"easy","statement":"A student scores 36 marks out of 45. What is the percentage score?","options":["72%","80%","75%","85%"],"answer":1,"explanation":"Percentage = (36 ÷ 45) × 100. 36/45 simplifies to 4/5, and 4/5 × 100 = 80%."},
+      {"type":"numeric","difficulty":"easy","statement":"What is 15% of 240?","answer":36,"explanation":"10% of 240 = 24 and 5% = 12, so 15% = 24 + 12 = 36. (Or 0.15 × 240 = 36.)"},
+      {"type":"match","difficulty":"easy","statement":"Match each fraction with its percentage.","options":["1/2 => 50%","1/4 => 25%","1/5 => 20%","1/8 => 12.5%"],"answer":"pairs","explanation":"Divide numerator by denominator and multiply by 100: 1/2 = 50%, 1/4 = 25%, 1/5 = 20%, 1/8 = 12.5%. These are worth memorising."},
+      {"type":"mcq","difficulty":"easy","statement":"A phone priced at ₹12,000 is sold at a 15% discount. What is the selling price?","options":["₹10,000","₹10,200","₹10,800","₹11,850"],"answer":1,"explanation":"With 15% off you pay 85%. 85% of 12,000 = 0.85 × 12,000 = ₹10,200."},
+      {"type":"numeric","difficulty":"medium","statement":"A town's population grows from 40,000 to 46,000. What is the percentage increase? (Enter the number only.)","answer":15,"explanation":"Change = 46,000 − 40,000 = 6,000. Compare with the ORIGINAL: (6,000 ÷ 40,000) × 100 = 15%."},
+      {"type":"fill","difficulty":"medium","statement":"If A is 25% more than B, then B is ____% less than A. (Enter the number only.)","answer":"20||20%","explanation":"Take B = 100, so A = 125. B is 25 less than A, and compared with A that is (25 ÷ 125) × 100 = 20%. The base changes, so the answer is not 25%."},
+      {"type":"mcq","difficulty":"medium","statement":"A price is increased by 20% and then decreased by 20%. What is the net change?","options":["No change","4% decrease","4% increase","2% decrease"],"answer":1,"explanation":"Start at 100 → +20% = 120 → −20% of 120 = −24 → 96. Net 4% decrease. Shortcut for +x% then −x%: a loss of x²/100 % = 400/100 = 4%."},
+      {"type":"numeric","difficulty":"hard","statement":"After spending 30% of his salary on rent and 25% of the remainder on food, Ravi has ₹15,750 left. What is his salary in rupees?","answer":30000,"explanation":"After rent, 70% remains. After food, 75% of that remains: 0.70 × 0.75 = 0.525 of the salary. So salary = 15,750 ÷ 0.525 = ₹30,000."}
+    ],
+    "number-system": [
+      {"type":"mcq","difficulty":"easy","statement":"Which of these numbers is divisible by 11?","options":["2563","4512","3748","6125"],"answer":0,"explanation":"Rule for 11: (sum of digits in odd places) − (sum in even places) must be 0 or a multiple of 11. For 2563: (2 + 6) − (5 + 3) = 0, so it is divisible (2563 = 11 × 233). The others give −2, −8 and 2."},
+      {"type":"numeric","difficulty":"easy","statement":"What is the unit digit of 3^22?","answer":9,"explanation":"Unit digits of powers of 3 repeat every 4: 3, 9, 7, 1. 22 ÷ 4 leaves remainder 2, so 3^22 ends like 3^2, in 9."},
+      {"type":"mcq","difficulty":"medium","statement":"How many prime numbers are there between 1 and 30?","options":["8","9","10","11"],"answer":2,"explanation":"The primes are 2, 3, 5, 7, 11, 13, 17, 19, 23 and 29 — ten of them. Remember 1 is not prime."}
+    ],
+    "hcf-and-lcm": [
+      {"type":"numeric","difficulty":"easy","statement":"Find the LCM of 12, 18 and 24.","answer":72,"explanation":"12 = 2² × 3, 18 = 2 × 3², 24 = 2³ × 3. Take the highest powers: 2³ × 3² = 72."},
+      {"type":"mcq","difficulty":"medium","statement":"Three bells ring every 6, 8 and 12 minutes. They ring together at 9:00 AM. When do they next ring together?","options":["9:12 AM","9:24 AM","9:36 AM","9:48 AM"],"answer":1,"explanation":"'Together again' means LCM. LCM(6, 8, 12) = 24 minutes, so 9:24 AM."},
+      {"type":"numeric","difficulty":"medium","statement":"The HCF of two numbers is 8 and their LCM is 96. One number is 32. Find the other.","answer":24,"explanation":"For two numbers, HCF × LCM = product. 8 × 96 = 768, and 768 ÷ 32 = 24."}
+    ],
+    "simplification": [
+      {"type":"numeric","difficulty":"easy","statement":"Simplify: 48 ÷ 6 × 2 − 3²","answer":7,"explanation":"Power first: 3² = 9. Then ÷ and × from left to right: 48 ÷ 6 = 8, 8 × 2 = 16. Finally 16 − 9 = 7."},
+      {"type":"mcq","difficulty":"easy","statement":"What is 25% of 80 plus 3/4 of 40?","options":["45","50","55","60"],"answer":1,"explanation":"25% of 80 = 20 and 3/4 of 40 = 30, so the total is 50."},
+      {"type":"numeric","difficulty":"medium","statement":"Compute 999² − 1² without a calculator.","answer":998000,"explanation":"Use a² − b² = (a + b)(a − b): (999 + 1)(999 − 1) = 1000 × 998 = 998000."}
+    ],
+    "profit-and-loss": [
+      {"type":"numeric","difficulty":"easy","statement":"An article bought for ₹250 is sold for ₹300. What is the profit percentage? (Enter the number only.)","answer":20,"explanation":"Profit = 50. Profit % is on cost price: 50 ÷ 250 × 100 = 20%."},
+      {"type":"mcq","difficulty":"medium","statement":"An item is marked at ₹1000. It is sold at a 20% discount and the seller still makes a 25% profit. What is the cost price?","options":["₹600","₹640","₹680","₹720"],"answer":1,"explanation":"SP = 80% of 1000 = 800. SP = 1.25 × CP, so CP = 800 ÷ 1.25 = ₹640."},
+      {"type":"mcq","difficulty":"medium","statement":"A man sells a watch at a 10% loss. Had he sold it for ₹45 more, he would have made a 5% profit. What is the cost price?","options":["₹250","₹300","₹350","₹450"],"answer":1,"explanation":"Going from −10% to +5% is a swing of 15% of CP, which equals ₹45. So CP = 45 ÷ 0.15 = ₹300."}
+    ],
+    "ratio-and-proportion": [
+      {"type":"numeric","difficulty":"easy","statement":"A : B = 3 : 5 and B = 40. Find A.","answer":24,"explanation":"5 parts = 40, so 1 part = 8 and A = 3 × 8 = 24."},
+      {"type":"mcq","difficulty":"easy","statement":"If A : B = 2 : 3 and B : C = 4 : 5, find A : B : C.","options":["8 : 12 : 15","2 : 3 : 5","6 : 9 : 10","8 : 12 : 5"],"answer":0,"explanation":"Make B equal in both: A : B = 8 : 12 and B : C = 12 : 15. So A : B : C = 8 : 12 : 15."},
+      {"type":"numeric","difficulty":"medium","statement":"₹1400 is divided between two people in the ratio 3 : 4. What is the larger share in rupees?","answer":800,"explanation":"Total parts = 7, so one part = 200. The larger share is 4 × 200 = ₹800."}
+    ],
+    "averages": [
+      {"type":"numeric","difficulty":"easy","statement":"Find the average of 12, 15, 18, 21 and 24.","answer":18,"explanation":"These are equally spaced, so the average is the middle value, 18. (Sum = 90, 90 ÷ 5 = 18.)"},
+      {"type":"mcq","difficulty":"medium","statement":"The average age of a group of 30 people is 40 years. When their coach's age is included, the average becomes 41. How old is the coach?","options":["61","70","71","81"],"answer":2,"explanation":"Old total = 30 × 40 = 1200. New total = 31 × 41 = 1271. Coach = 1271 − 1200 = 71."},
+      {"type":"numeric","difficulty":"medium","statement":"What is the average of the first 20 natural numbers?","answer":10.5,"explanation":"Average of consecutive numbers = (first + last) ÷ 2 = (1 + 20) ÷ 2 = 10.5."}
+    ],
+    "simple-interest": [
+      {"type":"numeric","difficulty":"easy","statement":"Find the simple interest in rupees on ₹4000 at 5% per year for 2 years.","answer":400,"explanation":"SI = P × R × T ÷ 100 = 4000 × 5 × 2 ÷ 100 = 400."},
+      {"type":"mcq","difficulty":"medium","statement":"A sum of money doubles itself in 8 years at simple interest. What is the rate of interest?","options":["10%","12.5%","8%","15%"],"answer":1,"explanation":"Doubling means interest = principal, i.e. 100% in 8 years. Rate = 100 ÷ 8 = 12.5% per year."},
+      {"type":"numeric","difficulty":"medium","statement":"At 6% simple interest per year, a sum amounts to ₹5900 in 3 years. Find the principal in rupees.","answer":5000,"explanation":"Interest for 3 years is 18% of P, so amount = 1.18P = 5900. P = 5900 ÷ 1.18 = 5000."}
+    ],
+    "compound-interest": [
+      {"type":"numeric","difficulty":"easy","statement":"Find the amount in rupees on ₹5000 at 10% per year compound interest for 2 years.","answer":6050,"explanation":"A = 5000 × 1.1 × 1.1 = 5000 × 1.21 = 6050."},
+      {"type":"mcq","difficulty":"medium","statement":"The difference between compound and simple interest on a sum for 2 years at 10% per year is ₹50. Find the sum.","options":["₹2500","₹5000","₹10,000","₹500"],"answer":1,"explanation":"For 2 years, CI − SI = P(r/100)² = P × 0.01. So P = 50 ÷ 0.01 = ₹5000."},
+      {"type":"mcq","difficulty":"medium","statement":"Find the amount on ₹8000 for 1 year at 20% per year, compounded half-yearly.","options":["₹9600","₹9680","₹9720","₹9800"],"answer":1,"explanation":"Half-yearly: rate 10% per half-year, 2 periods. 8000 × 1.1 × 1.1 = 8000 × 1.21 = ₹9680."}
+    ],
+    "time-and-work": [
+      {"type":"numeric","difficulty":"easy","statement":"A can finish a job in 10 days and B in 15 days. In how many days can they finish it together?","answer":6,"explanation":"Rates: 1/10 + 1/15 = 3/30 + 2/30 = 5/30 = 1/6 per day, so 6 days."},
+      {"type":"mcq","difficulty":"medium","statement":"A is twice as efficient as B. Together they finish a job in 12 days. How long would A take alone?","options":["18 days","24 days","36 days","16 days"],"answer":0,"explanation":"Let B do x per day, A does 2x. 3x = 1/12, so x = 1/36 and A's rate is 2/36 = 1/18. A alone takes 18 days."},
+      {"type":"numeric","difficulty":"medium","statement":"12 workers complete a job in 18 days. How many days would 8 workers take, working at the same rate?","answer":27,"explanation":"Total work = 12 × 18 = 216 worker-days. 216 ÷ 8 = 27 days."}
+    ],
+    "pipes-and-cisterns": [
+      {"type":"numeric","difficulty":"easy","statement":"Pipe A fills a tank in 4 hours and pipe B in 6 hours. How many hours do they take together?","answer":2.4,"explanation":"1/4 + 1/6 = 3/12 + 2/12 = 5/12 per hour. Time = 12/5 = 2.4 hours."},
+      {"type":"mcq","difficulty":"medium","statement":"Pipe A fills a tank in 12 hours and pipe B empties it in 18 hours. If both are opened together on an empty tank, when is it full?","options":["30 hours","36 hours","24 hours","6 hours"],"answer":1,"explanation":"Net rate = 1/12 − 1/18 = 3/36 − 2/36 = 1/36 per hour, so 36 hours."},
+      {"type":"numeric","difficulty":"medium","statement":"Two inlet pipes fill a tank in 20 and 30 minutes, and an outlet empties it in 15 minutes. With all three open, how many minutes to fill the empty tank?","answer":60,"explanation":"Net rate = 1/20 + 1/30 − 1/15 = 3/60 + 2/60 − 4/60 = 1/60 per minute, so 60 minutes."}
+    ],
+    "time-speed-and-distance": [
+      {"type":"numeric","difficulty":"easy","statement":"Convert 72 km/h to metres per second.","answer":20,"explanation":"Multiply by 5/18: 72 × 5/18 = 20 m/s."},
+      {"type":"mcq","difficulty":"medium","statement":"A car covers a distance in 4 hours at 30 km/h. What speed is needed to cover the same distance in 3 hours?","options":["35 km/h","40 km/h","45 km/h","36 km/h"],"answer":1,"explanation":"Distance = 30 × 4 = 120 km. Speed = 120 ÷ 3 = 40 km/h."},
+      {"type":"numeric","difficulty":"medium","statement":"Walking at 4 km/h, a student reaches school 15 minutes late. Walking at 5 km/h, she is 6 minutes early. How far is the school in km?","answer":7,"explanation":"The time difference is 21 minutes = 0.35 h. d/4 − d/5 = d/20 = 0.35, so d = 7 km."}
+    ],
+    "problems-on-trains": [
+      {"type":"numeric","difficulty":"easy","statement":"A 120 m long train runs at 72 km/h. How many seconds does it take to pass a pole?","answer":6,"explanation":"72 km/h = 20 m/s. To pass a pole it covers its own length: 120 ÷ 20 = 6 seconds."},
+      {"type":"mcq","difficulty":"medium","statement":"Two trains, 100 m and 150 m long, run in opposite directions at 40 km/h and 50 km/h. How long do they take to cross each other?","options":["10 seconds","18 seconds","25 seconds","12.5 seconds"],"answer":0,"explanation":"Opposite directions: relative speed = 90 km/h = 25 m/s. Distance = 100 + 150 = 250 m. Time = 250 ÷ 25 = 10 s."},
+      {"type":"numeric","difficulty":"medium","statement":"A train crosses a 200 m platform in 20 seconds and a pole in 10 seconds. What is the length of the train in metres?","answer":200,"explanation":"Speed is the same: L/10 = (L + 200)/20. So 2L = L + 200 and L = 200 m."}
+    ],
+    "boats-and-streams": [
+      {"type":"numeric","difficulty":"easy","statement":"A boat's speed in still water is 10 km/h and the stream flows at 2 km/h. What is its downstream speed in km/h?","answer":12,"explanation":"Downstream speed = boat + stream = 10 + 2 = 12 km/h."},
+      {"type":"mcq","difficulty":"medium","statement":"A boat goes 24 km downstream in 2 hours and returns upstream in 3 hours. What is the speed of the stream?","options":["2 km/h","4 km/h","10 km/h","5 km/h"],"answer":0,"explanation":"Downstream = 12 km/h, upstream = 8 km/h. Stream = (12 − 8) ÷ 2 = 2 km/h."},
+      {"type":"numeric","difficulty":"medium","statement":"A boat moves at 15 km/h in still water and the stream at 3 km/h. How many hours does it take to go 36 km upstream?","answer":3,"explanation":"Upstream speed = 15 − 3 = 12 km/h. Time = 36 ÷ 12 = 3 hours."}
+    ],
+    "mixtures-and-alligation": [
+      {"type":"mcq","difficulty":"easy","statement":"Tea costing ₹60/kg is mixed with tea costing ₹90/kg to get a mixture worth ₹70/kg. In what ratio are they mixed (cheaper : dearer)?","options":["1 : 2","2 : 1","3 : 1","1 : 1"],"answer":1,"explanation":"Alligation: (90 − 70) : (70 − 60) = 20 : 10 = 2 : 1."},
+      {"type":"numeric","difficulty":"medium","statement":"30 litres of a mixture has milk and water in the ratio 2 : 1. How many litres of water must be added to make the ratio 1 : 1?","answer":10,"explanation":"Milk = 20 L, water = 10 L. For 1 : 1 we need 20 L of water, so add 10 L."},
+      {"type":"mcq","difficulty":"medium","statement":"From 20 litres of milk, 4 litres are removed and replaced with water. This is done twice. How much milk is left?","options":["12 L","12.8 L","13.6 L","16 L"],"answer":1,"explanation":"Each replacement keeps 16/20 = 0.8 of the milk. 20 × 0.8 × 0.8 = 12.8 L."}
+    ],
+    "problems-on-ages": [
+      {"type":"numeric","difficulty":"easy","statement":"A is 5 years older than B, and the sum of their ages is 35. How old is A?","answer":20,"explanation":"B = x, A = x + 5. 2x + 5 = 35, so x = 15 and A = 20."},
+      {"type":"mcq","difficulty":"medium","statement":"The ages of two sisters are in the ratio 4 : 5. After 6 years the ratio will be 5 : 6. What is the elder sister's present age?","options":["25","30","36","24"],"answer":1,"explanation":"(4x + 6)/(5x + 6) = 5/6 → 24x + 36 = 25x + 30 → x = 6. Elder = 5 × 6 = 30."},
+      {"type":"numeric","difficulty":"medium","statement":"A father is now twice as old as his son. Ten years ago he was four times as old. What is the son's present age?","answer":15,"explanation":"F = 2S and F − 10 = 4(S − 10). So 2S − 10 = 4S − 40, giving S = 15."}
+    ],
+    "partnership": [
+      {"type":"mcq","difficulty":"easy","statement":"A invests ₹4000 and B invests ₹6000 for the same period. The profit is ₹2500. What is B's share?","options":["₹1000","₹1250","₹1500","₹1800"],"answer":2,"explanation":"Ratio = 4000 : 6000 = 2 : 3. B gets 3/5 of 2500 = ₹1500."},
+      {"type":"numeric","difficulty":"medium","statement":"A invests ₹3000 for 12 months and B invests ₹4000 for 6 months. Out of a profit of ₹2000, what is A's share in rupees?","answer":1200,"explanation":"Capital × time: 36000 : 24000 = 3 : 2. A gets 3/5 of 2000 = 1200."},
+      {"type":"mcq","difficulty":"medium","statement":"A starts a business with ₹10,000. After 4 months B joins with ₹15,000. What is the profit ratio A : B at the end of the year?","options":["2 : 3","1 : 1","3 : 2","4 : 3"],"answer":1,"explanation":"A: 10000 × 12 = 120000. B: 15000 × 8 = 120000. Ratio 1 : 1."}
+    ],
+    "permutations-and-combinations": [
+      {"type":"numeric","difficulty":"easy","statement":"In how many ways can 4 different books be arranged on a shelf?","answer":24,"explanation":"Arrangements of 4 distinct items = 4! = 24."},
+      {"type":"numeric","difficulty":"medium","statement":"In how many ways can a committee of 3 be chosen from 6 people?","answer":20,"explanation":"Order doesn't matter: 6C3 = 6 × 5 × 4 ÷ (3 × 2 × 1) = 20."},
+      {"type":"mcq","difficulty":"medium","statement":"In how many ways can the letters of the word APPLE be arranged?","options":["120","60","30","24"],"answer":1,"explanation":"5 letters with P repeated twice: 5! ÷ 2! = 120 ÷ 2 = 60."}
+    ],
+    "probability": [
+      {"type":"mcq","difficulty":"easy","statement":"A fair die is rolled. What is the probability of getting an even number?","options":["1/3","1/2","2/3","1/6"],"answer":1,"explanation":"Even outcomes: 2, 4, 6 — 3 out of 6, so 1/2."},
+      {"type":"mcq","difficulty":"medium","statement":"A card is drawn from a standard 52-card deck. What is the probability that it is a king or a heart?","options":["17/52","4/13","1/4","1/13"],"answer":1,"explanation":"Kings 4 + hearts 13 − king of hearts 1 = 16. 16/52 = 4/13."},
+      {"type":"mcq","difficulty":"medium","statement":"A bag has 3 red and 2 blue balls. Two balls are drawn without replacement. What is the probability that both are red?","options":["9/25","3/10","2/5","1/5"],"answer":1,"explanation":"3/5 for the first red, then 2/4 for the second. 3/5 × 2/4 = 6/20 = 3/10."}
+    ],
+    "statistics": [
+      {"type":"numeric","difficulty":"easy","statement":"Find the median of 8, 3, 5, 12, 10.","answer":8,"explanation":"Sorted: 3, 5, 8, 10, 12. The middle (3rd) value is 8."},
+      {"type":"numeric","difficulty":"easy","statement":"Find the mode of 2, 4, 4, 5, 6, 4, 7, 5.","answer":4,"explanation":"4 appears three times, more than any other value."},
+      {"type":"mcq","difficulty":"medium","statement":"Find the median of 4, 9, 2, 7, 6, 11.","options":["6","6.5","7","6.67"],"answer":1,"explanation":"Sorted: 2, 4, 6, 7, 9, 11. With an even count, median = (6 + 7) ÷ 2 = 6.5."}
+    ],
+    "data-interpretation": [
+      {"type":"numeric","difficulty":"easy","statement":"A shop sold 120 units in January, 150 in February, 180 in March and 150 in April. What is the average monthly sale?","answer":150,"explanation":"Total = 120 + 150 + 180 + 150 = 600. Average = 600 ÷ 4 = 150."},
+      {"type":"numeric","difficulty":"medium","statement":"A shop sold 120 units in January and 180 in March. What is the percentage increase from January to March? (Enter the number only.)","answer":50,"explanation":"Increase = 60. 60 ÷ 120 × 100 = 50%."},
+      {"type":"mcq","difficulty":"medium","statement":"Sales: January 120, February 150, March 180, April 150 units. What percentage of the four-month total was sold in March?","options":["25%","30%","33%","36%"],"answer":1,"explanation":"Total = 600. 180 ÷ 600 × 100 = 30%."}
+    ],
+    "mensuration": [
+      {"type":"numeric","difficulty":"easy","statement":"Find the area in cm² of a rectangle 12 cm long and 8 cm wide.","answer":96,"explanation":"Area = length × width = 12 × 8 = 96 cm²."},
+      {"type":"mcq","difficulty":"medium","statement":"The circumference of a circle is 44 cm. What is its area? (Use π = 22/7.)","options":["144 cm²","154 cm²","616 cm²","77 cm²"],"answer":1,"explanation":"2πr = 44 → r = 44 × 7 ÷ 44 = 7 cm. Area = 22/7 × 49 = 154 cm²."},
+      {"type":"numeric","difficulty":"medium","statement":"The total surface area of a cube is 150 cm². What is its volume in cm³?","answer":125,"explanation":"6a² = 150 → a² = 25 → a = 5. Volume = 5³ = 125 cm³."}
+    ],
+    "geometry": [
+      {"type":"numeric","difficulty":"easy","statement":"Two angles of a triangle are 50° and 60°. What is the third angle in degrees?","answer":70,"explanation":"Angles sum to 180°: 180 − 50 − 60 = 70°."},
+      {"type":"mcq","difficulty":"medium","statement":"The two shorter sides of a right-angled triangle are 6 cm and 8 cm. What is the hypotenuse?","options":["9 cm","10 cm","12 cm","14 cm"],"answer":1,"explanation":"√(6² + 8²) = √100 = 10 cm (a 3-4-5 triangle doubled)."},
+      {"type":"numeric","difficulty":"medium","statement":"Each exterior angle of a regular polygon is 30°. How many sides does it have?","answer":12,"explanation":"Exterior angles of any polygon sum to 360°. 360 ÷ 30 = 12 sides."}
     ]
   }
 }
