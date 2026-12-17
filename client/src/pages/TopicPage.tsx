@@ -86,8 +86,10 @@ export default function TopicPage() {
             ) : null}
             {n.examples?.map((e, i) => (
               <Section key={i} icon={<Lightbulb className="size-4" />} title={`Worked example ${i + 1}`}>
-                <p className="font-medium">{e.q}</p>
-                <ol className="mt-2 list-decimal space-y-1 pl-5 text-muted">{e.steps.map((s) => <li key={s}>{s}</li>)}</ol>
+                {/* The first line is the question; any further lines are code, shown as written. */}
+                <p className="font-medium">{e.q.split('\n')[0]}</p>
+                {e.q.includes('\n') && <pre className="mt-2 overflow-x-auto rounded-xl bg-surface-2 p-3 font-mono text-sm">{e.q.split('\n').slice(1).join('\n')}</pre>}
+                <ol className="mt-2 list-decimal space-y-1 pl-5 text-muted">{e.steps.map((s, k) => <li key={k}>{s}</li>)}</ol>
                 <p className="mt-2 font-semibold text-success">Answer: {e.answer}</p>
               </Section>
             ))}
