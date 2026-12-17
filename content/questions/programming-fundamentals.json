@@ -1,0 +1,84 @@
+{
+  "subject": "programming-fundamentals",
+  "_note": "Original practice questions written for this platform. Not previous-year or official TCS questions.",
+  "topics": {
+    "introduction-to-programming": [
+      {"type":"mcq","difficulty":"easy","statement":"Which tool translates a whole program into machine code before it runs?","options":["Interpreter","Compiler","Linker","Loader"],"answer":1,"explanation":"A compiler translates the entire source code first (as in C/C++). An interpreter runs code statement by statement."},
+      {"type":"mcq","difficulty":"easy","statement":"A program compiles and runs, but prints the wrong answer. What kind of error is this?","options":["Syntax error","Logic error","Compile-time error","Linker error"],"answer":1,"explanation":"The code is valid and runs, so the mistake is in the logic."}
+    ],
+    "variables": [
+      {"type":"output","difficulty":"easy","statement":"What does this Python code print?","code":"x = 5\ny = x\nx = x + 3\nprint(x, y)","answer":"8 5","explanation":"y gets a copy of 5. Changing x afterwards does not change y."},
+      {"type":"mcq","difficulty":"easy","statement":"Which is a valid variable name in C?","options":["2total","total_2","total-2","int"],"answer":1,"explanation":"Names can't start with a digit, can't contain '-', and can't be keywords like int."}
+    ],
+    "data-types": [
+      {"type":"output","difficulty":"easy","statement":"What does this C statement print?","code":"printf(\"%d\", 7 / 2);","answer":"3","explanation":"Both operands are integers, so integer division drops the fraction: 3."},
+      {"type":"mcq","difficulty":"easy","statement":"In Python 3, what are the values of 7 // 2 and 7 / 2?","options":["3 and 3.5","3.5 and 3","3 and 3","4 and 3.5"],"answer":0,"explanation":"// is floor division (3); / always gives a float (3.5) in Python 3."},
+      {"type":"mcq","difficulty":"easy","statement":"Which C data type is meant for storing a single character?","options":["int","char","float","string"],"answer":1,"explanation":"char stores one character (1 byte). C has no built-in string type."}
+    ],
+    "operators": [
+      {"type":"output","difficulty":"easy","statement":"What does this C code print?","code":"int a = 10, b = 3;\nprintf(\"%d %d\", a / b, a % b);","answer":"3 1","explanation":"10 / 3 = 3 (integer division) and 10 % 3 = 1 (remainder)."},
+      {"type":"numeric","difficulty":"easy","statement":"In C, what is the value of 2 + 3 * 4 - 6 / 2?","answer":11,"explanation":"* and / first: 3 * 4 = 12 and 6 / 2 = 3. Then 2 + 12 − 3 = 11."},
+      {"type":"output","difficulty":"medium","statement":"What does this C code print?","code":"int x = 0;\nif (x = 5) printf(\"yes\");\nelse printf(\"no\");","answer":"yes","explanation":"x = 5 is an assignment, not a comparison. Its value is 5, which is non-zero (true), so 'yes' is printed."}
+    ],
+    "conditional-statements": [
+      {"type":"output","difficulty":"medium","statement":"What does this C code print?","code":"int n = 3;\nswitch (n) {\n  case 1: printf(\"one \");\n  case 3: printf(\"three \");\n  case 4: printf(\"four \"); break;\n  default: printf(\"other\");\n}","answer":"three four","explanation":"Execution starts at case 3 and falls through to case 4 (no break after case 3). The break after case 4 stops before default."},
+      {"type":"output","difficulty":"easy","statement":"What does this Python code print?","code":"x = 15\nif x > 10:\n    print(\"A\")\nelif x > 5:\n    print(\"B\")\nelse:\n    print(\"C\")","answer":"A","explanation":"Only the first true branch runs. 15 > 10, so 'A' is printed and the rest is skipped."}
+    ],
+    "loops": [
+      {"type":"numeric","difficulty":"easy","statement":"How many times does the loop body run? for (i = 1; i <= 10; i += 3)","answer":4,"explanation":"i takes the values 1, 4, 7 and 10. At 13 the condition fails."},
+      {"type":"output","difficulty":"medium","statement":"What does this C code print?","code":"int i = 10;\ndo {\n  printf(\"%d \", i);\n  i++;\n} while (i < 5);","answer":"10","explanation":"A do-while runs its body once before checking the condition, so 10 is printed even though 10 < 5 is false."},
+      {"type":"numeric","difficulty":"easy","statement":"What is s after this Python code? s = 0, then for i in range(1, 6): s += i","answer":15,"explanation":"range(1, 6) gives 1, 2, 3, 4, 5. Their sum is 15."}
+    ],
+    "arrays": [
+      {"type":"output","difficulty":"easy","statement":"What does this C code print?","code":"int a[] = {5, 10, 15, 20};\nprintf(\"%d\", a[1] + a[3]);","answer":"30","explanation":"Indices start at 0: a[1] = 10 and a[3] = 20. 10 + 20 = 30."},
+      {"type":"mcq","difficulty":"easy","statement":"An array has 10 elements. What is the index of the last element?","options":["10","9","11","1"],"answer":1,"explanation":"Indices run from 0 to n − 1, so the last index is 9."}
+    ],
+    "multidimensional-arrays": [
+      {"type":"numeric","difficulty":"medium","statement":"int a[4][5] is stored in row-major order starting at address 2000, and each int takes 4 bytes. What is the address of a[2][3]?","answer":2052,"explanation":"Elements before a[2][3] = 2 × 5 + 3 = 13. Address = 2000 + 13 × 4 = 2052."},
+      {"type":"output","difficulty":"easy","statement":"What does this C code print?","code":"int m[2][3] = {{1, 2, 3}, {4, 5, 6}};\nprintf(\"%d\", m[1][2]);","answer":"6","explanation":"m[1] is the second row {4, 5, 6}; index 2 in that row is 6."}
+    ],
+    "strings": [
+      {"type":"mcq","difficulty":"medium","statement":"In C, for char s[] = \"code\";, what are sizeof(s) and strlen(s)?","options":["4 and 4","5 and 4","4 and 5","5 and 5"],"answer":1,"explanation":"The array stores 4 characters plus the '\\0' terminator, so sizeof is 5. strlen counts only the characters: 4."},
+      {"type":"output","difficulty":"easy","statement":"What does this Python code print?","code":"s = \"hello\"\nprint(s[::-1])","answer":"olleh","explanation":"The slice [::-1] steps backwards through the string, reversing it."},
+      {"type":"output","difficulty":"easy","statement":"What does this Python code print?","code":"print(\"ab\" * 3)","answer":"ababab","explanation":"Multiplying a string by n repeats it n times."}
+    ],
+    "functions": [
+      {"type":"output","difficulty":"easy","statement":"What does this Python code print?","code":"def f(a, b=2):\n    return a * b\n\nprint(f(3), f(3, 3))","answer":"6 9","explanation":"f(3) uses the default b = 2 → 6. f(3, 3) → 9."},
+      {"type":"output","difficulty":"medium","statement":"What does this C code print?","code":"int sq(int x) { return x * x; }\n\nprintf(\"%d\", sq(2 + 1));","answer":"9","explanation":"The argument 2 + 1 is evaluated first (3), then sq returns 3 × 3 = 9. (A macro #define SQ(x) x*x would give 2 + 1*2 + 1 = 5 instead.)"}
+    ],
+    "recursion": [
+      {"type":"numeric","difficulty":"easy","statement":"What does f(5) return? int f(int n) { if (n == 0) return 0; return n + f(n - 1); }","answer":15,"explanation":"f(5) = 5 + 4 + 3 + 2 + 1 + 0 = 15."},
+      {"type":"numeric","difficulty":"medium","statement":"What does g(5) return? int g(int n) { if (n <= 1) return 1; return g(n - 1) + g(n - 2); }","answer":8,"explanation":"g(0) = g(1) = 1, g(2) = 2, g(3) = 3, g(4) = 5, g(5) = 8."}
+    ],
+    "pointers": [
+      {"type":"output","difficulty":"easy","statement":"What does this C code print?","code":"int a = 5;\nint *p = &a;\n*p = *p + 10;\nprintf(\"%d\", a);","answer":"15","explanation":"p points to a. Writing through *p changes a itself: 5 + 10 = 15."},
+      {"type":"output","difficulty":"medium","statement":"What does this C code print?","code":"int arr[] = {10, 20, 30};\nint *p = arr;\np++;\nprintf(\"%d\", *p);","answer":"20","explanation":"p starts at arr[0]. p++ moves it to the next int, arr[1] = 20."}
+    ],
+    "call-by-value": [
+      {"type":"output","difficulty":"easy","statement":"What does this C program print?","code":"void change(int x) { x = 100; }\n\nint main() {\n  int a = 1;\n  change(a);\n  printf(\"%d\", a);\n}","answer":"1","explanation":"change receives a copy of a. Setting the copy to 100 does not affect a."},
+      {"type":"mcq","difficulty":"easy","statement":"Which statement about call by value is true?","options":["The function receives a copy of the argument","The function can always change the caller's variable","Only pointers can be passed","Arguments are never copied"],"answer":0,"explanation":"In call by value, parameters are copies, so changes inside the function stay inside it."}
+    ],
+    "call-by-reference": [
+      {"type":"output","difficulty":"easy","statement":"What does this C program print?","code":"void change(int *x) { *x = 100; }\n\nint main() {\n  int a = 1;\n  change(&a);\n  printf(\"%d\", a);\n}","answer":"100","explanation":"The function receives a's address and writes 100 into it, so a changes."},
+      {"type":"output","difficulty":"medium","statement":"What does this Python code print?","code":"def add(lst):\n    lst.append(4)\n\na = [1, 2, 3]\nadd(a)\nprint(len(a))","answer":"4","explanation":"lst refers to the same list object as a, so appending inside the function changes a."}
+    ],
+    "output-prediction": [
+      {"type":"output","difficulty":"medium","statement":"What does this C code print?","code":"int i = 5;\nint j = ++i * 2;\nprintf(\"%d %d\", i, j);","answer":"6 12","explanation":"++i increments first, so i = 6 and j = 6 × 2 = 12."},
+      {"type":"output","difficulty":"medium","statement":"What does this C code print?","code":"int x = 7;\nprintf(\"%d\", x++ + 3);\nprintf(\" %d\", x);","answer":"10 8","explanation":"x++ uses 7 in the expression (7 + 3 = 10) and then x becomes 8."},
+      {"type":"output","difficulty":"easy","statement":"What does this Python code print?","code":"print(10 // 3, 10 % 3, 2 ** 3)","answer":"3 1 8","explanation":"10 // 3 = 3 (floor division), 10 % 3 = 1 (remainder), 2 ** 3 = 8 (power)."}
+    ],
+    "debugging": [
+      {"type":"mcq","difficulty":"medium","statement":"This C code should sum an array a of size n: for (int i = 1; i <= n; i++) sum += a[i]; What is wrong?","options":["Nothing is wrong","It skips a[0] and reads past the end at a[n]","It should use i < n - 1","sum should be a float"],"answer":1,"explanation":"Valid indices are 0 to n − 1. Starting at 1 misses a[0], and i <= n reads a[n], which is out of bounds. Use for (i = 0; i < n; i++)."},
+      {"type":"mcq","difficulty":"medium","statement":"def avg(nums): return sum(nums) / len(nums). For which input does this Python function crash?","options":["[0]","[1, 2]","[] (an empty list)","[-1, 1]"],"answer":2,"explanation":"For an empty list, len(nums) is 0, causing ZeroDivisionError. Handle the empty case first."}
+    ],
+    "time-complexity": [
+      {"type":"mcq","difficulty":"easy","statement":"What is the time complexity of two nested loops, each running n times?","options":["O(n)","O(n log n)","O(n²)","O(2n)"],"answer":2,"explanation":"The inner body runs n × n times."},
+      {"type":"mcq","difficulty":"medium","statement":"What is the time complexity of: i = n; while i > 1: i = i // 2","options":["O(n)","O(log n)","O(√n)","O(1)"],"answer":1,"explanation":"i halves each time, so the loop runs about log₂ n times."},
+      {"type":"mcq","difficulty":"medium","statement":"A function has one loop over n items, followed (not nested) by another loop over n items. What is its time complexity?","options":["O(n)","O(n²)","O(2ⁿ)","O(log n)"],"answer":0,"explanation":"Sequential loops add: n + n = 2n, which is O(n)."}
+    ],
+    "space-complexity": [
+      {"type":"mcq","difficulty":"easy","statement":"What extra space does reversing an array in place with two pointers need?","options":["O(1)","O(n)","O(log n)","O(n²)"],"answer":0,"explanation":"Only a couple of index variables and a temporary are needed, regardless of n."},
+      {"type":"mcq","difficulty":"easy","statement":"What extra space does making a full copy of an n × n matrix need?","options":["O(n)","O(n²)","O(1)","O(log n)"],"answer":1,"explanation":"The copy holds n × n values."}
+    ]
+  }
+}
