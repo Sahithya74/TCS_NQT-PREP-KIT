@@ -1,0 +1,250 @@
+{
+  "number-system": {
+    "intro": "Number system questions test how numbers behave: divisibility, remainders, unit digits and types of numbers. They are quick marks once the rules are automatic.",
+    "concept": "Natural numbers start at 1, whole numbers include 0, integers include negatives. A prime has exactly two factors; 1 is neither prime nor composite. Unit digits of powers repeat in short cycles, so you only need the remainder of the power.",
+    "formulas": [
+      "Divisible by 3 or 9: sum of digits divisible by 3 or 9",
+      "Divisible by 4: last two digits divisible by 4; by 8: last three digits",
+      "Divisible by 11: (sum of odd-place digits − sum of even-place digits) is 0 or a multiple of 11",
+      "Unit digit cycles: 2, 3, 7, 8 repeat every 4; 4 and 9 every 2; 0, 1, 5, 6 never change"
+    ],
+    "examples": [
+      { "q": "Find the unit digit of 7^45.", "steps": ["Unit digits of 7^1, 7^2, 7^3, 7^4 are 7, 9, 3, 1 — a cycle of 4.", "45 ÷ 4 leaves remainder 1.", "So 7^45 ends like 7^1."], "answer": "7" }
+    ],
+    "mistakes": ["Calling 1 a prime number.", "For unit digits, using remainder 0 as 'position 0' — remainder 0 means the last item of the cycle (e.g. 7^44 ends in 1)."],
+    "recap": ["Learn divisibility rules for 2–11.", "Unit digit: find the cycle, then use power mod cycle length.", "2 is the only even prime."]
+  },
+  "hcf-and-lcm": {
+    "intro": "HCF is the largest number that divides all given numbers; LCM is the smallest number all of them divide. Questions on bells, tiles and groups are HCF/LCM in disguise.",
+    "concept": "Write each number as a product of primes. HCF takes the lowest power of each common prime; LCM takes the highest power of every prime that appears.",
+    "formulas": [
+      "HCF × LCM = product of the two numbers (for exactly two numbers)",
+      "HCF of fractions = HCF of numerators ÷ LCM of denominators",
+      "LCM of fractions = LCM of numerators ÷ HCF of denominators"
+    ],
+    "examples": [
+      { "q": "The HCF of two numbers is 12 and their LCM is 180. One number is 36. Find the other.", "steps": ["Product of the numbers = HCF × LCM = 12 × 180 = 2160.", "Other number = 2160 ÷ 36."], "answer": "60" }
+    ],
+    "applications": ["Bells ringing together again → LCM of intervals.", "Largest tile that fits a floor exactly → HCF of the sides."],
+    "mistakes": ["Using HCF × LCM = product for three numbers — it only holds for two.", "Mixing up which one 'largest' and 'smallest' questions need."],
+    "recap": ["Prime factorise first.", "HCF: lowest powers of common primes; LCM: highest powers of all primes.", "'Together again' = LCM, 'largest equal size' = HCF."]
+  },
+  "simplification": {
+    "intro": "Simplification checks that you apply the order of operations correctly and can approximate fast.",
+    "concept": "Follow BODMAS: Brackets, Orders (powers and roots), Division and Multiplication from left to right, then Addition and Subtraction from left to right. When options are far apart, round numbers to save time.",
+    "formulas": ["(a + b)² = a² + 2ab + b²", "(a − b)² = a² − 2ab + b²", "a² − b² = (a + b)(a − b)"],
+    "examples": [
+      { "q": "Simplify 18 ÷ 3 × 2 + 4² − 5.", "steps": ["Powers first: 4² = 16.", "Division and multiplication left to right: 18 ÷ 3 = 6, then 6 × 2 = 12.", "Then 12 + 16 − 5."], "answer": "23" }
+    ],
+    "mistakes": ["Doing multiplication before division when division comes first — they have equal priority, go left to right.", "Approximating when the options are very close together."],
+    "recap": ["BODMAS, with ÷/× and +/− left to right.", "Use algebraic identities to avoid long multiplication.", "Approximate only when options are well separated."]
+  },
+  "percentages": {
+    "intro": "Percent means 'per hundred'. Percentages appear on their own and inside profit, interest and data interpretation questions.",
+    "concept": "x% of y = x × y ÷ 100. A percentage change always compares with the original value. Two changes one after another do not simply add.",
+    "formulas": [
+      "Percentage change = (new − old) ÷ old × 100",
+      "Successive changes a% and b%: net = a + b + ab/100",
+      "If A is r% more than B, B is r/(100 + r) × 100 % less than A"
+    ],
+    "examples": [
+      { "q": "A price rises 20% and then falls 20%. What is the net change?", "steps": ["Net = 20 + (−20) + (20 × −20)/100.", "= 0 − 4."], "answer": "4% decrease" }
+    ],
+    "mistakes": ["Assuming +20% then −20% gives no change.", "Dividing by the new value instead of the original."],
+    "recap": ["Change is measured against the original.", "Use a + b + ab/100 for successive changes.", "Memorise fraction equivalents: 1/8 = 12.5%, 1/6 ≈ 16.67%."]
+  },
+  "profit-and-loss": {
+    "intro": "Profit and loss questions compare cost price (CP), selling price (SP) and marked price (MP).",
+    "concept": "Profit or loss percentage is always calculated on CP. Discount is always calculated on MP.",
+    "formulas": [
+      "Profit % = (SP − CP) ÷ CP × 100",
+      "SP = CP × (100 + profit%) ÷ 100",
+      "SP = MP × (100 − discount%) ÷ 100"
+    ],
+    "examples": [
+      { "q": "An item is marked ₹800. After a 10% discount the shop still makes a 20% profit. Find the CP.", "steps": ["SP = 800 × 90/100 = 720.", "SP = CP × 1.2, so CP = 720 ÷ 1.2."], "answer": "₹600" }
+    ],
+    "mistakes": ["Calculating profit % on SP.", "Calculating discount on CP."],
+    "recap": ["Profit/loss on CP, discount on MP.", "Multiply by (100 ± r)/100 instead of doing two steps.", "Draw the chain MP → SP → CP."]
+  },
+  "ratio-and-proportion": {
+    "intro": "A ratio compares two quantities of the same kind. Ratios are the language behind partnership, mixtures and work problems.",
+    "concept": "a : b means a/b. Multiplying both terms by the same number does not change the ratio, so treat ratio terms as 'parts'. Four numbers are in proportion when a : b = c : d.",
+    "formulas": ["a : b = c : d ⇔ a × d = b × c", "To divide N in ratio a : b : c, each part = N ÷ (a + b + c)", "Combine a : b and b : c by making the common term equal"],
+    "examples": [
+      { "q": "Divide ₹1200 in the ratio 2 : 3 : 5.", "steps": ["Total parts = 2 + 3 + 5 = 10.", "One part = 1200 ÷ 10 = 120.", "Shares are 2 × 120, 3 × 120 and 5 × 120."], "answer": "₹240, ₹360, ₹600" }
+    ],
+    "mistakes": ["Comparing quantities in different units (convert first).", "Adding a number to both terms and expecting the ratio to stay the same."],
+    "recap": ["Think in parts.", "Cross-multiply for proportion.", "Match the common term before combining ratios."]
+  },
+  "averages": {
+    "intro": "Average questions test whether you can move between the average and the total.",
+    "concept": "Average = total ÷ count, so total = average × count. Most problems become easy once you write both totals.",
+    "formulas": ["Average = sum ÷ number of items", "Average of consecutive numbers = (first + last) ÷ 2", "Removed value = old total − new total"],
+    "examples": [
+      { "q": "The average of 5 numbers is 20. After removing one number, the average of the rest is 18. Which number was removed?", "steps": ["Old total = 5 × 20 = 100.", "New total = 4 × 18 = 72.", "Removed number = 100 − 72."], "answer": "28" }
+    ],
+    "mistakes": ["Averaging two averages without weighting by their counts.", "Forgetting that the count changes when an item is added or removed."],
+    "recap": ["Convert averages into totals.", "Weighted average = Σ(value × count) ÷ Σcount.", "Consecutive numbers: average is the middle value."]
+  },
+  "simple-interest": {
+    "intro": "Simple interest grows by the same amount every year because it is always calculated on the original principal.",
+    "concept": "Interest each year = P × R ÷ 100, so over T years it is P × R × T ÷ 100. Amount = principal + interest.",
+    "formulas": ["SI = P × R × T ÷ 100", "A = P + SI", "If money doubles in T years at SI, R = 100 ÷ T"],
+    "examples": [
+      { "q": "Find the simple interest on ₹5000 at 8% per year for 3 years.", "steps": ["SI = 5000 × 8 × 3 ÷ 100."], "answer": "₹1200 (amount ₹6200)" }
+    ],
+    "mistakes": ["Using months as years — convert 6 months to 0.5 years.", "Giving the amount when the question asks for interest."],
+    "recap": ["SI is linear: same interest every year.", "Check the time unit.", "Interest vs amount: read the question twice."]
+  },
+  "compound-interest": {
+    "intro": "Compound interest adds each year's interest to the principal, so interest is earned on interest.",
+    "concept": "After n years at r% compounded yearly, the amount is P(1 + r/100)ⁿ. For half-yearly compounding, halve the rate and double the number of periods.",
+    "formulas": ["A = P(1 + r/100)ⁿ", "CI = A − P", "For 2 years: CI − SI = P(r/100)²"],
+    "examples": [
+      { "q": "Find the compound interest on ₹10,000 at 10% per year for 2 years.", "steps": ["A = 10000 × 1.1 × 1.1 = 12100.", "CI = 12100 − 10000."], "answer": "₹2100" }
+    ],
+    "mistakes": ["Forgetting to adjust rate and periods for half-yearly compounding.", "Using the SI formula for later years."],
+    "recap": ["Multiply by (1 + r/100) once per period.", "CI − SI for 2 years = P(r/100)².", "Half-yearly: r/2 and 2n."]
+  },
+  "time-and-work": {
+    "intro": "Time and work questions ask how long people working together take to finish a job.",
+    "concept": "Take the total work as the LCM of the individual days. Each person's daily work is total ÷ their days. Add daily work for people working together.",
+    "formulas": ["Rate = work ÷ time", "Together: 1/T = 1/A + 1/B", "Work = rate × time"],
+    "examples": [
+      { "q": "A can finish a job in 12 days and B in 18 days. How long together?", "steps": ["Total work = LCM(12, 18) = 36 units.", "A does 3 units/day, B does 2 units/day: 5 units/day together.", "Time = 36 ÷ 5."], "answer": "7.2 days" }
+    ],
+    "mistakes": ["Adding the days instead of the rates.", "Forgetting that efficiency and time are inversely proportional."],
+    "recap": ["Use LCM as total work.", "Add rates, never times.", "Twice as efficient = half the time."]
+  },
+  "pipes-and-cisterns": {
+    "intro": "Pipes and cisterns is time and work with a twist: some pipes fill, others empty.",
+    "concept": "Treat the tank capacity as LCM of the times. Filling pipes add work, emptying pipes (leaks) subtract.",
+    "formulas": ["Net rate = Σ filling rates − Σ emptying rates", "Time = capacity ÷ net rate"],
+    "examples": [
+      { "q": "Pipe A fills a tank in 10 hours and pipe B empties it in 15 hours. Both are open. How long to fill the tank?", "steps": ["Capacity = LCM(10, 15) = 30 units.", "A: +3 units/hour, B: −2 units/hour. Net = 1 unit/hour.", "Time = 30 ÷ 1."], "answer": "30 hours" }
+    ],
+    "mistakes": ["Adding the emptying pipe's rate instead of subtracting it."],
+    "recap": ["Inlet +, outlet −.", "LCM as capacity keeps numbers whole.", "Net rate decides the time."]
+  },
+  "time-speed-and-distance": {
+    "intro": "Speed problems connect distance, speed and time. Trains, boats and races all build on this.",
+    "concept": "Distance = speed × time. Keep units consistent: convert km/h to m/s by multiplying by 5/18. Average speed is total distance ÷ total time, not the mean of the speeds.",
+    "formulas": ["d = s × t", "km/h → m/s: × 5/18; m/s → km/h: × 18/5", "Equal distances at x and y: average speed = 2xy ÷ (x + y)"],
+    "examples": [
+      { "q": "A car goes to a town at 40 km/h and returns at 60 km/h. Find the average speed.", "steps": ["Equal distances, so average = 2 × 40 × 60 ÷ (40 + 60).", "= 4800 ÷ 100."], "answer": "48 km/h" }
+    ],
+    "mistakes": ["Taking the simple mean (50 km/h) for average speed.", "Mixing km/h with metres and seconds."],
+    "recap": ["Check units first.", "Average speed = total distance ÷ total time.", "For a fixed distance, speed and time are inversely proportional."]
+  },
+  "problems-on-trains": {
+    "intro": "Train questions are speed–distance questions where the train's own length matters.",
+    "concept": "To pass a pole or a person, a train covers its own length. To pass a platform or another train, it covers both lengths. Use relative speed when both are moving.",
+    "formulas": ["Pass a pole: time = train length ÷ speed", "Pass a platform: time = (train + platform) ÷ speed", "Same direction: relative speed = difference; opposite: sum"],
+    "examples": [
+      { "q": "A 150 m train at 54 km/h crosses a 300 m platform. How long does it take?", "steps": ["54 km/h = 54 × 5/18 = 15 m/s.", "Distance = 150 + 300 = 450 m.", "Time = 450 ÷ 15."], "answer": "30 seconds" }
+    ],
+    "mistakes": ["Forgetting to add the platform length.", "Using the sum of speeds for trains moving in the same direction."],
+    "recap": ["Pole/person: own length; platform/train: both lengths.", "Convert km/h to m/s.", "Same direction subtract, opposite add."]
+  },
+  "boats-and-streams": {
+    "intro": "A stream helps a boat going downstream and slows it going upstream.",
+    "concept": "If the boat's speed in still water is u and the stream's speed is v, downstream speed is u + v and upstream speed is u − v.",
+    "formulas": ["Downstream D = u + v, upstream U = u − v", "u = (D + U) ÷ 2", "v = (D − U) ÷ 2"],
+    "examples": [
+      { "q": "A boat goes 16 km/h downstream and 10 km/h upstream. Find the boat and stream speeds.", "steps": ["Boat = (16 + 10) ÷ 2 = 13.", "Stream = (16 − 10) ÷ 2 = 3."], "answer": "Boat 13 km/h, stream 3 km/h" }
+    ],
+    "mistakes": ["Swapping the formulas for boat and stream speed."],
+    "recap": ["Down = u + v, up = u − v.", "Half the sum = boat, half the difference = stream."]
+  },
+  "mixtures-and-alligation": {
+    "intro": "Alligation is a shortcut for finding the ratio in which two ingredients at different prices are mixed.",
+    "concept": "Place the cheaper and dearer prices on top and the mean price in the middle. The ratio cheaper : dearer equals (dearer − mean) : (mean − cheaper).",
+    "formulas": ["Cheaper : Dearer = (d − m) : (m − c)", "Repeated replacement: final = initial × (1 − x/total)ⁿ"],
+    "examples": [
+      { "q": "Rice at ₹30/kg and ₹45/kg is mixed to make rice worth ₹36/kg. In what ratio?", "steps": ["(45 − 36) : (36 − 30) = 9 : 6.", "Simplify."], "answer": "3 : 2" }
+    ],
+    "mistakes": ["Writing the differences in the wrong order.", "Using alligation when the mean is not between the two prices."],
+    "recap": ["Cross differences give the ratio.", "The mean must lie between the two values.", "Works for prices, percentages and speeds alike."]
+  },
+  "problems-on-ages": {
+    "intro": "Age problems become simple linear equations once you pick one unknown.",
+    "concept": "Let the present age be x. Everyone ages by the same number of years, so the difference between two people's ages never changes.",
+    "formulas": ["After n years: age + n; n years ago: age − n", "Age difference is constant"],
+    "examples": [
+      { "q": "A father is three times as old as his son. In 10 years he will be twice as old. Find their ages now.", "steps": ["Son = x, father = 3x.", "3x + 10 = 2(x + 10).", "3x + 10 = 2x + 20, so x = 10."], "answer": "Son 10, father 30" }
+    ],
+    "mistakes": ["Adding years to only one person.", "Answering with the age at the wrong time (now vs future)."],
+    "recap": ["One variable for present age.", "Shift both ages by the same years.", "Check the answer in the original sentence."]
+  },
+  "partnership": {
+    "intro": "In a partnership, profit is shared in proportion to how much each partner invested and for how long.",
+    "concept": "Each partner's share is proportional to capital × time. If everyone invests for the same time, the ratio of capitals is enough.",
+    "formulas": ["Profit share ∝ capital × months"],
+    "examples": [
+      { "q": "A invests ₹5000 for 12 months and B ₹6000 for 8 months. Share a profit of ₹1800.", "steps": ["A : B = 5000 × 12 : 6000 × 8 = 60000 : 48000 = 5 : 4.", "One part = 1800 ÷ 9 = 200."], "answer": "A ₹1000, B ₹800" }
+    ],
+    "mistakes": ["Ignoring the time each partner stayed in the business."],
+    "recap": ["Ratio = capital × time.", "Simplify before dividing the profit."]
+  },
+  "permutations-and-combinations": {
+    "intro": "Permutations count arrangements (order matters); combinations count selections (order does not).",
+    "concept": "Ask: if I swap two chosen items, is it a different outcome? If yes, use permutations; if no, combinations.",
+    "formulas": ["nPr = n! ÷ (n − r)!", "nCr = n! ÷ (r!(n − r)!)", "Arrangements with repeats: n! ÷ (p! q! …)", "Circular arrangements of n: (n − 1)!"],
+    "examples": [
+      { "q": "In how many ways can the letters of LEVEL be arranged?", "steps": ["5 letters with L twice and E twice.", "5! ÷ (2! × 2!) = 120 ÷ 4."], "answer": "30" }
+    ],
+    "mistakes": ["Using permutations for committees or teams.", "Forgetting to divide by repeated letters."],
+    "recap": ["Order matters → P; order doesn't → C.", "Divide by factorials of repeats.", "nCr = nC(n−r)."]
+  },
+  "probability": {
+    "intro": "Probability measures how likely an event is, from 0 (impossible) to 1 (certain).",
+    "concept": "When outcomes are equally likely, probability = favourable outcomes ÷ total outcomes. For independent events, multiply the probabilities.",
+    "formulas": ["P(E) = favourable ÷ total", "P(not E) = 1 − P(E)", "Independent: P(A and B) = P(A) × P(B)", "P(A or B) = P(A) + P(B) − P(A and B)"],
+    "examples": [
+      { "q": "Two dice are rolled. What is the probability that the sum is 7?", "steps": ["Total outcomes = 36.", "Favourable: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) = 6.", "6 ÷ 36."], "answer": "1/6" }
+    ],
+    "mistakes": ["Counting (1,6) and (6,1) as the same outcome with two dice.", "Adding probabilities of events that can happen together without subtracting the overlap."],
+    "recap": ["List the sample space when it is small.", "'At least one' = 1 − P(none).", "Multiply for 'and' with independent events."]
+  },
+  "statistics": {
+    "intro": "Basic statistics summarises data with a single number: mean, median or mode.",
+    "concept": "Mean is the average, median is the middle value after sorting, mode is the most frequent value, and range is max − min.",
+    "formulas": ["Mean = sum ÷ count", "Median: middle value (average of the two middle values if count is even)", "Range = maximum − minimum"],
+    "examples": [
+      { "q": "Find the mean, median and mode of 3, 7, 7, 2, 9.", "steps": ["Sorted: 2, 3, 7, 7, 9.", "Mean = 28 ÷ 5 = 5.6.", "Median = 7 (third value). Mode = 7."], "answer": "Mean 5.6, median 7, mode 7" }
+    ],
+    "mistakes": ["Finding the median without sorting first."],
+    "recap": ["Sort before the median.", "Mode can be more than one value.", "Mean is pulled by extreme values; the median is not."]
+  },
+  "data-interpretation": {
+    "intro": "Data interpretation gives a table or chart and asks several calculation questions about it.",
+    "concept": "Read the title, units and scale before calculating. Most questions are percentages, ratios, averages or growth rates.",
+    "formulas": ["Growth % = (this year − last year) ÷ last year × 100", "Share % = part ÷ total × 100"],
+    "examples": [
+      { "q": "Sales were 240 units in 2022 and 300 units in 2023. Find the growth.", "steps": ["Increase = 60.", "60 ÷ 240 × 100."], "answer": "25%" }
+    ],
+    "mistakes": ["Ignoring units such as 'in thousands'.", "Calculating growth on the new year's value."],
+    "recap": ["Units and scale first.", "Approximate when options are far apart.", "Reuse numbers across questions on the same chart."]
+  },
+  "mensuration": {
+    "intro": "Mensuration covers area, perimeter, surface area and volume of common shapes.",
+    "concept": "Area is 2-D (square units), volume is 3-D (cubic units). Many solids are made of familiar shapes, so break them into parts.",
+    "formulas": ["Rectangle: area lb, perimeter 2(l + b)", "Circle: area πr², circumference 2πr", "Cylinder: volume πr²h, curved surface 2πrh", "Cone: volume ⅓πr²h; sphere: volume ⁴⁄₃πr³, surface 4πr²", "Cube: volume a³, surface 6a²"],
+    "examples": [
+      { "q": "Find the volume of a cylinder with radius 7 cm and height 10 cm.", "steps": ["V = πr²h = 22/7 × 49 × 10.", "= 22 × 7 × 10."], "answer": "1540 cm³" }
+    ],
+    "mistakes": ["Using the diameter as the radius.", "Mixing cm and m in the same calculation."],
+    "recap": ["Check radius vs diameter.", "Keep units consistent.", "Use π = 22/7 when the radius is a multiple of 7."]
+  },
+  "geometry": {
+    "intro": "Geometry questions test angle facts, triangles, circles and polygons.",
+    "concept": "Angles in a triangle add up to 180°. The exterior angle equals the sum of the two opposite interior angles. Similar triangles have equal angles and proportional sides.",
+    "formulas": ["Pythagoras: a² + b² = c²", "Sum of interior angles of an n-sided polygon = (n − 2) × 180°", "Each exterior angle of a regular n-gon = 360° ÷ n", "Angle in a semicircle = 90°"],
+    "examples": [
+      { "q": "Find each interior angle of a regular hexagon.", "steps": ["Sum = (6 − 2) × 180 = 720°.", "Each = 720 ÷ 6."], "answer": "120°" }
+    ],
+    "mistakes": ["Applying Pythagoras to a triangle that is not right-angled."],
+    "recap": ["Triangle angles sum to 180°.", "Polygon sum (n − 2) × 180°.", "Common triples: 3-4-5, 5-12-13, 8-15-17."]
+  }
+}
