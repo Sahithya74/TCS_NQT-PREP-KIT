@@ -32,9 +32,12 @@
 - [x] Revision Centre + bookmarks
 
 ## Phase 6 – Coding & analytics
-- [ ] Monaco coding lab (clearly labelled simulated preview)
-- [ ] Analytics dashboard + recommendations, profile
+- [x] Coding lab: Monaco editor (Python, Java, C/C++ highlighting), 11 problems, hints, solutions
+- [x] Python runs in the browser (Pyodide worker, 5 s limit); Java/C/C++ use self-review unless Judge0 is configured
+- [x] Analytics page (daily activity, score history, section progress, weak/strong topics, recommendations)
+- [x] Profile page (account, daily goal, preferences, saved lessons, test history)
 
 ## Phase 7 – Admin & polish
-- [ ] Admin CMS (RBAC)
+- [x] Admin CMS with RBAC: syllabus and notes, lessons (validated JSON), question bank, mock template, students
+- [x] Admin edits are kept when the seed script runs again (source = admin)
 - [ ] Responsive, security, performance pass; deployment docs; QA
