@@ -1,18 +1,12 @@
-import 'dotenv/config';
 import fs from 'node:fs';
 import path from 'node:path';
 import mysql from 'mysql2/promise';
+import { connectionOptions } from './config.js';
 
 /** Applies each db/migrations/*.sql file once, in name order, recording it in schema_migrations. */
 const dir = path.resolve('db/migrations');
 const name = process.env.DB_NAME ?? 'nqt_prepverse';
-const conn = await mysql.createConnection({
-  host: process.env.DB_HOST ?? '127.0.0.1',
-  port: Number(process.env.DB_PORT ?? 3306),
-  user: process.env.DB_USER ?? 'root',
-  password: process.env.DB_PASSWORD ?? '',
-  multipleStatements: true,
-});
+const conn = await mysql.createConnection({ ...connectionOptions(), multipleStatements: true });
 try {
   await conn.query(`CREATE DATABASE IF NOT EXISTS \`${name}\` CHARACTER SET utf8mb4`);
   await conn.query(`USE \`${name}\``);
