@@ -1,0 +1,252 @@
+{
+  "number-series": {
+    "intro": "Find the rule behind a sequence of numbers and use it to get the missing term.",
+    "concept": "Check in this order: differences, second differences, ratios, squares/cubes, alternate terms, and combinations such as ×2 + 1.",
+    "formulas": ["Squares: 1, 4, 9, 16, 25…; cubes: 1, 8, 27, 64, 125…", "n(n + 1): 2, 6, 12, 20, 30…"],
+    "examples": [
+      { "q": "2, 6, 12, 20, 30, ?", "steps": ["Differences: 4, 6, 8, 10 — increasing by 2.", "Next difference is 12, so 30 + 12."], "answer": "42" }
+    ],
+    "mistakes": ["Stopping at the first pattern that fits only some terms — check every term."],
+    "recap": ["Differences first.", "If numbers grow fast, try ratios or powers.", "Try alternate terms for zig-zag series."]
+  },
+  "alphabet-series": {
+    "intro": "Letter series work like number series once you convert letters to their positions.",
+    "concept": "Use A = 1 to Z = 26. Remember EJOTY = 5, 10, 15, 20, 25 to find any position fast. Reverse position = 27 − position.",
+    "formulas": ["Position of a letter from the end = 27 − position", "EJOTY: E5, J10, O15, T20, Y25"],
+    "examples": [
+      { "q": "A, C, F, J, O, ?", "steps": ["Positions: 1, 3, 6, 10, 15.", "Differences: 2, 3, 4, 5 → next is 6.", "15 + 6 = 21."], "answer": "U" }
+    ],
+    "mistakes": ["Counting letters on fingers instead of using EJOTY."],
+    "recap": ["Convert to numbers.", "Use EJOTY anchors.", "Wrap around after Z if needed."]
+  },
+  "alphanumeric-series": {
+    "intro": "These series mix letters, numbers and symbols, often following two rules at once.",
+    "concept": "Split each term into its letter part and number part, and find a rule for each separately.",
+    "examples": [
+      { "q": "2A, 4C, 6E, 8G, ?", "steps": ["Numbers increase by 2: next is 10.", "Letters skip one: A, C, E, G → next is I."], "answer": "10I" }
+    ],
+    "mistakes": ["Trying to find one rule for the combined term."],
+    "recap": ["Separate letters and numbers.", "Check each part's pattern independently."]
+  },
+  "coding-and-decoding": {
+    "intro": "A word is coded by a rule. Find the rule from the example and apply it.",
+    "concept": "Common rules: shift each letter by a fixed number, reverse the word, use opposite letters (A↔Z), or replace letters with their positions.",
+    "formulas": ["Opposite letter pairs: A–Z, B–Y, C–X… (sum of positions = 27)"],
+    "examples": [
+      { "q": "If CAT is written as DBU, how is DOG written?", "steps": ["C→D, A→B, T→U: each letter moves +1.", "D→E, O→P, G→H."], "answer": "EPH" }
+    ],
+    "mistakes": ["Checking the rule on only one letter."],
+    "recap": ["Write positions under each letter.", "Look for a constant shift or reversal.", "Verify the rule on the full example."]
+  },
+  "blood-relations": {
+    "intro": "Blood relation questions describe family links in words and ask how two people are related.",
+    "concept": "Draw a small family tree: generations as levels, marriage as a horizontal double line, and a symbol for gender. Decode long sentences from the end.",
+    "definitions": [
+      { "term": "Paternal / maternal", "meaning": "on the father's / mother's side" },
+      { "term": "Sibling", "meaning": "brother or sister" }
+    ],
+    "examples": [
+      { "q": "Pointing to a man, Riya says, 'His mother is the only daughter of my mother.' How is the man related to Riya?", "steps": ["The only daughter of Riya's mother is Riya herself.", "So the man's mother is Riya."], "answer": "He is Riya's son" }
+    ],
+    "mistakes": ["Assuming gender from a name when it is not stated.", "Trying to solve long chains in your head."],
+    "recap": ["Always draw the tree.", "Start from the speaker ('my').", "Mark gender only when given."]
+  },
+  "direction-sense": {
+    "intro": "Direction questions track a person's movements and ask for the final position or direction.",
+    "concept": "Draw each step on rough paper with North at the top. A right turn while facing North means facing East. Use Pythagoras for the straight-line distance.",
+    "formulas": ["Right turn: N→E→S→W→N; left turn: N→W→S→E→N", "Shortest distance = √(horizontal² + vertical²)"],
+    "examples": [
+      { "q": "A man walks 3 km North, turns right and walks 4 km. How far is he from the start?", "steps": ["After turning right from North he faces East.", "Distance = √(3² + 4²)."], "answer": "5 km, towards the North-East" }
+    ],
+    "mistakes": ["Turning relative to the page instead of the direction the person is facing."],
+    "recap": ["Draw every step.", "Turns are relative to the current direction.", "Use 3-4-5 style triples for distances."]
+  },
+  "seating-arrangements": {
+    "intro": "Place people in a row or around a table using the given clues.",
+    "concept": "Start with the most definite clue (fixed positions), then add relative clues. In a row facing North, right is your right. In a circle facing the centre, right means anticlockwise.",
+    "examples": [
+      { "q": "A, B and C sit in a row facing North. B is immediately right of A, and C is immediately right of B. Who sits in the middle?", "steps": ["Order from left: A, B, C."], "answer": "B" }
+    ],
+    "mistakes": ["Forgetting to flip left and right for people facing South or away from the centre."],
+    "recap": ["Fixed clues first.", "Draw the arrangement and update it.", "Keep alternative cases until a clue rules them out."]
+  },
+  "logical-puzzles": {
+    "intro": "Puzzles give several people and attributes and some clues. Find who has what.",
+    "concept": "Make a grid with people as rows and attributes as columns. Mark ✓ and ✗ from each clue; when one option is left in a row, it must be true.",
+    "examples": [
+      { "q": "Ann, Ben and Cal each own one pet: a cat, a dog or a fish. Ann owns neither the dog nor the fish. Ben does not own the fish. Who owns the fish?", "steps": ["Ann must own the cat.", "Ben can't own the fish, so Ben owns the dog.", "The fish is left for Cal."], "answer": "Cal" }
+    ],
+    "mistakes": ["Holding information in memory instead of a grid."],
+    "recap": ["Use a grid.", "Apply definite clues first.", "Re-check all clues at the end."]
+  },
+  "syllogisms": {
+    "intro": "Syllogisms give statements about groups and ask which conclusions definitely follow.",
+    "concept": "Draw Venn diagrams. A conclusion follows only if it is true in every possible diagram, not just one.",
+    "formulas": ["All A are B + All B are C → All A are C", "All A are B + Some B are C → no definite link between A and C", "Some A are B → Some B are A"],
+    "examples": [
+      { "q": "All pens are books. All books are bags. Does 'All pens are bags' follow?", "steps": ["Pens circle inside books, books circle inside bags.", "So pens are inside bags in every diagram."], "answer": "Yes, it follows" }
+    ],
+    "mistakes": ["Using real-world knowledge instead of the given statements.", "Accepting a conclusion that is only possibly true."],
+    "recap": ["Draw the smallest diagram that fits.", "Look for a diagram where the conclusion fails.", "'Some' means at least one."]
+  },
+  "analogies": {
+    "intro": "Analogies ask you to find a pair with the same relationship as a given pair.",
+    "concept": "State the relationship in a sentence: 'A doctor works in a hospital.' Then test each option with the same sentence.",
+    "examples": [
+      { "q": "Doctor : Hospital :: Teacher : ?", "steps": ["A doctor works in a hospital.", "A teacher works in a…"], "answer": "School" }
+    ],
+    "mistakes": ["Choosing an option that is related but not in the same way."],
+    "recap": ["Name the relationship.", "Apply the same sentence to the options.", "For numbers, look for squares, cubes or multiples."]
+  },
+  "classification": {
+    "intro": "Find the odd one out from a group where all but one share a property.",
+    "concept": "Look for the common property: category, prime numbers, vowels, symmetry or a number pattern.",
+    "examples": [
+      { "q": "Find the odd one: 3, 5, 7, 9, 11.", "steps": ["3, 5, 7 and 11 are prime.", "9 = 3 × 3 is not prime."], "answer": "9" }
+    ],
+    "mistakes": ["Picking the first difference you notice — check that the others truly share one property."],
+    "recap": ["Find what the majority share.", "Check primes, squares, parity and categories."]
+  },
+  "data-sufficiency": {
+    "intro": "Decide whether the given statements are enough to answer a question — you don't need the actual answer.",
+    "concept": "Check statement I alone, then statement II alone, then both together. Stop as soon as you know whether the data is enough.",
+    "formulas": ["Usual options: I alone, II alone, either alone, both together, neither"],
+    "examples": [
+      { "q": "x is an integer. Is x even? (I) x² is even. (II) x + 3 is odd.", "steps": ["I: if x² is even, x is even — sufficient.", "II: x + 3 odd means x is even — sufficient."], "answer": "Either statement alone is sufficient" }
+    ],
+    "mistakes": ["Solving completely when it isn't needed.", "Carrying information from statement I into statement II when judging II alone."],
+    "recap": ["Judge each statement alone first.", "Only combine if neither works alone.", "Sufficient means one definite answer."]
+  },
+  "statement-and-conclusion": {
+    "intro": "Decide which conclusions follow directly from a statement.",
+    "concept": "A conclusion follows only if it is directly supported by the statement. Treat the statement as true even if it seems unrealistic, and don't add outside facts.",
+    "examples": [
+      { "q": "Statement: 'All students must submit the form by Friday.' Conclusion: 'A form submitted on Saturday may not be accepted.'", "steps": ["The deadline is Friday, so a Saturday form misses it."], "answer": "Follows" }
+    ],
+    "mistakes": ["Accepting conclusions that need extra assumptions.", "Rejecting a conclusion because it seems obvious."],
+    "recap": ["Stay inside the statement.", "Extreme words (only, always) usually do not follow."]
+  },
+  "statement-and-assumption": {
+    "intro": "An assumption is something the speaker takes for granted without saying it.",
+    "concept": "Ask: 'Would the statement make sense if this were false?' If not, it is an implicit assumption.",
+    "examples": [
+      { "q": "Statement: 'Use this toothpaste for whiter teeth.' Assumption: 'People want whiter teeth.'", "steps": ["The advert only makes sense if people want whiter teeth."], "answer": "Implicit" }
+    ],
+    "mistakes": ["Choosing assumptions that are reasonable but not needed by the statement."],
+    "recap": ["Use the negation test.", "Assumptions are unstated, not repeated facts."]
+  },
+  "statement-and-argument": {
+    "intro": "Decide whether an argument for or against a proposal is strong or weak.",
+    "concept": "A strong argument is directly relevant, important and logical. Weak arguments are emotional, trivial, vague or based on a single example.",
+    "examples": [
+      { "q": "Should helmets be compulsory for two-wheeler riders? Argument: 'Yes, helmets greatly reduce head injuries in accidents.'", "steps": ["It is relevant and about a serious outcome."], "answer": "Strong" }
+    ],
+    "mistakes": ["Calling an argument strong because you agree with it."],
+    "recap": ["Relevant + important + logical = strong.", "Ignore personal opinion."]
+  },
+  "decision-making": {
+    "intro": "Apply a set of eligibility rules to candidates and decide the outcome for each.",
+    "concept": "List the conditions and check each candidate against every one. Exceptions (e.g. 'if not, refer to the manager') apply only when stated.",
+    "examples": [
+      { "q": "Rule: age at least 21 and score at least 60%. A candidate is 22 with 58%. Decision?", "steps": ["Age passes, score fails."], "answer": "Not selected" }
+    ],
+    "mistakes": ["Assuming missing data is fine — missing information usually means 'data inadequate'."],
+    "recap": ["Make a checklist.", "Apply exceptions exactly as written."]
+  },
+  "ranking-and-ordering": {
+    "intro": "Ranking questions give positions from both ends and ask for totals or positions.",
+    "concept": "Total people = position from left + position from right − 1.",
+    "formulas": ["Total = L + R − 1", "Position from one end = total − position from other end + 1"],
+    "examples": [
+      { "q": "Ravi is 7th from the left and 12th from the right in a row. How many people are in the row?", "steps": ["7 + 12 − 1."], "answer": "18" }
+    ],
+    "mistakes": ["Forgetting to subtract 1 (the person is counted twice)."],
+    "recap": ["L + R − 1.", "Draw a line for comparisons (taller, heavier)."]
+  },
+  "clocks": {
+    "intro": "Clock questions ask for the angle between the hands or when they meet.",
+    "concept": "The minute hand moves 6° per minute; the hour hand moves 0.5° per minute. The angle at H hours M minutes is |30H − 5.5M|.",
+    "formulas": ["Angle = |30H − 5.5M| (subtract from 360 if over 180)", "Hands overlap every 65 5⁄11 minutes"],
+    "examples": [
+      { "q": "Find the angle between the hands at 3:20.", "steps": ["|30 × 3 − 5.5 × 20| = |90 − 110|."], "answer": "20°" }
+    ],
+    "mistakes": ["Forgetting the hour hand moves between hours."],
+    "recap": ["|30H − 5.5M|.", "Use 360 − angle for the reflex angle."]
+  },
+  "calendars": {
+    "intro": "Calendar questions ask which day of the week a date falls on.",
+    "concept": "Count 'odd days' — extra days beyond complete weeks. An ordinary year has 1 odd day and a leap year has 2.",
+    "formulas": ["Leap year: divisible by 4; century years only if divisible by 400", "Month odd days: 31 days → 3, 30 days → 2, Feb → 0 (or 1 in a leap year)"],
+    "examples": [
+      { "q": "1 January 2023 was a Sunday. What day was 1 January 2024?", "steps": ["2023 is not a leap year: 1 odd day.", "Sunday + 1."], "answer": "Monday" }
+    ],
+    "mistakes": ["Treating 1900 as a leap year."],
+    "recap": ["Count odd days.", "Check leap years carefully.", "Day shifts by 1 or 2 each year."]
+  },
+  "mathematical-operations": {
+    "intro": "Symbols are given new meanings; substitute them and evaluate.",
+    "concept": "Replace every symbol first, then apply BODMAS to the new expression.",
+    "examples": [
+      { "q": "If + means ×, × means −, − means ÷ and ÷ means +, find 8 + 2 × 6 − 3 ÷ 1.", "steps": ["Substitute: 8 × 2 − 6 ÷ 3 + 1.", "= 16 − 2 + 1."], "answer": "15" }
+    ],
+    "mistakes": ["Evaluating while substituting, which mixes up the order."],
+    "recap": ["Substitute everything, then calculate.", "BODMAS applies to the new expression."]
+  },
+  "non-verbal-reasoning": {
+    "intro": "Figure series and matrices test whether you can see how shapes change.",
+    "concept": "Track one element at a time: rotation (by 45° or 90°), number of elements, shading, size and position.",
+    "examples": [
+      { "q": "An arrow points up, then right, then down. What comes next?", "steps": ["It rotates 90° clockwise each step."], "answer": "An arrow pointing left" }
+    ],
+    "mistakes": ["Trying to track every change at once."],
+    "recap": ["One element at a time.", "Common changes: rotate, add/remove, shade, move."]
+  },
+  "mirror-images": {
+    "intro": "A mirror image flips left and right; top and bottom stay the same.",
+    "concept": "For a mirror placed on the right (vertical mirror), each point keeps its height but its left–right position is reversed.",
+    "formulas": ["Mirror time = 11:60 − actual time (for times between 1:00 and 11:00)"],
+    "examples": [
+      { "q": "A clock shows 3:15. What time does its mirror image show?", "steps": ["11:60 − 3:15 = 8:45."], "answer": "8:45" }
+    ],
+    "mistakes": ["Flipping top and bottom too."],
+    "recap": ["Left ↔ right only.", "Letters like A, H, M, O, T look the same in a vertical mirror."]
+  },
+  "water-images": {
+    "intro": "A water image is a reflection in water: top and bottom flip, left and right stay.",
+    "concept": "Each point keeps its left–right position but its vertical position is reversed.",
+    "examples": [
+      { "q": "Which letter looks the same in its water image: E, F, G or J?", "steps": ["E is symmetric about a horizontal line; F, G and J are not."], "answer": "E" }
+    ],
+    "mistakes": ["Confusing water images with mirror images."],
+    "recap": ["Top ↔ bottom only.", "Letters like B, C, D, E, H, I, K, O, X look the same."]
+  },
+  "paper-folding-and-cutting": {
+    "intro": "A paper is folded, punched or cut, and you must picture it unfolded.",
+    "concept": "Unfold one step at a time. Each hole or cut is reflected across the fold line it was made through.",
+    "examples": [
+      { "q": "A square sheet is folded in half twice and one hole is punched through all layers. How many holes appear when it is opened?", "steps": ["Two folds make 4 layers.", "One punch goes through all 4 layers."], "answer": "4" }
+    ],
+    "mistakes": ["Unfolding all folds at once."],
+    "recap": ["Holes = layers punched.", "Reflect across each fold line in reverse order."]
+  },
+  "cubes-and-dice": {
+    "intro": "Cube questions ask about painted cubes cut into smaller cubes and about opposite faces of dice.",
+    "concept": "For a cube painted on all faces and cut into n × n × n small cubes, count by position: corners, edges, faces and the inside.",
+    "formulas": ["Three faces painted (corners): 8", "Two faces: 12(n − 2)", "One face: 6(n − 2)²", "No face: (n − 2)³", "Dice: two faces sharing an edge can never be opposite"],
+    "examples": [
+      { "q": "A painted cube is cut into 64 equal small cubes. How many have no paint?", "steps": ["64 = 4³, so n = 4.", "No paint = (4 − 2)³."], "answer": "8" }
+    ],
+    "mistakes": ["Using n = 64 instead of n = 4."],
+    "recap": ["Find n from the total.", "Corners 8, edges 12(n − 2), faces 6(n − 2)², inside (n − 2)³."]
+  },
+  "visual-spatial-reasoning": {
+    "intro": "Spatial questions ask you to count shapes, rotate figures or find hidden figures.",
+    "concept": "Count systematically by size: smallest shapes first, then shapes made of 2, 4 or more pieces.",
+    "formulas": ["Squares in an n × n grid = 1² + 2² + … + n²"],
+    "examples": [
+      { "q": "How many squares are there in a 3 × 3 grid?", "steps": ["1 × 1: 9, 2 × 2: 4, 3 × 3: 1."], "answer": "14" }
+    ],
+    "mistakes": ["Counting randomly and missing larger shapes."],
+    "recap": ["Count by size.", "Label regions to avoid double counting."]
+  }
+}
