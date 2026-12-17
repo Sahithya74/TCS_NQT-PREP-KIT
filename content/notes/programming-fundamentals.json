@@ -1,0 +1,174 @@
+{
+  "introduction-to-programming": {
+    "intro": "A program is a precise list of instructions a computer follows. This topic covers how code turns into something a computer runs.",
+    "concept": "An algorithm is a step-by-step method; a program is that algorithm written in a programming language. A compiler translates the whole program before running it (C, C++); an interpreter runs it line by line (Python). Java compiles to bytecode that the JVM runs.",
+    "definitions": [
+      { "term": "Algorithm", "meaning": "a finite, ordered set of steps that solves a problem" },
+      { "term": "Compiler", "meaning": "translates the whole source code into machine code before execution" },
+      { "term": "Interpreter", "meaning": "translates and runs code one statement at a time" },
+      { "term": "Syntax error", "meaning": "code that breaks the language's grammar; found before running" }
+    ],
+    "mistakes": ["Confusing syntax errors (won't compile) with logic errors (runs but gives wrong output)."],
+    "recap": ["Algorithm first, then code.", "Compiled vs interpreted languages.", "Syntax vs runtime vs logic errors."]
+  },
+  "variables": {
+    "intro": "A variable is a named box in memory that holds a value.",
+    "concept": "Assignment copies a value into a variable. For simple types, copying one variable into another does not link them — later changes to one don't affect the other.",
+    "examples": [
+      { "q": "What is printed?\nx = 5\ny = x\nx = 10\nprint(y)", "steps": ["y receives a copy of 5.", "Changing x later does not change y."], "answer": "5" }
+    ],
+    "mistakes": ["Using a variable before giving it a value (garbage value in C, error in Python/Java).", "Thinking y = x keeps them linked for numbers."],
+    "recap": ["Declare, initialise, then use.", "Assignment copies the value for simple types.", "Scope decides where a variable can be used."]
+  },
+  "data-types": {
+    "intro": "A data type tells the computer what kind of value a variable holds and how much memory it needs.",
+    "concept": "Common types: int (whole numbers), float/double (decimals), char (single character), bool (true/false). Integer division drops the decimal part in C, C++ and Java.",
+    "formulas": ["Typical C sizes: char 1 byte, int 4 bytes, float 4 bytes, double 8 bytes", "C/Java: 7 / 2 = 3 (int), 7 / 2.0 = 3.5", "Python 3: 7 / 2 = 3.5, 7 // 2 = 3"],
+    "examples": [
+      { "q": "In C, what is the value of x after: float x = 7 / 2;", "steps": ["7 / 2 uses integer division → 3.", "3 is then stored in a float → 3.0."], "answer": "3.0 (printed as 3.000000 with %f)" }
+    ],
+    "mistakes": ["Expecting 7 / 2 to be 3.5 with two integers in C or Java.", "Overflow when a value exceeds the type's range."],
+    "recap": ["Type decides size and operations.", "int / int is integer division in C and Java.", "Cast one operand to get a decimal result."]
+  },
+  "operators": {
+    "intro": "Operators perform operations on values: arithmetic, comparison, logic and assignment.",
+    "concept": "Precedence decides which operator runs first: unary, then * / %, then + −, then comparisons, then logical AND, then logical OR, then assignment.",
+    "formulas": ["Precedence: () > unary > * / % > + − > < <= > >= > == != > && > || > =", "&& and || short-circuit: the right side may not run"],
+    "examples": [
+      { "q": "Evaluate 5 + 3 * 2 > 10 && 4 % 3 == 1 (C/Java).", "steps": ["3 * 2 = 6, 5 + 6 = 11, 11 > 10 is true.", "4 % 3 = 1, 1 == 1 is true.", "true && true."], "answer": "true (1 in C)" }
+    ],
+    "mistakes": ["Using = (assignment) instead of == (comparison) inside if.", "Assuming the right side of && always runs."],
+    "recap": ["Learn the precedence order.", "When unsure, add brackets.", "Short-circuit can skip side effects."]
+  },
+  "conditional-statements": {
+    "intro": "Conditionals choose which code runs based on a condition.",
+    "concept": "if / else if / else checks conditions in order and runs only the first true branch. In switch, execution 'falls through' to the next case unless there is a break.",
+    "examples": [
+      { "q": "What does this C code print?\nint x = 2;\nswitch (x) {\n  case 1: printf(\"A\");\n  case 2: printf(\"B\");\n  case 3: printf(\"C\");\n}", "steps": ["Execution jumps to case 2 and prints B.", "There is no break, so it falls through and prints C."], "answer": "BC" }
+    ],
+    "mistakes": ["Forgetting break in switch.", "Writing if (x = 5) instead of if (x == 5)."],
+    "recap": ["Only the first true branch runs.", "switch falls through without break.", "Order else-if conditions from most specific to least."]
+  },
+  "loops": {
+    "intro": "Loops repeat a block of code while a condition holds.",
+    "concept": "for loops suit a known number of repetitions; while loops run while a condition is true; do-while always runs at least once because it checks the condition at the end.",
+    "examples": [
+      { "q": "How many times does the body run?\nfor (int i = 0; i < 5; i += 2) { … }", "steps": ["i takes 0, 2, 4.", "At i = 6 the condition fails."], "answer": "3 times" }
+    ],
+    "mistakes": ["Off-by-one errors with < versus <=.", "Forgetting to update the loop variable, causing an infinite loop."],
+    "recap": ["List the values the loop variable takes.", "do-while runs at least once.", "break exits the loop; continue skips to the next iteration."]
+  },
+  "arrays": {
+    "intro": "An array stores many values of the same type in consecutive memory locations.",
+    "concept": "Elements are accessed by index starting at 0, so an array of size n has indices 0 to n − 1. Accessing index n is out of bounds.",
+    "formulas": ["Address of a[i] = base address + i × element size"],
+    "examples": [
+      { "q": "int a[5] = {2, 4, 6, 8, 10}; What is a[1] + a[4]?", "steps": ["a[1] = 4 (second element), a[4] = 10 (last element)."], "answer": "14" }
+    ],
+    "mistakes": ["Using a[n] as the last element.", "Loops with i <= n over an array of size n."],
+    "recap": ["Indices run 0 to n − 1.", "Arrays have a fixed size in C and Java.", "Access by index is O(1)."]
+  },
+  "multidimensional-arrays": {
+    "intro": "A 2-D array is a table of rows and columns.",
+    "concept": "C, C++ and Java store 2-D arrays row by row (row-major order). To find an element's address, count how many elements come before it.",
+    "formulas": ["Row-major: address of a[i][j] = base + (i × columns + j) × element size"],
+    "examples": [
+      { "q": "int a[3][4] starts at address 1000 and an int takes 4 bytes. Find the address of a[2][1].", "steps": ["Elements before it: 2 × 4 + 1 = 9.", "Address = 1000 + 9 × 4."], "answer": "1036" }
+    ],
+    "mistakes": ["Using the number of rows instead of columns in the formula."],
+    "recap": ["Row-major: rows are stored one after another.", "Multiply the row index by the number of columns."]
+  },
+  "strings": {
+    "intro": "A string is a sequence of characters.",
+    "concept": "In C, a string is a char array ending with the null character '\\0'. In Java and Python strings are objects and cannot be changed in place (immutable).",
+    "formulas": ["C: strlen(\"hello\") = 5, but the array needs 6 bytes (including '\\0')"],
+    "examples": [
+      { "q": "In C, what are strlen(s) and sizeof(s) for char s[] = \"hello\";?", "steps": ["strlen counts characters before '\\0': 5.", "sizeof counts the whole array including '\\0': 6."], "answer": "5 and 6" }
+    ],
+    "mistakes": ["Forgetting space for '\\0' in C.", "Comparing strings with == in Java (use .equals)."],
+    "recap": ["C strings end with '\\0'.", "Java/Python strings are immutable.", "Compare contents, not references."]
+  },
+  "functions": {
+    "intro": "A function is a named block of code that does one job and can be reused.",
+    "concept": "A function takes parameters, runs its body and may return a value. Variables declared inside a function are local to it.",
+    "examples": [
+      { "q": "What is printed?\ndef add(a, b=2):\n    return a + b\nprint(add(3), add(3, 4))", "steps": ["add(3) uses the default b = 2 → 5.", "add(3, 4) → 7."], "answer": "5 7" }
+    ],
+    "mistakes": ["Expecting a local variable to exist after the function returns.", "Forgetting to return a value."],
+    "recap": ["One function, one job.", "Parameters in, return value out.", "Local variables disappear after the call."]
+  },
+  "recursion": {
+    "intro": "A recursive function solves a problem by calling itself on a smaller version of the problem.",
+    "concept": "Every recursive function needs a base case that stops the recursion and a recursive case that moves towards it. Each call waits on the call stack until the calls it made return.",
+    "examples": [
+      { "q": "What does fact(4) return?\nint fact(int n) { if (n <= 1) return 1; return n * fact(n - 1); }", "steps": ["fact(4) = 4 × fact(3) = 4 × 3 × fact(2) = 4 × 3 × 2 × fact(1).", "fact(1) = 1."], "answer": "24" }
+    ],
+    "mistakes": ["Missing or unreachable base case → stack overflow.", "Not making the problem smaller in each call."],
+    "recap": ["Base case + smaller recursive call.", "Trace with a stack of calls.", "Recursion uses O(depth) extra memory."]
+  },
+  "pointers": {
+    "intro": "A pointer is a variable that stores a memory address (C and C++).",
+    "concept": "& gives the address of a variable; * reads or writes the value at an address. Adding 1 to a pointer moves it by the size of the type it points to.",
+    "examples": [
+      { "q": "What is printed?\nint a = 10;\nint *p = &a;\n*p = 20;\nprintf(\"%d\", a);", "steps": ["p holds the address of a.", "*p = 20 writes 20 into a."], "answer": "20" }
+    ],
+    "mistakes": ["Using an uninitialised pointer.", "Thinking p + 1 adds one byte for an int pointer (it adds sizeof(int))."],
+    "recap": ["& address, * value at address.", "Pointer arithmetic scales by type size.", "Initialise pointers (or set them to NULL)."]
+  },
+  "call-by-value": {
+    "intro": "In call by value, the function gets a copy of each argument.",
+    "concept": "Changes to the parameter inside the function affect only the copy, so the caller's variable stays the same. C passes everything by value.",
+    "examples": [
+      { "q": "After calling this swap, are a and b swapped?\nvoid swap(int x, int y) { int t = x; x = y; y = t; }", "steps": ["x and y are copies of a and b.", "Only the copies are swapped."], "answer": "No — a and b keep their values" }
+    ],
+    "mistakes": ["Expecting a function to change the caller's variables without passing their addresses."],
+    "recap": ["Parameters are copies.", "Return the new value or pass an address to change the caller."]
+  },
+  "call-by-reference": {
+    "intro": "In call by reference, the function works on the caller's actual variable.",
+    "concept": "C imitates this by passing addresses (pointers). C++ has true references (int &x). Java passes object references by value: a method can change an object's fields but cannot make the caller's variable point to a different object.",
+    "examples": [
+      { "q": "Does this swap work in C?\nvoid swap(int *x, int *y) { int t = *x; *x = *y; *y = t; }\ncalled as swap(&a, &b);", "steps": ["x and y hold the addresses of a and b.", "Writing through *x and *y changes a and b."], "answer": "Yes — a and b are swapped" }
+    ],
+    "mistakes": ["Calling swap(a, b) instead of swap(&a, &b).", "Assuming Java has call by reference."],
+    "recap": ["Pass addresses in C to modify the caller's variables.", "Java is always pass-by-value (of references for objects)."]
+  },
+  "output-prediction": {
+    "intro": "Output questions give a short program and ask exactly what it prints.",
+    "concept": "Trace line by line in a small table of variables. Pay attention to post/pre increment, integer division, character arithmetic and print formatting.",
+    "formulas": ["x++ uses the old value, then increments", "++x increments, then uses the new value"],
+    "examples": [
+      { "q": "int i = 5;\nint j = i++ + 2;\nprintf(\"%d %d\", i, j);", "steps": ["i++ gives 5 to the expression, then i becomes 6.", "j = 5 + 2 = 7."], "answer": "6 7" }
+    ],
+    "mistakes": ["Applying the increment before using the value for i++.", "Expressions like i++ + ++i modify i twice — this is undefined behaviour in C."],
+    "recap": ["Keep a variable table.", "Post vs pre increment.", "Check the exact print format and spaces."]
+  },
+  "debugging": {
+    "intro": "Debugging questions show buggy code and ask what is wrong or how to fix it.",
+    "concept": "Most bugs fall into a few groups: off-by-one bounds, uninitialised variables, = instead of ==, wrong loop updates, and missing base cases.",
+    "examples": [
+      { "q": "What is wrong?\nint a[5];\nfor (int i = 0; i <= 5; i++) a[i] = 0;", "steps": ["Valid indices are 0 to 4.", "i = 5 writes outside the array."], "answer": "Out-of-bounds access; use i < 5" }
+    ],
+    "mistakes": ["Changing code randomly instead of tracing a small input."],
+    "recap": ["Trace a tiny input by hand.", "Check boundaries first.", "Read compiler warnings."]
+  },
+  "time-complexity": {
+    "intro": "Time complexity describes how the running time grows as the input size n grows.",
+    "concept": "Count how many times the most repeated statement runs and keep only the fastest-growing term. Loops in sequence add; nested loops multiply; halving the input each step gives log n.",
+    "formulas": ["Single loop over n: O(n)", "Two nested loops over n: O(n²)", "Halving each step (binary search): O(log n)", "Good sorts (merge, heap): O(n log n)"],
+    "examples": [
+      { "q": "What is the complexity?\nfor i in range(n):\n    for j in range(i):\n        count += 1", "steps": ["Inner loop runs 0 + 1 + … + (n − 1) = n(n − 1)/2 times.", "Drop constants and lower terms."], "answer": "O(n²)" }
+    ],
+    "mistakes": ["Calling a loop that halves i O(n) — it is O(log n).", "Keeping constants: O(2n) is O(n)."],
+    "recap": ["Nested multiply, sequential add.", "Drop constants and smaller terms.", "O(1) < O(log n) < O(n) < O(n log n) < O(n²)."]
+  },
+  "space-complexity": {
+    "intro": "Space complexity measures the extra memory an algorithm needs as the input grows.",
+    "concept": "Count extra arrays, data structures and the depth of recursion (each call takes stack space). The input itself is usually not counted.",
+    "examples": [
+      { "q": "What is the extra space used by a recursive factorial(n)?", "steps": ["There are n calls on the stack at the deepest point.", "Each uses constant space."], "answer": "O(n)" }
+    ],
+    "mistakes": ["Ignoring recursion stack space."],
+    "recap": ["Count extra structures and recursion depth.", "In-place algorithms use O(1) extra space."]
+  }
+}
