@@ -1,0 +1,108 @@
+{
+  "subject": "programming-fundamentals",
+  "topic": "time-complexity",
+  "title": "Big-O without the fear",
+  "summary": "Count how the work grows with input size, recognise the common growth curves, and simplify expressions to Big-O.",
+  "durationSec": 160,
+  "scenes": [
+    {
+      "type": "explain",
+      "heading": "Count steps, not seconds",
+      "big": "How does the work grow with n?",
+      "mood": "thinking",
+      "points": [
+        { "text": "Seconds depend on the machine. Steps don't", "at": 1 },
+        { "text": "Big-O describes growth as n gets large", "at": 2 }
+      ],
+      "narration": [
+        "Time complexity asks one question: if the input gets bigger, how much more work does the program do?",
+        "We count steps, not seconds, because seconds depend on the computer.",
+        "Big-O notation describes how the step count grows as the input size n becomes large."
+      ]
+    },
+    {
+      "type": "visual",
+      "heading": "The common growth curves",
+      "visual": {
+        "kind": "growth",
+        "curves": [
+          { "fn": "1", "at": 0 },
+          { "fn": "logn", "at": 1 },
+          { "fn": "n", "at": 2 },
+          { "fn": "nlogn", "at": 3 },
+          { "fn": "n2", "at": 4 }
+        ]
+      },
+      "points": [
+        { "text": "O(1): array access", "at": 0 },
+        { "text": "O(log n): binary search", "at": 1 },
+        { "text": "O(n): one loop", "at": 2 },
+        { "text": "O(n log n): merge sort", "at": 3 },
+        { "text": "O(n²): nested loops", "at": 4 }
+      ],
+      "narration": [
+        "O of 1 is constant. The work doesn't change with n, like reading an array element by index.",
+        "O of log n grows very slowly, because the problem is halved each step, as in binary search.",
+        "O of n grows in a straight line. One loop over the input.",
+        "O of n log n is a little steeper. Good sorting algorithms like merge sort live here.",
+        "O of n squared shoots up quickly. That's typical of a loop inside a loop."
+      ]
+    },
+    {
+      "type": "formula",
+      "heading": "Reading loops",
+      "lines": [
+        { "text": "for i in range(n): … → O(n)", "at": 0 },
+        { "text": "loop inside a loop, both n → O(n²)", "at": 1 },
+        { "text": "two loops one after another → n + n → O(n)", "at": 2 },
+        { "text": "while i > 1: i = i // 2 → O(log n)", "at": 3 }
+      ],
+      "narration": [
+        "A single loop over n items is O of n.",
+        "A loop nested inside another, each running n times, runs n times n: O of n squared.",
+        "But two loops one after the other just add: n plus n is still O of n.",
+        "And a loop that halves i every time runs only about log n times."
+      ]
+    },
+    {
+      "type": "formula",
+      "heading": "Simplifying to Big-O",
+      "lines": [
+        { "text": "3n² + 5n + 2", "at": 0 },
+        { "text": "Keep the fastest-growing term → 3n²", "at": 1 },
+        { "text": "Drop constant factors → O(n²)", "at": 2, "emphasis": true }
+      ],
+      "note": "At n = 1,000: 3n² is 3,000,000 while 5n is only 5,000. The biggest term dominates.",
+      "narration": [
+        "Suppose a program takes 3 n squared plus 5 n plus 2 steps.",
+        "For large n, the n squared term dwarfs the others, so keep only that one.",
+        "Then drop the constant 3. The complexity is O of n squared."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "question": "What is the time complexity of binary search on a sorted array of n elements?",
+      "options": ["O(1)", "O(log n)", "O(n)", "O(n²)"],
+      "answer": 1,
+      "explanation": "Each comparison halves the remaining range, so it takes about log₂ n steps.",
+      "narration": [
+        "Quick check. What's the time complexity of binary search?"
+      ]
+    },
+    {
+      "type": "explain",
+      "heading": "Recap",
+      "mood": "happy",
+      "points": [
+        { "text": "1 < log n < n < n log n < n²", "at": 0 },
+        { "text": "Nested loops multiply · sequential loops add", "at": 1 },
+        { "text": "Keep the biggest term, drop constants", "at": 2 }
+      ],
+      "narration": [
+        "Recap. From fastest to slowest: constant, log n, n, n log n, and n squared.",
+        "Nested loops multiply, and loops one after another add.",
+        "Then keep the biggest term and drop the constants."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "subject": "dsa",
+  "topic": "stacks",
+  "title": "Stacks vs queues",
+  "summary": "LIFO and FIFO side by side, traced operation by operation, plus the bracket-matching problem.",
+  "durationSec": 160,
+  "scenes": [
+    {
+      "type": "code",
+      "heading": "Stack: last in, first out",
+      "language": "pseudo",
+      "code": ["push(1)", "push(2)", "push(3)", "pop()", "push(4)", "print(top())"],
+      "frames": [
+        { "line": 1, "stack": { "label": "Stack", "items": ["1"] } },
+        { "line": 2, "stack": { "label": "Stack", "items": ["1", "2"] } },
+        { "line": 3, "stack": { "label": "Stack", "items": ["1", "2", "3"] } },
+        { "line": 4, "stack": { "label": "Stack", "items": ["1", "2"] }, "note": "pop removes 3, the newest" },
+        { "line": 5, "stack": { "label": "Stack", "items": ["1", "2", "4"] } },
+        { "line": 6, "stack": { "label": "Stack", "items": ["1", "2", "4"] }, "output": ["4"] }
+      ],
+      "narration": [
+        "A stack is like a pile of plates. You add to the top and take from the top. Push 1.",
+        "Push 2 on top of it.",
+        "Push 3. Now 3 is on top.",
+        "Pop removes the top item, 3. The last one in is the first one out. That's LIFO.",
+        "Push 4. It becomes the new top.",
+        "Top shows 4. Every stack operation here takes O(1) time."
+      ]
+    },
+    {
+      "type": "code",
+      "heading": "Queue: first in, first out",
+      "language": "pseudo",
+      "code": ["enqueue(1)", "enqueue(2)", "enqueue(3)", "dequeue()", "print(front())"],
+      "frames": [
+        { "line": 1, "stack": { "label": "Queue", "items": ["1"], "mode": "queue" } },
+        { "line": 2, "stack": { "label": "Queue", "items": ["1", "2"], "mode": "queue" } },
+        { "line": 3, "stack": { "label": "Queue", "items": ["1", "2", "3"], "mode": "queue" } },
+        { "line": 4, "stack": { "label": "Queue", "items": ["2", "3"], "mode": "queue" }, "note": "dequeue removes 1, the oldest" },
+        { "line": 5, "stack": { "label": "Queue", "items": ["2", "3"], "mode": "queue" }, "output": ["2"] }
+      ],
+      "narration": [
+        "A queue is like a line at a ticket counter. People join at the back. Enqueue 1.",
+        "Enqueue 2 behind it.",
+        "Enqueue 3 at the back.",
+        "Dequeue serves the front, so 1 leaves first. First in, first out: FIFO.",
+        "The front is now 2."
+      ]
+    },
+    {
+      "type": "example",
+      "heading": "Stacks in action: matching brackets",
+      "problem": "Is “( [ ) ]” balanced?",
+      "steps": [
+        { "text": "( → push · stack: (", "at": 1 },
+        { "text": "[ → push · stack: ( [", "at": 1 },
+        { "text": ") → top is [, which doesn't match )", "at": 2 }
+      ],
+      "answer": { "text": "Not balanced", "at": 3 },
+      "narration": [
+        "Stacks shine at checking brackets. Push every opening bracket, and for every closing bracket, check the top.",
+        "We push the round bracket, then the square bracket.",
+        "Next comes a closing round bracket, but the top of the stack is a square bracket. They don't match.",
+        "So the string is not balanced. It's balanced only if every closer matches the top and the stack ends empty."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "question": "Which of these behaves like a stack (LIFO)?",
+      "options": ["The undo feature in an editor", "A printer's job queue", "A ticket counter line", "Breadth-first search"],
+      "answer": 0,
+      "explanation": "Undo reverses your most recent action first: last in, first out. The other three serve items in arrival order (FIFO).",
+      "narration": [
+        "Quick check. Which of these works like a stack?"
+      ]
+    },
+    {
+      "type": "explain",
+      "heading": "Recap",
+      "mood": "happy",
+      "points": [
+        { "text": "Stack = LIFO: push / pop at the top", "at": 0 },
+        { "text": "Queue = FIFO: enqueue at back, dequeue at front", "at": 1 },
+        { "text": "Stacks: undo, brackets, recursion · Queues: scheduling, BFS", "at": 2 }
+      ],
+      "narration": [
+        "Recap. A stack is last in, first out, with everything happening at the top.",
+        "A queue is first in, first out: join at the back, leave from the front.",
+        "Use stacks for undo, bracket matching and recursion, and queues for scheduling and breadth-first search."
+      ]
+    }
+  ]
+}

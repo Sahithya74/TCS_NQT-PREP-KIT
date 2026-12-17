@@ -1,0 +1,88 @@
+{
+  "subject": "programming-fundamentals",
+  "topic": "recursion",
+  "title": "Recursion and the call stack",
+  "summary": "Base case, recursive case, and how the call stack winds up and unwinds, shown with factorial.",
+  "durationSec": 160,
+  "scenes": [
+    {
+      "type": "explain",
+      "heading": "A function that calls itself",
+      "big": "fact(n) = n × fact(n − 1)",
+      "mood": "thinking",
+      "points": [
+        { "text": "Base case: a small input answered directly", "at": 1 },
+        { "text": "Recursive case: shrink the problem and call again", "at": 2 }
+      ],
+      "narration": [
+        "Recursion is when a function solves a problem by calling itself on a smaller version of it.",
+        "Every recursive function needs a base case, a small input it can answer straight away.",
+        "And a recursive case, which shrinks the problem and calls the function again."
+      ]
+    },
+    {
+      "type": "code",
+      "heading": "Tracing fact(3)",
+      "language": "python",
+      "code": ["def fact(n):", "    if n == 1:", "        return 1", "    return n * fact(n - 1)", "print(fact(3))"],
+      "frames": [
+        { "line": 5, "stack": { "label": "Call stack", "items": ["fact(3)"] } },
+        { "line": 4, "stack": { "label": "Call stack", "items": ["fact(3)", "fact(2)"] }, "note": "3 × fact(2) has to wait" },
+        { "line": 4, "stack": { "label": "Call stack", "items": ["fact(3)", "fact(2)", "fact(1)"] }, "note": "2 × fact(1) has to wait" },
+        { "line": 3, "stack": { "label": "Call stack", "items": ["fact(3)", "fact(2)", "fact(1)"] }, "note": "Base case: returns 1" },
+        { "line": 4, "stack": { "label": "Call stack", "items": ["fact(3)", "fact(2)"] }, "note": "fact(2) = 2 × 1 = 2" },
+        { "line": 4, "stack": { "label": "Call stack", "items": ["fact(3)"] }, "note": "fact(3) = 3 × 2 = 6" },
+        { "line": 5, "stack": { "label": "Call stack", "items": [] }, "output": ["6"] }
+      ],
+      "narration": [
+        "We call fact of 3. It goes onto the call stack.",
+        "3 isn't 1, so it needs fact of 2. fact of 3 pauses and waits.",
+        "fact of 2 needs fact of 1, so another call is stacked on top.",
+        "fact of 1 hits the base case and returns 1. Now the stack unwinds.",
+        "fact of 2 finishes: 2 times 1 is 2.",
+        "fact of 3 finishes: 3 times 2 is 6.",
+        "The stack is empty, and 6 is printed."
+      ]
+    },
+    {
+      "type": "explain",
+      "heading": "When recursion goes wrong",
+      "mood": "thinking",
+      "points": [
+        { "text": "No base case → calls never stop → stack overflow", "at": 0 },
+        { "text": "Recursive call must move TOWARDS the base case", "at": 1 },
+        { "text": "Each waiting call uses memory: depth n → O(n) space", "at": 2 }
+      ],
+      "narration": [
+        "Without a base case, the calls never stop. The stack keeps growing until the program crashes with a stack overflow.",
+        "Even with a base case, each call must move closer to it. fact of n minus 1 does, but fact of n plus 1 never would.",
+        "Every paused call takes memory, so a recursion n levels deep uses O(n) stack space."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "question": "def f(n): return 0 if n == 0 else 2 + f(n - 1). What is f(4)?",
+      "options": ["4", "6", "8", "16"],
+      "answer": 2,
+      "explanation": "Each of the 4 calls adds 2 before reaching f(0) = 0: 2 + 2 + 2 + 2 + 0 = 8.",
+      "narration": [
+        "Your turn. f of n returns 0 when n is 0, otherwise 2 plus f of n minus 1. What is f of 4?"
+      ]
+    },
+    {
+      "type": "explain",
+      "heading": "Recap",
+      "mood": "happy",
+      "points": [
+        { "text": "Base case + recursive case", "at": 0 },
+        { "text": "Calls stack up, then unwind in reverse order", "at": 1 },
+        { "text": "Trace on paper: write each call, then fill in returns", "at": 2 }
+      ],
+      "narration": [
+        "Recap. Every recursion needs a base case and a recursive case that moves towards it.",
+        "Calls pile up on the stack, then finish in reverse order.",
+        "To trace one in the exam, write each call down, then fill in the return values from the bottom up."
+      ]
+    }
+  ]
+}
