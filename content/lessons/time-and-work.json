@@ -1,0 +1,107 @@
+{
+  "subject": "numerical-ability",
+  "topic": "time-and-work",
+  "title": "Time & Work with the units trick",
+  "summary": "Turn every job into a number of units with the LCM, then add rates. No fractions needed.",
+  "durationSec": 160,
+  "scenes": [
+    {
+      "type": "explain",
+      "heading": "Work is a rate",
+      "big": "10 days → 1/10 per day",
+      "mood": "thinking",
+      "points": [
+        { "text": "Finish in 10 days → do 1/10 of the job each day", "at": 1 },
+        { "text": "People working together → add their daily work", "at": 2 }
+      ],
+      "narration": [
+        "Time and work questions are really about speed of working.",
+        "If A can finish a job in 10 days, A does one tenth of the job every day.",
+        "When people work together, you simply add how much each one does per day."
+      ]
+    },
+    {
+      "type": "example",
+      "heading": "The units trick",
+      "problem": "A finishes a job in 10 days, B in 15 days. How long together?",
+      "steps": [
+        { "text": "Total work = LCM(10, 15) = 30 units", "at": 1 },
+        { "text": "A: 30 ÷ 10 = 3 units/day · B: 30 ÷ 15 = 2 units/day", "at": 2 },
+        { "text": "Together: 3 + 2 = 5 units/day → 30 ÷ 5", "at": 3 }
+      ],
+      "answer": { "text": "6 days", "at": 3 },
+      "visual": {
+        "kind": "bars", "unit": " units/day",
+        "items": [
+          { "label": "A", "value": 3, "tone": "accent", "at": 2 },
+          { "label": "B", "value": 2, "tone": "primary", "at": 2 },
+          { "label": "Together", "value": 5, "tone": "success", "at": 3 }
+        ]
+      },
+      "narration": [
+        "A finishes a job in 10 days and B in 15 days. Fractions get messy, so here's a trick.",
+        "Pretend the job is the LCM of the days. The LCM of 10 and 15 is 30, so call the job 30 units.",
+        "A does 30 divided by 10, which is 3 units a day. B does 30 divided by 15, which is 2 units a day.",
+        "Together they do 5 units a day. 30 units at 5 a day takes 6 days."
+      ]
+    },
+    {
+      "type": "example",
+      "heading": "Working backwards",
+      "problem": "A and B together take 12 days. A alone takes 20 days. How long for B alone?",
+      "steps": [
+        { "text": "Total work = LCM(12, 20) = 60 units", "at": 1 },
+        { "text": "Together = 5/day · A = 3/day", "at": 2 },
+        { "text": "B = 5 − 3 = 2 units/day → 60 ÷ 2", "at": 3 }
+      ],
+      "answer": { "text": "30 days", "at": 3 },
+      "narration": [
+        "Now the reverse. Together, A and B take 12 days. A alone takes 20. How long would B take alone?",
+        "The LCM of 12 and 20 is 60 units.",
+        "Together they do 60 over 12, which is 5 units a day. A alone does 60 over 20, which is 3 a day.",
+        "So B must do the difference, 2 units a day. 60 units at 2 a day is 30 days."
+      ]
+    },
+    {
+      "type": "example",
+      "heading": "When someone leaves",
+      "problem": "A (10 days) and B (15 days) work together for 3 days, then A leaves. How long does B take to finish?",
+      "steps": [
+        { "text": "Work = 30 units · A = 3/day · B = 2/day", "at": 0 },
+        { "text": "3 days together = 3 × 5 = 15 units done", "at": 1 },
+        { "text": "Left: 30 − 15 = 15 units for B → 15 ÷ 2", "at": 2 }
+      ],
+      "answer": { "text": "7.5 more days", "at": 2 },
+      "narration": [
+        "Same A and B, so the job is 30 units again. A does 3 a day and B does 2.",
+        "They work together for 3 days at 5 units a day, finishing 15 units.",
+        "15 units remain, and B works alone at 2 units a day. That takes 7 and a half more days."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "question": "A can do a job in 6 days and B in 12 days. How many days do they take together?",
+      "options": ["3 days", "4 days", "6 days", "9 days"],
+      "answer": 1,
+      "explanation": "Work = LCM(6, 12) = 12 units. A = 2/day, B = 1/day, together 3/day → 12 ÷ 3 = 4 days.",
+      "narration": [
+        "Try this one. A takes 6 days and B takes 12 days. How long do they take together?"
+      ]
+    },
+    {
+      "type": "explain",
+      "heading": "Recap",
+      "mood": "happy",
+      "points": [
+        { "text": "Job = LCM of the days (in units)", "at": 0 },
+        { "text": "Each person's rate = units ÷ their days", "at": 1 },
+        { "text": "Together → add rates · Missing person → subtract", "at": 2 }
+      ],
+      "narration": [
+        "To recap: call the whole job the LCM of the days, in units.",
+        "Each person's daily rate is the units divided by their days.",
+        "Add rates when people work together, and subtract to find a missing person's rate."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "subject": "numerical-ability",
+  "topic": "profit-and-loss",
+  "title": "Profit & Loss in five ideas",
+  "summary": "Cost price, selling price, profit and loss percentages, finding the selling price, and the equal-percentage trap.",
+  "durationSec": 160,
+  "scenes": [
+    {
+      "type": "explain",
+      "heading": "Two prices to track",
+      "big": "Profit = SP − CP",
+      "mood": "excited",
+      "points": [
+        { "text": "CP = what you paid (cost price)", "at": 1 },
+        { "text": "SP = what you sold it for (selling price)", "at": 1 },
+        { "text": "SP > CP → profit · SP < CP → loss", "at": 2 }
+      ],
+      "narration": [
+        "Every profit and loss question is about just two prices.",
+        "The cost price is what you paid. The selling price is what you sold it for.",
+        "If you sell for more than you paid, that's a profit. If you sell for less, it's a loss."
+      ]
+    },
+    {
+      "type": "example",
+      "heading": "Profit percentage",
+      "problem": "A phone bought for ₹8,000 is sold for ₹10,000. Find the profit %.",
+      "steps": [
+        { "text": "Profit = 10,000 − 8,000 = ₹2,000", "at": 1 },
+        { "text": "Profit % = (2,000 ÷ 8,000) × 100", "at": 2 }
+      ],
+      "answer": { "text": "25% profit", "at": 2 },
+      "visual": {
+        "kind": "bars", "unit": "₹",
+        "items": [
+          { "label": "Cost price", "value": 8000, "tone": "accent" },
+          { "label": "Selling price", "value": 10000, "tone": "success", "at": 1 }
+        ]
+      },
+      "narration": [
+        "A phone is bought for 8,000 rupees and sold for 10,000 rupees.",
+        "The profit is 10,000 minus 8,000, which is 2,000 rupees.",
+        "Profit percent is always worked out on the cost price. 2,000 out of 8,000 is one quarter, so the profit is 25 percent."
+      ]
+    },
+    {
+      "type": "example",
+      "heading": "Loss percentage",
+      "problem": "A chair bought for ₹1,200 is sold for ₹900. Find the loss %.",
+      "steps": [
+        { "text": "Loss = 1,200 − 900 = ₹300", "at": 1 },
+        { "text": "Loss % = (300 ÷ 1,200) × 100", "at": 2 }
+      ],
+      "answer": { "text": "25% loss", "at": 2 },
+      "visual": {
+        "kind": "bars", "unit": "₹",
+        "items": [
+          { "label": "Cost price", "value": 1200, "tone": "accent" },
+          { "label": "Selling price", "value": 900, "tone": "danger", "at": 1 }
+        ]
+      },
+      "narration": [
+        "Now a loss. A chair is bought for 1,200 rupees and sold for 900.",
+        "The loss is 1,200 minus 900, which is 300 rupees.",
+        "Again, divide by the cost price. 300 out of 1,200 is one quarter, a 25 percent loss."
+      ]
+    },
+    {
+      "type": "formula",
+      "heading": "Going backwards: find the SP",
+      "lines": [
+        { "text": "Profit of P% → SP = CP × (100 + P) ÷ 100", "at": 0, "emphasis": true },
+        { "text": "Loss of L% → SP = CP × (100 − L) ÷ 100", "at": 1, "emphasis": true },
+        { "text": "CP ₹600, 20% profit → 600 × 120 ÷ 100 = ₹720", "at": 2 }
+      ],
+      "note": "Think of it as: a 20% profit means you sell at 120% of the cost.",
+      "narration": [
+        "Often you know the cost and the percentage, and need the selling price. With a profit of P percent, you sell at 100 plus P percent of the cost.",
+        "With a loss of L percent, you sell at 100 minus L percent of the cost.",
+        "For example, cost 600 rupees with a 20 percent profit. 120 percent of 600 is 720 rupees."
+      ]
+    },
+    {
+      "type": "formula",
+      "heading": "The equal-percentage trap",
+      "lines": [
+        { "text": "Two items, each sold for ₹1,200", "at": 0 },
+        { "text": "One at 20% profit → CP = ₹1,000", "at": 1 },
+        { "text": "One at 20% loss → CP = ₹1,500", "at": 2 },
+        { "text": "Total CP ₹2,500, total SP ₹2,400 → 4% loss", "at": 3, "emphasis": true },
+        { "text": "Shortcut: loss % = x² ÷ 100 = 400 ÷ 100 = 4%", "at": 4 }
+      ],
+      "visual": {
+        "kind": "bars", "unit": "₹",
+        "items": [
+          { "label": "Total cost", "value": 2500, "tone": "accent", "at": 3 },
+          { "label": "Total selling", "value": 2400, "tone": "danger", "at": 3 }
+        ]
+      },
+      "narration": [
+        "Here's a favourite trap. Two items are each sold for 1,200 rupees.",
+        "One is sold at a 20 percent profit, so 1,200 is 120 percent of its cost. Its cost was 1,000.",
+        "The other is sold at a 20 percent loss, so 1,200 is 80 percent of its cost. Its cost was 1,500.",
+        "Together they cost 2,500 and sold for 2,400. That's an overall loss of 100, which is 4 percent. Not zero!",
+        "The shortcut: when the profit and loss percentages are equal, there's always a loss of x squared over 100 percent."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "question": "An item bought for ₹250 is sold for ₹300. What is the profit %?",
+      "options": ["16.67%", "20%", "25%", "50%"],
+      "answer": 1,
+      "explanation": "Profit = ₹50. Profit % = 50 ÷ 250 × 100 = 20%. (Dividing by the SP would wrongly give 16.67%.)",
+      "narration": [
+        "Your turn. An item bought for 250 rupees is sold for 300. What's the profit percentage?"
+      ]
+    },
+    {
+      "type": "explain",
+      "heading": "Recap",
+      "mood": "happy",
+      "points": [
+        { "text": "Profit or loss = difference between SP and CP", "at": 0 },
+        { "text": "Profit % and loss % are always on the CP", "at": 1 },
+        { "text": "P% profit → SP is (100 + P)% of CP", "at": 2 },
+        { "text": "Same % profit and loss on equal SPs → loss of x²/100 %", "at": 3 }
+      ],
+      "narration": [
+        "Let's recap. Profit or loss is the gap between the selling price and the cost price.",
+        "Percentages are always taken on the cost price.",
+        "To find the selling price, take 100 plus or minus the percentage, of the cost.",
+        "And remember the trap: equal profit and loss percentages on the same selling price always mean a small loss."
+      ]
+    }
+  ]
+}

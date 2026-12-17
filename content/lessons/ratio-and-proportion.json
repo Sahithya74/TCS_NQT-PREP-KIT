@@ -1,0 +1,120 @@
+{
+  "subject": "numerical-ability",
+  "topic": "ratio-and-proportion",
+  "title": "Ratios as blocks",
+  "summary": "See a ratio as equal-sized blocks, split amounts in a ratio, solve proportions, and combine two ratios.",
+  "durationSec": 150,
+  "scenes": [
+    {
+      "type": "explain",
+      "heading": "A ratio is a comparison",
+      "big": "3 : 2",
+      "mood": "excited",
+      "visual": {
+        "kind": "ratio",
+        "parts": [
+          { "label": "Boys", "value": 3, "tone": "accent" },
+          { "label": "Girls", "value": 2, "tone": "primary", "at": 1 }
+        ],
+        "caption": "Every block is the same size"
+      },
+      "narration": [
+        "A ratio compares two amounts. If boys to girls is 3 to 2, picture 3 blocks for the boys.",
+        "And 2 blocks for the girls. Every block holds the same number of people.",
+        "So a ratio doesn't tell you the actual numbers. It tells you how many equal parts each side has."
+      ]
+    },
+    {
+      "type": "example",
+      "heading": "Splitting an amount",
+      "problem": "Share ₹500 between A and B in the ratio 3 : 2.",
+      "steps": [
+        { "text": "Total parts = 3 + 2 = 5", "at": 1 },
+        { "text": "One part = 500 ÷ 5 = ₹100", "at": 2 },
+        { "text": "A = 3 × 100 = ₹300 · B = 2 × 100 = ₹200", "at": 3 }
+      ],
+      "answer": { "text": "A gets ₹300, B gets ₹200", "at": 3 },
+      "visual": {
+        "kind": "ratio",
+        "parts": [
+          { "label": "A", "value": 3, "tone": "accent" },
+          { "label": "B", "value": 2, "tone": "primary" }
+        ],
+        "caption": "5 blocks = ₹500 → 1 block = ₹100"
+      },
+      "narration": [
+        "Let's share 500 rupees between A and B in the ratio 3 to 2.",
+        "First add the parts. 3 plus 2 makes 5 blocks in total.",
+        "Five blocks are worth 500 rupees, so one block is worth 100.",
+        "A has 3 blocks, which is 300 rupees. B has 2 blocks, which is 200 rupees. Check: 300 plus 200 is 500."
+      ]
+    },
+    {
+      "type": "formula",
+      "heading": "Simplify and solve proportions",
+      "lines": [
+        { "text": "12 : 8 → divide both by 4 → 3 : 2", "at": 0 },
+        { "text": "a : b = c : d  ⇔  a × d = b × c", "at": 1, "emphasis": true },
+        { "text": "4 : x = 6 : 9 → 4 × 9 = 6x → x = 6", "at": 2 }
+      ],
+      "note": "Multiplying or dividing both sides of a ratio by the same number doesn't change it.",
+      "narration": [
+        "Simplify a ratio just like a fraction. 12 to 8, divided by 4 on both sides, is 3 to 2.",
+        "A proportion says two ratios are equal. When that's true, the product of the outer terms equals the product of the inner terms.",
+        "So if 4 is to x as 6 is to 9, then 4 times 9 equals 6 times x. 36 equals 6x, so x is 6."
+      ]
+    },
+    {
+      "type": "example",
+      "heading": "Combining two ratios",
+      "problem": "A : B = 2 : 3 and B : C = 4 : 5. Find A : B : C.",
+      "steps": [
+        { "text": "B is 3 in one ratio and 4 in the other", "at": 1 },
+        { "text": "Make B the same: LCM(3, 4) = 12", "at": 2 },
+        { "text": "A : B = 8 : 12 and B : C = 12 : 15", "at": 3 }
+      ],
+      "answer": { "text": "A : B : C = 8 : 12 : 15", "at": 3 },
+      "visual": {
+        "kind": "ratio",
+        "parts": [
+          { "label": "A", "value": 8, "tone": "accent", "at": 3 },
+          { "label": "B", "value": 12, "tone": "primary", "at": 3 },
+          { "label": "C", "value": 15, "tone": "success", "at": 3 }
+        ]
+      },
+      "narration": [
+        "A to B is 2 to 3, and B to C is 4 to 5. How do we join them?",
+        "B is the link, but it's 3 blocks in one ratio and 4 in the other.",
+        "Make B the same in both. The LCM of 3 and 4 is 12.",
+        "Multiply the first ratio by 4 to get 8 to 12, and the second by 3 to get 12 to 15. So A to B to C is 8 to 12 to 15."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "question": "₹720 is divided in the ratio 5 : 4. What is the larger share?",
+      "options": ["₹320", "₹400", "₹360", "₹450"],
+      "answer": 1,
+      "explanation": "Total parts = 9, so one part = 720 ÷ 9 = ₹80. The larger share = 5 × 80 = ₹400.",
+      "narration": [
+        "Quick check. 720 rupees is divided in the ratio 5 to 4. What is the larger share?"
+      ]
+    },
+    {
+      "type": "explain",
+      "heading": "Recap",
+      "mood": "happy",
+      "points": [
+        { "text": "A ratio = equal-sized blocks", "at": 0 },
+        { "text": "Split: total ÷ total parts = one part", "at": 1 },
+        { "text": "Proportion: outer product = inner product", "at": 2 },
+        { "text": "Combine ratios by matching the shared term (LCM)", "at": 3 }
+      ],
+      "narration": [
+        "Recap time. Think of a ratio as blocks of equal size.",
+        "To split an amount, find what one block is worth, then multiply.",
+        "In a proportion, the outer product equals the inner product.",
+        "And to combine two ratios, make the shared term equal using the LCM."
+      ]
+    }
+  ]
+}
