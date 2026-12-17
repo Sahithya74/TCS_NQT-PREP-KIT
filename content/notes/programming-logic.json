@@ -1,0 +1,95 @@
+{
+  "pseudocode-basics": {
+    "intro": "Pseudocode questions describe a program in plain, C-like steps and ask what it outputs. You don't need a specific language — just careful tracing.",
+    "concept": "Unless stated otherwise, assume integer variables and integer division (7 / 2 = 3), statements run top to bottom, and loops include both ends when written 'for i = 1 to n'.",
+    "examples": [
+      { "q": "What is printed?\nInteger a = 4, b = 7\na = a + b\nb = a - b\na = a - b\nPrint a, b", "steps": ["a = 11.", "b = 11 − 7 = 4.", "a = 11 − 4 = 7."], "answer": "7 4 (the values are swapped)" }
+    ],
+    "mistakes": ["Using decimal division when variables are integers.", "Updating a variable in your head without writing it down."],
+    "recap": ["Assume integers and integer division.", "'1 to n' includes n.", "Keep a variable table."]
+  },
+  "tracing-loops": {
+    "intro": "Tracing a loop means writing down the variables after each iteration.",
+    "concept": "Make a table with one row per iteration. Update variables in the order the statements run, and check the loop condition before each iteration.",
+    "examples": [
+      { "q": "What is s at the end?\ns = 0\nfor i = 1 to 4\n    s = s + i * i", "steps": ["i = 1: s = 1; i = 2: s = 5; i = 3: s = 14; i = 4: s = 30."], "answer": "30" }
+    ],
+    "mistakes": ["Running one iteration too many or too few.", "Using the updated value of a variable too early."],
+    "recap": ["One table row per iteration.", "Check the condition before every iteration.", "Write the final values, not the last intermediate ones."]
+  },
+  "nested-loops-and-patterns": {
+    "intro": "Nested loops print patterns or count pairs. The inner loop runs completely for every step of the outer loop.",
+    "concept": "The outer loop usually controls rows and the inner loop controls columns. Total inner iterations = sum of inner counts across all outer steps.",
+    "examples": [
+      { "q": "How many stars are printed?\nfor i = 1 to 4\n    for j = 1 to i\n        print '*'", "steps": ["Row i prints i stars: 1 + 2 + 3 + 4."], "answer": "10" }
+    ],
+    "mistakes": ["Multiplying outer × inner counts when the inner range depends on the outer variable."],
+    "recap": ["Outer = rows, inner = columns.", "Sum the inner counts.", "Draw the first two or three rows to see the pattern."]
+  },
+  "conditional-logic": {
+    "intro": "Conditional logic questions test nested ifs, compound conditions and which branch runs.",
+    "concept": "An else belongs to the nearest unmatched if (the 'dangling else' rule), regardless of indentation. With && and ||, evaluation stops as soon as the result is known.",
+    "examples": [
+      { "q": "What is printed when x = 5?\nif (x > 3)\n    if (x > 10)\n        print \"A\"\nelse\n    print \"B\"", "steps": ["The else pairs with the inner if (x > 10).", "x > 3 is true; x > 10 is false, so the else runs."], "answer": "B" }
+    ],
+    "mistakes": ["Trusting indentation instead of the else-matching rule."],
+    "recap": ["else matches the nearest if.", "Short-circuit can skip the right-hand side.", "Test boundary values like 3 and 10."]
+  },
+  "operator-precedence": {
+    "intro": "When an expression has several operators, precedence and associativity decide the order of evaluation.",
+    "concept": "*, / and % have equal precedence and run left to right, before + and −. Assignment runs right to left. Post-increment uses the old value.",
+    "formulas": ["Order: () → unary (++, −−, !) → * / % → + − → comparisons → && → || → =", "Same precedence: left to right (except assignment and unary: right to left)"],
+    "examples": [
+      { "q": "Evaluate 2 + 3 * 4 % 5.", "steps": ["* and % are left to right: 3 * 4 = 12, then 12 % 5 = 2.", "2 + 2."], "answer": "4" }
+    ],
+    "mistakes": ["Doing % before * when * comes first in the expression."],
+    "recap": ["Same level → left to right.", "Use brackets in your own code.", "Watch post vs pre increment."]
+  },
+  "bitwise-operators": {
+    "intro": "Bitwise operators work on the binary digits of integers.",
+    "concept": "AND (&) keeps bits set in both, OR (|) keeps bits set in either, XOR (^) keeps bits that differ, NOT (~) flips all bits. Left shift by k multiplies by 2^k; right shift by k divides by 2^k (for non-negative numbers).",
+    "formulas": ["~x = −(x + 1) in two's complement", "x << k = x × 2^k", "x & 1 is 1 for odd numbers, 0 for even"],
+    "examples": [
+      { "q": "Find 6 & 3, 6 | 3, 6 ^ 3 and 5 << 1.", "steps": ["6 = 110, 3 = 011.", "AND = 010 = 2, OR = 111 = 7, XOR = 101 = 5.", "5 << 1 = 1010 = 10."], "answer": "2, 7, 5, 10" }
+    ],
+    "mistakes": ["Confusing & (bitwise) with && (logical).", "Forgetting that ~5 is −6, not 2."],
+    "recap": ["Write numbers in binary.", "Shifts multiply or divide by powers of 2.", "~x = −x − 1."]
+  },
+  "function-calls-and-scope": {
+    "intro": "Scope decides which variable a name refers to; function calls create fresh local variables.",
+    "concept": "A local variable hides a global variable with the same name. A static local variable in C keeps its value between calls.",
+    "examples": [
+      { "q": "What is printed when f() is called three times?\nvoid f() { static int c = 0; c++; printf(\"%d \", c); }", "steps": ["c is initialised once and keeps its value.", "Calls print 1, then 2, then 3."], "answer": "1 2 3" }
+    ],
+    "mistakes": ["Resetting a static variable on every call.", "Assuming a function can change the caller's local variables without pointers."],
+    "recap": ["Locals are created fresh on each call (unless static).", "Inner names hide outer names.", "Trace each call separately."]
+  },
+  "recursion-tracing": {
+    "intro": "Recursion tracing asks what a recursive function returns or prints.",
+    "concept": "Expand calls until the base case, then combine results on the way back. A print before the recursive call runs on the way down; a print after it runs on the way back up.",
+    "examples": [
+      { "q": "What is printed by p(3)?\nvoid p(int n) { if (n == 0) return; p(n - 1); printf(\"%d \", n); }", "steps": ["p(3) calls p(2), which calls p(1), which calls p(0) and returns.", "Prints happen on the way back: 1, then 2, then 3."], "answer": "1 2 3" }
+    ],
+    "mistakes": ["Printing in call order when the print comes after the recursive call."],
+    "recap": ["Draw the call tree.", "Before the call → top-down order; after → bottom-up order.", "Check the base case value."]
+  },
+  "array-index-logic": {
+    "intro": "Index questions use expressions inside brackets, such as a[a[i]] or a[n − 1 − i].",
+    "concept": "Evaluate the innermost index first, then use the result as the next index. Element i from the end is a[n − 1 − i].",
+    "examples": [
+      { "q": "a = [3, 0, 2, 1]. What is a[a[0]]?", "steps": ["a[0] = 3.", "a[3] = 1."], "answer": "1" }
+    ],
+    "mistakes": ["Treating indices as 1-based."],
+    "recap": ["Innermost index first.", "Last element is a[n − 1].", "Check that every index stays in range."]
+  },
+  "output-prediction-drills": {
+    "intro": "Mixed drills combine everything: operators, loops, characters and formatting.",
+    "concept": "Characters are stored as numbers (ASCII). 'A' is 65 and 'a' is 97, so 'A' + 2 is 67, which prints as 'C' with %c. In C, the sign of % follows the left operand.",
+    "formulas": ["'A' = 65, 'a' = 97, '0' = 48", "C: −7 % 3 = −1; Python: −7 % 3 = 2"],
+    "examples": [
+      { "q": "What do these print in C?\nprintf(\"%d \", 'A' + 2);\nprintf(\"%c\", 'A' + 2);", "steps": ["'A' + 2 = 65 + 2 = 67.", "%d prints 67; %c prints the character with code 67."], "answer": "67 C" }
+    ],
+    "mistakes": ["Forgetting the format specifier changes how the same value is shown.", "Assuming % always gives a non-negative result."],
+    "recap": ["Know key ASCII values.", "Read the format specifier.", "Language differences matter for % and /."]
+  }
+}
