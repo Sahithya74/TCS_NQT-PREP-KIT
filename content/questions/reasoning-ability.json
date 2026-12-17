@@ -1,0 +1,115 @@
+{
+  "subject": "reasoning-ability",
+  "_note": "Original practice questions written for this platform. Not previous-year or official TCS questions.",
+  "topics": {
+    "number-series": [
+      {"type":"numeric","difficulty":"easy","statement":"Find the next number: 3, 7, 15, 31, 63, ?","answer":127,"explanation":"Each term is (previous × 2) + 1: 63 × 2 + 1 = 127."},
+      {"type":"mcq","difficulty":"easy","statement":"Find the next number: 1, 4, 9, 16, 25, ?","options":["30","36","49","35"],"answer":1,"explanation":"These are perfect squares 1², 2², 3², 4², 5², so next is 6² = 36."},
+      {"type":"numeric","difficulty":"medium","statement":"Find the next number: 2, 6, 12, 20, 30, 42, ?","answer":56,"explanation":"Differences are 4, 6, 8, 10, 12, so the next difference is 14: 42 + 14 = 56. (Each term is n × (n + 1).)"}
+    ],
+    "alphabet-series": [
+      {"type":"mcq","difficulty":"easy","statement":"Find the next letter: B, E, H, K, ?","options":["M","N","O","P"],"answer":1,"explanation":"Positions 2, 5, 8, 11 increase by 3. Next is 14 = N."},
+      {"type":"mcq","difficulty":"medium","statement":"Find the next letter: Z, X, U, Q, ?","options":["L","M","K","N"],"answer":0,"explanation":"Positions 26, 24, 21, 17: the gaps are −2, −3, −4, so next is −5: 17 − 5 = 12 = L."}
+    ],
+    "alphanumeric-series": [
+      {"type":"mcq","difficulty":"easy","statement":"Find the next term: A1, C3, E5, G7, ?","options":["H8","I9","J10","I8"],"answer":1,"explanation":"Letters skip one (A, C, E, G, I) and the number matches the letter's position (I = 9)."},
+      {"type":"mcq","difficulty":"easy","statement":"Find the next term: 1Z, 2Y, 3X, 4W, ?","options":["5V","5U","6V","4V"],"answer":0,"explanation":"The number goes up by 1 and the letter goes back by 1: 5V."}
+    ],
+    "coding-and-decoding": [
+      {"type":"mcq","difficulty":"easy","statement":"If APPLE is coded as BQQMF, how is MANGO coded?","options":["NBOHP","NBOGP","LZMFN","NCOHP"],"answer":0,"explanation":"Each letter moves one step forward: M→N, A→B, N→O, G→H, O→P."},
+      {"type":"mcq","difficulty":"easy","statement":"If TABLE is written as ELBAT, how is CHAIR written?","options":["RIAHC","RIAHD","CHIAR","RAIHC"],"answer":0,"explanation":"The word is simply reversed: CHAIR → RIAHC."},
+      {"type":"mcq","difficulty":"medium","statement":"In a code, each letter is replaced by its opposite letter (A↔Z, B↔Y, C↔X …). What is the code for GOOD?","options":["TLLW","TMMW","SLLW","TLLV"],"answer":0,"explanation":"Opposite letters add to 27: G(7)→T(20), O(15)→L(12), D(4)→W(23). GOOD → TLLW."}
+    ],
+    "blood-relations": [
+      {"type":"mcq","difficulty":"easy","statement":"A is B's sister. C is B's mother. D is C's father. How is A related to D?","options":["Daughter","Granddaughter","Niece","Grandmother"],"answer":1,"explanation":"A is a daughter of C (B's mother), and D is C's father. So A is D's granddaughter."},
+      {"type":"mcq","difficulty":"medium","statement":"Pointing to a photograph, Arun says, 'She is the daughter of my grandfather's only son.' How is the woman in the photo related to Arun?","options":["Mother","Sister","Cousin","Aunt"],"answer":1,"explanation":"Arun's grandfather's only son is Arun's father. The father's daughter is Arun's sister."}
+    ],
+    "direction-sense": [
+      {"type":"mcq","difficulty":"easy","statement":"Ravi walks 5 km East, turns left and walks 3 km, then turns left again and walks 5 km. In which direction is he now from his starting point?","options":["North","South","East","West"],"answer":0,"explanation":"East 5, then North 3, then West 5 brings him back above the start: 3 km North."},
+      {"type":"numeric","difficulty":"easy","statement":"A man walks 6 km North and then 8 km West. How far (in km) is he from his starting point in a straight line?","answer":10,"explanation":"√(6² + 8²) = √100 = 10 km."}
+    ],
+    "seating-arrangements": [
+      {"type":"mcq","difficulty":"medium","statement":"P, Q, R, S and T sit in a row facing North. P is at the left end, R is in the middle, Q sits between P and R, and T is not at the right end. Who is at the right end?","options":["S","T","Q","R"],"answer":0,"explanation":"Seats 1–5 from the left: P = 1, Q = 2, R = 3. T is not at 5, so T = 4 and S = 5."},
+      {"type":"mcq","difficulty":"medium","statement":"Six people sit around a round table facing the centre. A is opposite D. B is immediately to A's right and C is immediately to D's right. Who sits opposite B?","options":["C","D","E","F"],"answer":0,"explanation":"Facing the centre, 'right' is anticlockwise. With A at seat 0 and D at seat 3 (clockwise numbering), B is at seat 5 and C at seat 2. Seats 5 and 2 are opposite, so C is opposite B."}
+    ],
+    "logical-puzzles": [
+      {"type":"mcq","difficulty":"easy","statement":"Asha, Bala and Chitra each like one drink: tea, coffee or juice. Asha likes neither tea nor coffee. Bala does not like tea. Who likes tea?","options":["Asha","Bala","Chitra","Cannot be determined"],"answer":2,"explanation":"Asha must like juice. Bala doesn't like tea, so Bala likes coffee. Chitra likes tea."},
+      {"type":"mcq","difficulty":"medium","statement":"Four boxes P, Q, R and S are stacked one above another. P is at the bottom. Q is directly above S. R is not at the top. Which box is at the top?","options":["P","Q","R","S"],"answer":1,"explanation":"P is position 1. If S = 2 and Q = 3, R would be on top — not allowed. So R = 2, S = 3 and Q = 4 (top)."}
+    ],
+    "syllogisms": [
+      {"type":"mcq","difficulty":"easy","statement":"Statements: All roses are flowers. Some flowers are red. Conclusion: Some roses are red.","options":["Follows","Does not follow"],"answer":1,"explanation":"The red flowers might all be outside the 'roses' circle. Since it isn't true in every diagram, it does not follow."},
+      {"type":"mcq","difficulty":"easy","statement":"Statements: All doctors are graduates. No graduate is unemployed. Conclusion: No doctor is unemployed.","options":["Follows","Does not follow"],"answer":0,"explanation":"Doctors lie inside graduates, and graduates don't overlap with the unemployed. So no doctor is unemployed."},
+      {"type":"mcq","difficulty":"medium","statement":"Statements: Some books are pens. All pens are bags. Conclusions: I. Some books are bags. II. All bags are pens.","options":["Only I follows","Only II follows","Both follow","Neither follows"],"answer":0,"explanation":"The books that are pens are also bags, so I follows. 'All pens are bags' does not mean all bags are pens, so II does not follow."}
+    ],
+    "analogies": [
+      {"type":"mcq","difficulty":"easy","statement":"Book : Author :: Painting : ?","options":["Canvas","Painter","Gallery","Brush"],"answer":1,"explanation":"A book is created by an author; a painting is created by a painter."},
+      {"type":"mcq","difficulty":"easy","statement":"3 : 27 :: 5 : ?","options":["25","125","75","225"],"answer":1,"explanation":"27 = 3³, so the answer is 5³ = 125."}
+    ],
+    "classification": [
+      {"type":"mcq","difficulty":"easy","statement":"Find the odd one out: Apple, Mango, Carrot, Banana","options":["Apple","Mango","Carrot","Banana"],"answer":2,"explanation":"Carrot is a vegetable; the others are fruits."},
+      {"type":"mcq","difficulty":"easy","statement":"Find the odd one out: 25, 36, 48, 64","options":["25","36","48","64"],"answer":2,"explanation":"25, 36 and 64 are perfect squares; 48 is not."}
+    ],
+    "data-sufficiency": [
+      {"type":"mcq","difficulty":"medium","statement":"What is the value of x? (I) 2x + 3 = 11. (II) x is a positive integer.","options":["I alone is sufficient","II alone is sufficient","Both together are needed","Neither is sufficient"],"answer":0,"explanation":"I gives x = 4 on its own. II only says x is positive — many values are possible."},
+      {"type":"mcq","difficulty":"medium","statement":"Is Ravi taller than Sam? (I) Ravi is taller than Tom. (II) Tom is taller than Sam.","options":["I alone is sufficient","II alone is sufficient","Both together are needed","Neither is sufficient"],"answer":2,"explanation":"Neither statement alone links Ravi and Sam. Together: Ravi > Tom > Sam, so yes."}
+    ],
+    "statement-and-conclusion": [
+      {"type":"mcq","difficulty":"medium","statement":"Statement: 'Every employee who completes the safety training receives a certificate.' Conclusions: I. An employee who completes the training gets a certificate. II. An employee who skips the training can never get a certificate.","options":["Only I follows","Only II follows","Both follow","Neither follows"],"answer":0,"explanation":"I restates the statement. The statement says nothing about other ways to get a certificate, so II does not follow."},
+      {"type":"mcq","difficulty":"easy","statement":"Statement: 'Smoking is injurious to health.' Conclusions: I. Non-smokers are always healthy. II. Smoking can harm a person's health.","options":["Only I follows","Only II follows","Both follow","Neither follows"],"answer":1,"explanation":"II follows directly. I is an extreme claim the statement doesn't support."}
+    ],
+    "statement-and-assumption": [
+      {"type":"mcq","difficulty":"medium","statement":"Statement: 'Candidates must bring their ID card to the exam hall.' Assumptions: I. Candidates have ID cards. II. ID cards may be checked at the exam hall.","options":["Only I is implicit","Only II is implicit","Both are implicit","Neither is implicit"],"answer":2,"explanation":"The instruction only makes sense if candidates have ID cards (I) and if the cards might be checked (II)."},
+      {"type":"mcq","difficulty":"medium","statement":"Statement: 'Buy our water purifier for safe drinking water.' Assumptions: I. People want safe drinking water. II. All other purifiers are useless.","options":["Only I is implicit","Only II is implicit","Both are implicit","Neither is implicit"],"answer":0,"explanation":"The advert assumes people want safe water. It does not need other purifiers to be useless."}
+    ],
+    "statement-and-argument": [
+      {"type":"mcq","difficulty":"medium","statement":"Should mobile phones be banned in classrooms? Arguments: I. Yes, they distract students during lessons. II. No, phones are made of plastic.","options":["Only I is strong","Only II is strong","Both are strong","Neither is strong"],"answer":0,"explanation":"I is relevant and important. II has nothing to do with the question."},
+      {"type":"mcq","difficulty":"medium","statement":"Should public transport be free for school students? Arguments: I. Yes, it reduces travel costs for families and can improve attendance. II. No, everybody likes buses anyway.","options":["Only I is strong","Only II is strong","Both are strong","Neither is strong"],"answer":0,"explanation":"I gives a relevant, significant reason. II is vague and doesn't address the question."}
+    ],
+    "decision-making": [
+      {"type":"mcq","difficulty":"medium","statement":"Scholarship rules: (a) family income below ₹5 lakh a year, and (b) at least 75% marks. A student has 80% marks and a family income of ₹6 lakh. What is the decision?","options":["Eligible","Not eligible","Refer to the committee","Data inadequate"],"answer":1,"explanation":"Marks pass but the income condition fails, and there is no exception, so the student is not eligible."},
+      {"type":"mcq","difficulty":"medium","statement":"Scholarship rules: (a) family income below ₹5 lakh, (b) at least 75% marks. Exception: if marks are 90% or more but condition (a) fails, refer the case to the committee. A student has 92% marks and a family income of ₹7 lakh. Decision?","options":["Eligible","Not eligible","Refer to the committee","Data inadequate"],"answer":2,"explanation":"Condition (a) fails, but the marks are above 90%, so the exception applies."}
+    ],
+    "ranking-and-ordering": [
+      {"type":"numeric","difficulty":"easy","statement":"Meena is 9th from the top and 16th from the bottom in her class. How many students are in the class?","answer":24,"explanation":"Total = 9 + 16 − 1 = 24 (Meena is counted twice)."},
+      {"type":"mcq","difficulty":"easy","statement":"In a row of 30 people, X is 12th from the left. What is X's position from the right?","options":["18th","19th","20th","17th"],"answer":1,"explanation":"Position from right = 30 − 12 + 1 = 19."},
+      {"type":"mcq","difficulty":"easy","statement":"A is taller than B. C is shorter than B. D is taller than A. Who is the shortest?","options":["A","B","C","D"],"answer":2,"explanation":"Order: D > A > B > C, so C is the shortest."}
+    ],
+    "clocks": [
+      {"type":"numeric","difficulty":"easy","statement":"What is the angle (in degrees) between the hands of a clock at 4:00?","answer":120,"explanation":"Each hour mark is 30°. At 4:00 the hands are 4 marks apart: 4 × 30 = 120°."},
+      {"type":"numeric","difficulty":"medium","statement":"What is the angle (in degrees) between the hands of a clock at 2:30?","answer":105,"explanation":"|30H − 5.5M| = |60 − 165| = 105°."}
+    ],
+    "calendars": [
+      {"type":"mcq","difficulty":"medium","statement":"15 August 2025 is a Friday. What day of the week is 15 August 2026?","options":["Friday","Saturday","Sunday","Thursday"],"answer":1,"explanation":"The period includes February 2026, which has 28 days, so there are 365 days = 52 weeks + 1 day. Friday + 1 = Saturday."},
+      {"type":"mcq","difficulty":"easy","statement":"Which of these is a leap year?","options":["1900","2000","2100","2023"],"answer":1,"explanation":"Century years are leap years only if divisible by 400. 2000 is; 1900 and 2100 are not; 2023 isn't divisible by 4."}
+    ],
+    "mathematical-operations": [
+      {"type":"mcq","difficulty":"medium","statement":"If × means +, + means −, − means ÷ and ÷ means ×, find 12 × 6 − 3 + 4 ÷ 2.","options":["6","8","10","4"],"answer":0,"explanation":"Substitute: 12 + 6 ÷ 3 − 4 × 2. Then BODMAS: 12 + 2 − 8 = 6."},
+      {"type":"numeric","difficulty":"easy","statement":"If a $ b means a² − b, find 4 $ 3.","answer":13,"explanation":"4² − 3 = 16 − 3 = 13."}
+    ],
+    "non-verbal-reasoning": [
+      {"type":"mcq","difficulty":"easy","statement":"In a figure series, an arrow points up, then right, then down. If the pattern continues, where does it point next?","options":["Up","Right","Down","Left"],"answer":3,"explanation":"The arrow rotates 90° clockwise each step: up → right → down → left."},
+      {"type":"mcq","difficulty":"easy","statement":"A figure series shows a triangle, then a square, then a pentagon. What comes next?","options":["Circle","Hexagon","Triangle","Octagon"],"answer":1,"explanation":"The number of sides increases by one each time: 3, 4, 5, so next is 6 — a hexagon."}
+    ],
+    "mirror-images": [
+      {"type":"mcq","difficulty":"medium","statement":"A clock shows 4:20. What time does its mirror image appear to show?","options":["7:40","8:40","7:20","8:20"],"answer":0,"explanation":"Mirror time = 11:60 − 4:20 = 7:40."},
+      {"type":"mcq","difficulty":"medium","statement":"Which word looks exactly the same in a vertical mirror (left and right swapped)?","options":["TOOT","BOOK","CODE","DEED"],"answer":0,"explanation":"T and O are symmetric about a vertical line, and TOOT reads the same backwards, so its mirror image is identical."}
+    ],
+    "water-images": [
+      {"type":"mcq","difficulty":"easy","statement":"Which letter looks unchanged in its water image (top and bottom swapped)?","options":["F","G","B","R"],"answer":2,"explanation":"B is symmetric about a horizontal line, so flipping it top-to-bottom leaves it unchanged."},
+      {"type":"mcq","difficulty":"medium","statement":"Which word looks unchanged in its water image?","options":["BOX","CAT","DOG","PEN"],"answer":0,"explanation":"B, O and X are all symmetric about a horizontal line, and a water image doesn't change left–right order."}
+    ],
+    "paper-folding-and-cutting": [
+      {"type":"numeric","difficulty":"medium","statement":"A square sheet of paper is folded in half three times. One hole is punched through all the layers. How many holes are there when the paper is unfolded?","answer":8,"explanation":"Three folds make 2 × 2 × 2 = 8 layers, and the punch goes through all of them."},
+      {"type":"mcq","difficulty":"medium","statement":"A sheet is folded once along its vertical centre line. A hole is punched near the top, close to the fold. What do you see when it is unfolded?","options":["One hole near the top centre","Two holes near the top, one on each side of the centre line","Two holes, one at the top and one at the bottom","Four holes"],"answer":1,"explanation":"The fold line acts like a mirror: the hole appears on both halves, symmetric about the centre line, at the same height."}
+    ],
+    "cubes-and-dice": [
+      {"type":"numeric","difficulty":"medium","statement":"A cube painted on all faces is cut into 27 equal small cubes. How many small cubes have exactly two painted faces?","answer":12,"explanation":"27 = 3³, so n = 3. Two painted faces = 12(n − 2) = 12."},
+      {"type":"numeric","difficulty":"medium","statement":"A cube painted on all faces is cut into 27 equal small cubes. How many small cubes have exactly one painted face?","answer":6,"explanation":"One painted face = 6(n − 2)² = 6 × 1 = 6 (the centre of each face)."},
+      {"type":"mcq","difficulty":"easy","statement":"On a standard die, opposite faces add up to 7. If 2 is on top, what is on the bottom?","options":["3","4","5","6"],"answer":2,"explanation":"7 − 2 = 5."}
+    ],
+    "visual-spatial-reasoning": [
+      {"type":"numeric","difficulty":"easy","statement":"How many squares are there in total in a 2 × 2 grid of squares?","answer":5,"explanation":"Four 1 × 1 squares plus one 2 × 2 square = 5."},
+      {"type":"numeric","difficulty":"easy","statement":"A triangle is divided by one straight line from a vertex to the opposite side. How many triangles are there in the figure?","answer":3,"explanation":"The two small triangles plus the original large triangle = 3."}
+    ]
+  }
+}
