@@ -1,0 +1,86 @@
+{
+  "subject": "advanced-quant",
+  "_note": "Original practice questions written for this platform. Not previous-year or official TCS questions.",
+  "topics": {
+    "advanced-number-system": [
+      {"type":"numeric","difficulty":"medium","statement":"Find the remainder when 3^50 is divided by 8.","answer":1,"explanation":"3² = 9 leaves remainder 1 when divided by 8. 3^50 = (3²)^25, so the remainder is 1^25 = 1."},
+      {"type":"numeric","difficulty":"medium","statement":"How many factors does 360 have?","answer":24,"explanation":"360 = 2³ × 3² × 5. Number of factors = (3 + 1)(2 + 1)(1 + 1) = 24."}
+    ],
+    "advanced-percentages": [
+      {"type":"mcq","difficulty":"medium","statement":"The price of petrol rises by 20%. By what percentage must a driver reduce consumption to keep spending the same?","options":["20%","16.67%","25%","15%"],"answer":1,"explanation":"Reduction = r ÷ (100 + r) × 100 = 20 ÷ 120 × 100 = 16.67%."},
+      {"type":"numeric","difficulty":"medium","statement":"A town of 10,000 people grows by 10% each year. What is its population after 2 years?","answer":12100,"explanation":"10000 × 1.1 × 1.1 = 12100."}
+    ],
+    "advanced-profit-and-loss": [
+      {"type":"mcq","difficulty":"medium","statement":"Successive discounts of 20% and 10% are equal to a single discount of:","options":["30%","28%","27%","25%"],"answer":1,"explanation":"a + b − ab/100 = 20 + 10 − 2 = 28%."},
+      {"type":"mcq","difficulty":"medium","statement":"A shopkeeper claims to sell at cost price but uses an 800 g weight in place of 1 kg. What is his gain percentage?","options":["20%","25%","22.5%","18%"],"answer":1,"explanation":"He gives 800 g but charges for 1000 g. Gain = 200 ÷ 800 × 100 = 25%."}
+    ],
+    "ratio-and-proportion": [
+      {"type":"numeric","difficulty":"easy","statement":"Find the third proportional to 4 and 8.","answer":16,"explanation":"If 4 : 8 = 8 : x, then x = 8² ÷ 4 = 16."},
+      {"type":"mcq","difficulty":"medium","statement":"x varies inversely as y. When y = 4, x = 6. Find x when y = 8.","options":["3","12","6","2"],"answer":0,"explanation":"Inverse variation: xy is constant = 24. When y = 8, x = 24 ÷ 8 = 3."}
+    ],
+    "advanced-time-and-work": [
+      {"type":"mcq","difficulty":"medium","statement":"A and B together finish a job in 8 days. A alone takes 12 days. How long does B alone take?","options":["20 days","24 days","18 days","16 days"],"answer":1,"explanation":"B's rate = 1/8 − 1/12 = 3/24 − 2/24 = 1/24, so 24 days."},
+      {"type":"numeric","difficulty":"hard","statement":"A can do a job in 20 days and B in 30 days. They work together for 6 days, then A leaves. How many more days does B need to finish?","answer":15,"explanation":"Together: 1/20 + 1/30 = 1/12 per day. In 6 days they do 6/12 = 1/2. B does the remaining 1/2 at 1/30 per day: 15 days."}
+    ],
+    "pipes-and-cisterns": [
+      {"type":"mcq","difficulty":"medium","statement":"A pipe fills a tank in 5 hours, but because of a leak it takes 6 hours. How long would the leak take to empty a full tank?","options":["30 hours","11 hours","25 hours","60 hours"],"answer":0,"explanation":"Leak rate = 1/5 − 1/6 = 1/30 per hour, so 30 hours."},
+      {"type":"numeric","difficulty":"easy","statement":"Two pipes fill a tank in 10 and 15 minutes. Both are opened together. After how many minutes is the tank full?","answer":6,"explanation":"1/10 + 1/15 = 3/30 + 2/30 = 1/6 per minute, so 6 minutes."}
+    ],
+    "advanced-speed-and-distance": [
+      {"type":"mcq","difficulty":"medium","statement":"In a 200 m race, A beats B by 40 m. What is the ratio of their speeds?","options":["5 : 4","4 : 5","5 : 3","6 : 5"],"answer":0,"explanation":"When A runs 200 m, B runs 160 m in the same time. 200 : 160 = 5 : 4."},
+      {"type":"numeric","difficulty":"medium","statement":"Two runners start together on a 600 m circular track and run in opposite directions at 4 m/s and 6 m/s. After how many seconds do they first meet?","answer":60,"explanation":"Opposite directions: relative speed 10 m/s. They meet when together they cover 600 m: 600 ÷ 10 = 60 s."}
+    ],
+    "mixtures-and-alligation": [
+      {"type":"numeric","difficulty":"hard","statement":"From 40 litres of milk, 8 litres are removed and replaced with water. This is done twice. How many litres of milk remain?","answer":25.6,"explanation":"Each replacement keeps 32/40 = 0.8 of the milk. 40 × 0.8 × 0.8 = 25.6 L."},
+      {"type":"mcq","difficulty":"medium","statement":"In what ratio must water be mixed with milk costing ₹60 per litre so that the mixture is worth ₹45 per litre (water : milk)?","options":["1 : 3","1 : 4","3 : 1","1 : 2"],"answer":0,"explanation":"Water costs ₹0. Alligation: water : milk = (60 − 45) : (45 − 0) = 15 : 45 = 1 : 3."}
+    ],
+    "simple-and-compound-interest": [
+      {"type":"numeric","difficulty":"hard","statement":"Find the difference between compound and simple interest on ₹1000 for 3 years at 10% per year.","answer":31,"explanation":"CI = 1000 × 1.331 − 1000 = 331. SI = 300. Difference = 31. (Formula: P r²(300 + r) ÷ 100³ = 1000 × 100 × 310 ÷ 1,000,000 = 31.)"},
+      {"type":"mcq","difficulty":"medium","statement":"At compound interest, a sum doubles in 5 years. In how many years will it become 8 times?","options":["10","15","20","25"],"answer":1,"explanation":"8 = 2³, so it needs three doubling periods: 3 × 5 = 15 years."}
+    ],
+    "algebra": [
+      {"type":"numeric","difficulty":"medium","statement":"If x + 1/x = 4, find x² + 1/x².","answer":14,"explanation":"(x + 1/x)² = x² + 2 + 1/x². So x² + 1/x² = 16 − 2 = 14."},
+      {"type":"numeric","difficulty":"medium","statement":"If a + b = 7 and ab = 10, find a³ + b³.","answer":133,"explanation":"a³ + b³ = (a + b)³ − 3ab(a + b) = 343 − 210 = 133."}
+    ],
+    "linear-equations": [
+      {"type":"numeric","difficulty":"easy","statement":"Solve: 3x + 2y = 16 and x − y = 2. What is x?","answer":4,"explanation":"x = y + 2. Then 3(y + 2) + 2y = 16 → 5y = 10 → y = 2, so x = 4."},
+      {"type":"mcq","difficulty":"easy","statement":"The sum of two numbers is 50 and their difference is 10. What is the larger number?","options":["25","30","35","20"],"answer":1,"explanation":"Larger = (sum + difference) ÷ 2 = 60 ÷ 2 = 30."}
+    ],
+    "quadratic-equations": [
+      {"type":"mcq","difficulty":"easy","statement":"Find the roots of x² − 7x + 12 = 0.","options":["3 and 4","−3 and −4","2 and 6","1 and 12"],"answer":0,"explanation":"Two numbers with product 12 and sum 7 are 3 and 4: (x − 3)(x − 4) = 0."},
+      {"type":"numeric","difficulty":"medium","statement":"What is the sum of the roots of 2x² − 8x + 5 = 0?","answer":4,"explanation":"Sum of roots = −b/a = 8/2 = 4."}
+    ],
+    "inequalities": [
+      {"type":"mcq","difficulty":"medium","statement":"Solve 3 − 2x ≥ 9.","options":["x ≤ −3","x ≥ −3","x ≤ 3","x ≥ 3"],"answer":0,"explanation":"−2x ≥ 6. Dividing by −2 reverses the sign: x ≤ −3."},
+      {"type":"mcq","difficulty":"medium","statement":"If x² < 16, which statement is true?","options":["x < 4","−4 < x < 4","x > −4","x < −4 or x > 4"],"answer":1,"explanation":"x² < 16 means |x| < 4, i.e. −4 < x < 4. 'x < 4' alone would wrongly allow x = −5."}
+    ],
+    "geometry": [
+      {"type":"mcq","difficulty":"medium","statement":"Two similar triangles have corresponding sides in the ratio 3 : 5. What is the ratio of their areas?","options":["3 : 5","9 : 25","6 : 10","27 : 125"],"answer":1,"explanation":"Areas of similar figures are in the square of the side ratio: 9 : 25."},
+      {"type":"numeric","difficulty":"medium","statement":"An arc subtends an angle of 110° at the centre of a circle. What angle (in degrees) does it subtend at a point on the remaining part of the circle?","answer":55,"explanation":"The angle at the centre is twice the angle at the circumference on the same arc: 110 ÷ 2 = 55°."}
+    ],
+    "mensuration": [
+      {"type":"mcq","difficulty":"medium","statement":"Each edge of a cube is increased by 20%. By what percentage does its volume increase?","options":["60%","72.8%","44%","20%"],"answer":1,"explanation":"Volume scales by 1.2³ = 1.728, an increase of 72.8%."},
+      {"type":"numeric","difficulty":"medium","statement":"Find the volume in cm³ of a cone with radius 3 cm and height 7 cm. (Use π = 22/7.)","answer":66,"explanation":"V = ⅓ × 22/7 × 3² × 7 = ⅓ × 22 × 9 = 66 cm³."}
+    ],
+    "permutations-and-combinations": [
+      {"type":"numeric","difficulty":"medium","statement":"In how many ways can 6 people sit in a row if two particular people must always sit together?","answer":240,"explanation":"Treat the pair as one unit: 5 units → 5! = 120. The pair can swap: × 2 = 240."},
+      {"type":"numeric","difficulty":"medium","statement":"In how many ways can 5 people be seated around a round table?","answer":24,"explanation":"Circular arrangements of n people: (n − 1)! = 4! = 24."}
+    ],
+    "probability": [
+      {"type":"mcq","difficulty":"medium","statement":"A die is rolled twice. What is the probability of getting at least one six?","options":["1/6","11/36","1/3","5/18"],"answer":1,"explanation":"P(no six) = 5/6 × 5/6 = 25/36. P(at least one) = 1 − 25/36 = 11/36."},
+      {"type":"mcq","difficulty":"hard","statement":"Two cards are drawn from a 52-card deck without replacement. What is the probability that both are aces?","options":["1/169","1/221","1/26","2/221"],"answer":1,"explanation":"4/52 × 3/51 = 12/2652 = 1/221."}
+    ],
+    "advanced-data-interpretation": [
+      {"type":"mcq","difficulty":"medium","statement":"A company spends ₹200 crore: salaries 40%, other costs 25%, research 20% and marketing 15%. How much more is spent on salaries than on research?","options":["₹30 crore","₹40 crore","₹50 crore","₹20 crore"],"answer":1,"explanation":"The difference is 40% − 20% = 20% of 200 = ₹40 crore."},
+      {"type":"numeric","difficulty":"medium","statement":"Revenue grew from 400 to 484 over two years at a constant yearly rate. What is that rate in percent?","answer":10,"explanation":"484 ÷ 400 = 1.21 = 1.1², so the yearly growth is 10%."}
+    ],
+    "caselet-di": [
+      {"type":"numeric","difficulty":"medium","statement":"In a survey of 100 people, 60 read newspaper A, 50 read newspaper B and 20 read both. How many read neither?","answer":10,"explanation":"At least one = 60 + 50 − 20 = 90. Neither = 100 − 90 = 10."},
+      {"type":"numeric","difficulty":"medium","statement":"In a survey of 100 people, 60 read newspaper A, 50 read newspaper B and 20 read both. How many read only newspaper A?","answer":40,"explanation":"Only A = readers of A − readers of both = 60 − 20 = 40."}
+    ],
+    "statistics": [
+      {"type":"mcq","difficulty":"medium","statement":"Every value in a data set is multiplied by 3. What happens to the standard deviation?","options":["It stays the same","It is multiplied by 3","It is multiplied by 9","It increases by 3"],"answer":1,"explanation":"Scaling every value by k scales the spread, so the SD is multiplied by 3 (the variance by 9)."},
+      {"type":"numeric","difficulty":"easy","statement":"The mean of five numbers is 12. If each number is increased by 4, what is the new mean?","answer":16,"explanation":"Adding a constant to every value adds it to the mean: 12 + 4 = 16."}
+    ]
+  }
+}
