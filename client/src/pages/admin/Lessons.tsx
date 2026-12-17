@@ -78,7 +78,7 @@ export default function AdminLessons() {
   }
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[300px_1fr]">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-[300px_1fr]">
       <Card className="h-fit p-4">
         <div className="mb-2 flex items-center justify-between">
           <h2 className="font-semibold">Micro-lessons</h2>

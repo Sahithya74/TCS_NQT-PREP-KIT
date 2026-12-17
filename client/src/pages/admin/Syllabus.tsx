@@ -39,7 +39,7 @@ function SubjectForm({ subject, onSaved }: { subject: AdminSubject; onSaved: () 
   }
   return (
     <div className="space-y-3">
-      <div className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
         <Label text="Subject title"><input className={`${inputCls} h-10`} value={title} onChange={(e) => setTitle(e.target.value)} maxLength={120} /></Label>
         <Button variant="secondary" className="h-10" loading={saving} onClick={save} disabled={title.trim().length < 2}>Save subject</Button>
       </div>
@@ -135,7 +135,7 @@ export default function AdminSyllabus() {
   }
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[220px_1fr]">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-[220px_1fr]">
       <Card className="h-fit p-2">
         <nav aria-label="Subjects" className="flex gap-1 overflow-x-auto lg:flex-col">
           {subjects.data.subjects.map((s) => (
@@ -150,7 +150,7 @@ export default function AdminSyllabus() {
       <div className="min-w-0 space-y-4">
         {subject && <Card className="p-5"><SubjectForm key={subject.id} subject={subject} onSaved={subjects.reload} /></Card>}
 
-        <div className="grid gap-4 xl:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
           <Card className="p-5">
             <div className="mb-3 flex items-center justify-between gap-2">
               <h2 className="font-semibold">Topics</h2>

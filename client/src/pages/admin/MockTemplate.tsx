@@ -56,7 +56,7 @@ export default function AdminMockTemplate() {
           <span>Exam patterns change between hiring drives. Check the latest official TCS notification and update the sections and timing here. Keep the disclaimer: this is a practice mock, not an official test.</span>
         </div>
         <Label text="Title"><input className={`${inputCls} h-10`} value={t.title} onChange={(e) => setT({ ...t, title: e.target.value })} maxLength={150} /></Label>
-        <div className="grid gap-3 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           <Label text="Disclaimer shown to students"><TextArea rows={3} value={t.disclaimer ?? ''} onChange={(e) => setT({ ...t, disclaimer: e.target.value })} maxLength={500} /></Label>
           <Label text="Where this structure comes from"><TextArea rows={3} value={t.source ?? ''} onChange={(e) => setT({ ...t, source: e.target.value })} maxLength={1000} /></Label>
         </div>
@@ -70,7 +70,7 @@ export default function AdminMockTemplate() {
               <h3 className="font-semibold">Section {i + 1}</h3>
               <button onClick={() => setT({ ...t, sections: t.sections.filter((_, j) => j !== i) })} className="rounded p-1.5 text-muted hover:bg-danger-soft hover:text-danger" aria-label={`Remove section ${i + 1}`}><X className="size-4" /></button>
             </div>
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
               <Label text="Name"><input className={`${inputCls} h-10`} value={s.name} onChange={(e) => setSection(i, { name: e.target.value })} /></Label>
               <Label text="Key" hint="Lowercase, unique"><input className={`${inputCls} h-10 font-mono`} value={s.key} onChange={(e) => setSection(i, { key: e.target.value })} /></Label>
               <Label text="Part"><input className={`${inputCls} h-10`} value={s.part ?? ''} onChange={(e) => setSection(i, { part: e.target.value })} placeholder="Foundation / Advanced" /></Label>

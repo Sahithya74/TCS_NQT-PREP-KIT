@@ -174,7 +174,7 @@ export default function Analytics() {
     )
   }
   if (loading && !data) {
-    return <div className="space-y-4"><Skeleton className="h-10 w-60" /><div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-6">{Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className="h-20" />)}</div><Skeleton className="h-72" /></div>
+    return <div className="space-y-4"><Skeleton className="h-10 w-60" /><div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-6">{Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className="h-20" />)}</div><Skeleton className="h-72" /></div>
   }
   if (error || !data) return <ErrorState message={error ?? 'Could not load analytics'} onRetry={reload} />
 
@@ -208,7 +208,7 @@ export default function Analytics() {
       {data.recommendations.length > 0 && (
         <Card className="p-5">
           <h2 className="mb-3 flex items-center gap-2 font-semibold"><Lightbulb className="size-5 text-primary" />What to do next</h2>
-          <ul className="grid gap-2 md:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-2 md:grid-cols-2">
             {data.recommendations.map((r) => {
               const Icon = recIcon[r.kind]
               return (
@@ -228,7 +228,7 @@ export default function Analytics() {
         </Card>
       )}
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <ActivityChart daily={data.daily} />
         <ScoreChart tests={data.tests} />
       </div>
@@ -240,7 +240,7 @@ export default function Analytics() {
           {data.subjects.map((s) => {
             const pct = s.topicsTotal ? Math.round((100 * s.topicsStarted) / s.topicsTotal) : 0
             return (
-              <li key={s.slug} className="grid gap-2 py-3 sm:grid-cols-[minmax(0,14rem)_1fr_auto] sm:items-center sm:gap-4">
+              <li key={s.slug} className="grid grid-cols-1 gap-2 py-3 sm:grid-cols-[minmax(0,14rem)_1fr_auto] sm:items-center sm:gap-4">
                 <Link to={`/learn/${s.slug}`} className="truncate font-medium hover:text-primary">{s.title}</Link>
                 <div className="flex items-center gap-3">
                   <ProgressBar value={pct} className="flex-1" />
@@ -256,7 +256,7 @@ export default function Analytics() {
         </ul>
       </Card>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Card className="p-5">
           <h2 className="flex items-center gap-2 font-semibold"><TrendingDown className="size-5 text-danger" />Needs work</h2>
           <p className="mb-1 text-xs text-muted">Below 70% accuracy, at least 3 questions answered.</p>

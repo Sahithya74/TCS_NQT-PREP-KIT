@@ -99,7 +99,7 @@ function QuestionForm({ id, subjects, defaults, onSaved, onClose }: {
         <h3 className="flex items-center gap-2 font-semibold">{id === 'new' ? 'New question' : `Edit question #${id}`}{existing.data && <SourceBadge source={existing.data.question.source} />}</h3>
         <button onClick={onClose} className="rounded p-1 text-muted hover:bg-surface-2" aria-label="Close editor"><X className="size-5" /></button>
       </div>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Label text="Subject"><Select value={subjectId ?? ''} onChange={(e) => setSubjectId(Number(e.target.value))}>{subjects.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}</Select></Label>
         <Label text="Topic"><Select value={topicId ?? ''} onChange={(e) => setTopicId(Number(e.target.value))}>{topics.data?.topics.map((t) => <option key={t.id} value={t.id}>{t.title}</option>)}</Select></Label>
         <Label text="Type"><Select value={type} onChange={(e) => changeType(e.target.value as QType)}>{TYPES.map((t) => <option key={t.v} value={t.v}>{t.label}</option>)}</Select></Label>
@@ -167,7 +167,7 @@ export default function AdminQuestions() {
   }
 
   return (
-    <div className="grid gap-4 xl:grid-cols-[1fr_480px]">
+    <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_480px]">
       <Card className="min-w-0 p-5">
         <div className="mb-4 flex flex-wrap items-end gap-3">
           <Label text="Subject"><Select className="w-52" value={subjectId ?? ''} onChange={(e) => { setSubjectId(e.target.value ? Number(e.target.value) : null); setTopicId(null); setPage(1) }}>
