@@ -48,3 +48,14 @@ export interface Question {
 }
 export type Answer = string | number | string[]
 export interface CheckResult { correct: boolean; correctAnswer: string; correctValue: number | null; explanation: string }
+
+export interface CodingProblemBrief { id: number; title: string; difficulty: string; description: string; samples: { input: string; output: string; explanation?: string }[]; starter: Record<string, string> | null }
+export interface TestSection { key: string; name: string; part?: string; minutes: number | null; questions: Question[]; coding: CodingProblemBrief[] }
+export interface TestSession { token: string; kind: string; label: string; timing: 'overall' | 'sectional'; totalSec: number; notes: string[]; sections: TestSection[] }
+export interface ReviewItem { section: string; question: Question; answer: Answer | null; answered: boolean; correct: boolean; correctAnswer: string; correctValue: number | null; explanation: string }
+export interface TestResult {
+  attemptId: number | null; label: string; kind: string; score: number; total: number; secondsTaken: number; createdAt?: string
+  sections: { key: string; name: string; part?: string; score: number; total: number; coding: number }[]
+  review: ReviewItem[]
+  coding: { id: number; title: string; solution: string; submitted: { language: string; code: string } | null }[]
+}
