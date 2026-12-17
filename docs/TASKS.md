@@ -19,8 +19,9 @@
 - [x] Percentages reference lesson end to end
 
 ## Phase 3 – Content
-- [ ] ~13 more flagship micro-lessons
-- [ ] Short text notes for every topic
+- [x] 13 more flagship micro-lessons (14 total): Profit & Loss, Ratio, Time & Work, Number Series, Blood Relations, Syllogisms, Tenses, Variables, Loops, Arrays, Recursion, Stacks vs Queues, Big-O
+- [x] Short text notes for every topic (157 topics)
+- [x] Original practice questions for every topic (371 total, validated on seed)
 
 ## Phase 4 – Practice & tests
 - [x] Practice engine (MCQ, numeric, fill, match, output prediction) with explanations and retry
@@ -40,4 +41,13 @@
 ## Phase 7 – Admin & polish
 - [x] Admin CMS with RBAC: syllabus and notes, lessons (validated JSON), question bank, mock template, students
 - [x] Admin edits are kept when the seed script runs again (source = admin)
-- [ ] Responsive, security, performance pass; deployment docs; QA
+- [x] Responsive pass: every student and admin page checked at 375 px with no horizontal overflow
+- [x] Security pass: startup check for JWT secret, strict CSP, optional DB TLS, trust-proxy setting for rate limits
+- [x] Performance pass: every page beyond the first screens is lazy-loaded
+- [x] Docs: API.md and DEPLOYMENT.md written; DEVELOPMENT.md updated
+- [x] QA: route smoke test (no console errors), production build with the client served by Express, Pyodide under CSP
+
+## Later (optional)
+- [ ] Real password-reset emails (needs an SMTP provider)
+- [ ] Recorded narration audio (`audio` URLs per scene) to replace browser TTS
+- [ ] Judge0 sandbox for server-side Java/C/C++ runs
