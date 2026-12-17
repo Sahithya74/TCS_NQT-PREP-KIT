@@ -13,6 +13,7 @@ import testRoutes from './routes/tests.js';
 import revisionRoutes from './routes/revision.js';
 import codingRoutes from './routes/coding.js';
 import analyticsRoutes from './routes/analytics.js';
+import adminRoutes from './routes/admin.js';
 
 const app = express();
 app.use(helmet());
@@ -30,6 +31,7 @@ app.use('/api', testRoutes);
 app.use('/api', revisionRoutes);
 app.use('/api', codingRoutes);
 app.use('/api', analyticsRoutes);
+app.use('/api', adminRoutes);
 app.use('/api', contentRoutes);
 
 app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found' }));
