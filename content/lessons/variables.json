@@ -1,0 +1,103 @@
+{
+  "subject": "programming-fundamentals",
+  "topic": "variables",
+  "title": "Variables are labelled boxes",
+  "summary": "See how assignment copies values, trace a classic swap step by step, and meet the basic data types.",
+  "durationSec": 150,
+  "scenes": [
+    {
+      "type": "explain",
+      "heading": "A labelled box",
+      "big": "x = 5",
+      "mood": "excited",
+      "points": [
+        { "text": "A variable = a name + a value in memory", "at": 0 },
+        { "text": "= means “store”, not “is equal to”", "at": 1 },
+        { "text": "Storing a new value replaces the old one", "at": 2 }
+      ],
+      "narration": [
+        "A variable is a labelled box in memory. The label is its name, and the box holds a value.",
+        "In code, the equals sign means store. x equals 5 puts 5 into the box called x.",
+        "A box holds only one value at a time. Store something new, and the old value is gone."
+      ]
+    },
+    {
+      "type": "code",
+      "heading": "Assignment copies the value",
+      "language": "python",
+      "code": ["x = 5", "y = x", "x = x + 3", "print(x, y)"],
+      "frames": [
+        { "line": 1, "vars": { "x": 5 } },
+        { "line": 2, "vars": { "x": 5, "y": 5 }, "note": "y gets a copy of 5" },
+        { "line": 3, "vars": { "x": 8, "y": 5 }, "note": "Only x changes" },
+        { "line": 4, "vars": { "x": 8, "y": 5 }, "output": ["8 5"] }
+      ],
+      "narration": [
+        "Line 1 stores 5 in x.",
+        "Line 2 copies the value of x into y. Now both boxes hold 5.",
+        "Line 3 reads x, adds 3, and stores 8 back in x. y still holds its own copy, 5.",
+        "So the program prints 8 and 5."
+      ]
+    },
+    {
+      "type": "code",
+      "heading": "Swapping two values",
+      "language": "python",
+      "code": ["a = 10", "b = 20", "temp = a", "a = b", "b = temp"],
+      "frames": [
+        { "line": 2, "vars": { "a": 10, "b": 20 } },
+        { "line": 3, "vars": { "a": 10, "b": 20, "temp": 10 }, "note": "Save a before it's overwritten" },
+        { "line": 4, "vars": { "a": 20, "b": 20, "temp": 10 } },
+        { "line": 5, "vars": { "a": 20, "b": 10, "temp": 10 }, "note": "Swapped!" }
+      ],
+      "narration": [
+        "To swap a and b, you can't just write a equals b, because a's value would be lost.",
+        "So first save a in a temporary box.",
+        "Now copy b into a. Both hold 20 for a moment, but 10 is safe in temp.",
+        "Finally copy temp into b. a is 20 and b is 10. Swapped!"
+      ]
+    },
+    {
+      "type": "explain",
+      "heading": "What can a box hold?",
+      "points": [
+        { "text": "int → whole numbers: 42, −7", "at": 0 },
+        { "text": "float / double → decimals: 3.14", "at": 0 },
+        { "text": "char → one character: 'A'", "at": 1 },
+        { "text": "bool → true / false", "at": 1 },
+        { "text": "Names: letters, digits, _ · no digit first · no keywords", "at": 2 }
+      ],
+      "mood": "thinking",
+      "narration": [
+        "Each value has a type. Integers are whole numbers, and floats or doubles hold decimals.",
+        "A char holds one character, and a boolean is either true or false.",
+        "Variable names use letters, digits and underscores. They can't start with a digit or be a keyword like int."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "question": "a = 3, then b = a, then a = 7. What is b?",
+      "options": ["3", "7", "10", "Error"],
+      "answer": 0,
+      "explanation": "b got a copy of 3. Changing a later doesn't change b.",
+      "narration": [
+        "Quick check. a is 3, then b equals a, then a becomes 7. What's in b?"
+      ]
+    },
+    {
+      "type": "explain",
+      "heading": "Recap",
+      "mood": "happy",
+      "points": [
+        { "text": "Variable = named box holding one value", "at": 0 },
+        { "text": "Assignment copies a value; later changes don't spread", "at": 1 },
+        { "text": "Swap with a temporary variable", "at": 2 }
+      ],
+      "narration": [
+        "Recap. A variable is a named box that holds one value.",
+        "Assignment copies a value. Changing one variable later doesn't affect the copy.",
+        "And to swap two values, use a temporary variable."
+      ]
+    }
+  ]
+}

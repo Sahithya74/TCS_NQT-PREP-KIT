@@ -1,0 +1,107 @@
+{
+  "subject": "programming-fundamentals",
+  "topic": "loops",
+  "title": "Loops, traced step by step",
+  "summary": "Watch a for loop and a while loop run line by line, and learn a quick way to count iterations.",
+  "durationSec": 170,
+  "scenes": [
+    {
+      "type": "explain",
+      "heading": "Repeat without rewriting",
+      "big": "start → check → body → update",
+      "mood": "excited",
+      "points": [
+        { "text": "Start: set the counter once", "at": 1 },
+        { "text": "Check: run the body only while the condition is true", "at": 1 },
+        { "text": "Update: change the counter, then check again", "at": 2 }
+      ],
+      "narration": [
+        "A loop repeats a block of code so you don't have to write it again and again.",
+        "Every loop has a start value and a condition. The body runs only while the condition is true.",
+        "After each run, the counter is updated and the condition is checked again. Forget the update, and the loop never ends."
+      ]
+    },
+    {
+      "type": "code",
+      "heading": "A for loop adding 1 to 4",
+      "language": "python",
+      "code": ["total = 0", "for i in range(1, 5):", "    total = total + i", "print(total)"],
+      "frames": [
+        { "line": 1, "vars": { "total": 0 } },
+        { "line": 3, "vars": { "total": 1, "i": 1 } },
+        { "line": 3, "vars": { "total": 3, "i": 2 } },
+        { "line": 3, "vars": { "total": 6, "i": 3 } },
+        { "line": 3, "vars": { "total": 10, "i": 4 }, "note": "range(1, 5) stops before 5" },
+        { "line": 4, "vars": { "total": 10, "i": 4 }, "output": ["10"] }
+      ],
+      "narration": [
+        "total starts at 0.",
+        "i is 1, so total becomes 1.",
+        "i is 2, so total becomes 3.",
+        "i is 3, so total becomes 6.",
+        "i is 4, so total becomes 10. range 1 to 5 stops before 5, so the loop ends here.",
+        "The program prints 10."
+      ]
+    },
+    {
+      "type": "code",
+      "heading": "A while loop counting digits",
+      "language": "python",
+      "code": ["n = 472", "count = 0", "while n > 0:", "    n = n // 10", "    count = count + 1", "print(count)"],
+      "frames": [
+        { "line": 2, "vars": { "n": 472, "count": 0 } },
+        { "line": 5, "vars": { "n": 47, "count": 1 }, "note": "// 10 drops the last digit" },
+        { "line": 5, "vars": { "n": 4, "count": 2 } },
+        { "line": 5, "vars": { "n": 0, "count": 3 } },
+        { "line": 6, "vars": { "n": 0, "count": 3 }, "output": ["3"] }
+      ],
+      "narration": [
+        "A while loop is used when you don't know in advance how many times to repeat. Here we count the digits of 472.",
+        "Integer division by 10 drops the last digit. n becomes 47, and count becomes 1.",
+        "n becomes 4, and count becomes 2.",
+        "n becomes 0, and count becomes 3.",
+        "Now n greater than 0 is false, so the loop stops and prints 3. The number has 3 digits."
+      ]
+    },
+    {
+      "type": "formula",
+      "heading": "Counting iterations fast",
+      "lines": [
+        { "text": "for (i = a; i <= b; i += s)", "at": 0 },
+        { "text": "runs ⌊(b − a) ÷ s⌋ + 1 times", "at": 0, "emphasis": true },
+        { "text": "i = 1; i <= 10; i += 3 → ⌊9 ÷ 3⌋ + 1 = 4 (1, 4, 7, 10)", "at": 1 },
+        { "text": "do-while always runs at least once", "at": 2 }
+      ],
+      "narration": [
+        "Exams love asking how many times a loop runs. For a loop from a up to b in steps of s, it's b minus a, divided by s, rounded down, plus 1.",
+        "From 1 to 10 in steps of 3: 9 divided by 3 is 3, plus 1 is 4. Check: 1, 4, 7, 10.",
+        "One special case: a do-while loop checks its condition at the end, so its body always runs at least once."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "question": "How many times does the body of for i in range(2, 11, 2) run?",
+      "options": ["4", "5", "6", "10"],
+      "answer": 1,
+      "explanation": "i takes 2, 4, 6, 8, 10. range stops before 11, so that's 5 iterations.",
+      "narration": [
+        "Your turn. How many times does a loop over range 2 to 11 in steps of 2 run?"
+      ]
+    },
+    {
+      "type": "explain",
+      "heading": "Recap",
+      "mood": "happy",
+      "points": [
+        { "text": "for → known count · while → until a condition fails", "at": 0 },
+        { "text": "Trace with a table of variables, one row per pass", "at": 1 },
+        { "text": "range(a, b) stops before b", "at": 2 }
+      ],
+      "narration": [
+        "Recap. Use a for loop when you know the count, and a while loop when you repeat until something changes.",
+        "To predict output, trace a small table of variables, one row per pass.",
+        "And in Python, range stops just before its end value."
+      ]
+    }
+  ]
+}
