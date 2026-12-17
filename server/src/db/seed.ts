@@ -1,7 +1,7 @@
 /**
  * Loads educational content from /content into MySQL. Idempotent: re-running
- * updates existing rows (matched by slug) and replaces lesson scenes/questions
- * for any topic present in the content files.
+ * updates seeded rows in place (matched by slug / content key) and never touches
+ * rows created or edited in the admin CMS (source = 'admin').
  */
 import 'dotenv/config';
 import fs from 'node:fs';
@@ -21,6 +21,9 @@ const LEVEL: Record<string, string> = { b: 'beginner', i: 'intermediate', a: 'ad
 
 const topicId = new Map<string, number>(); // "subject/topic" -> id
 
+/** ON DUPLICATE KEY UPDATE clause that leaves admin-owned rows untouched. */
+const keepAdmin = (cols: string[]) => cols.map((c) => `${c}=IF(source='admin', ${c}, VALUES(${c}))`).join(', ');
+
 async function seedSyllabus() {
   const { subjects } = readJson(path.join(root, 'syllabus.json'));
   const notes: Record<string, Record<string, unknown>> = {};
@@ -28,16 +31,16 @@ async function seedSyllabus() {
 
   for (const [si, s] of subjects.entries()) {
     await pool.query(
-      `INSERT INTO subjects (slug, title, section, description, icon, sort_order) VALUES (?,?,?,?,?,?)
-       ON DUPLICATE KEY UPDATE title=VALUES(title), section=VALUES(section), description=VALUES(description), icon=VALUES(icon), sort_order=VALUES(sort_order)`,
+      `INSERT INTO subjects (slug, title, section, description, icon, sort_order, source) VALUES (?,?,?,?,?,?,'seed')
+       ON DUPLICATE KEY UPDATE ${keepAdmin(['title', 'section', 'description', 'icon', 'sort_order'])}`,
       [s.slug, s.title, s.section, s.description, s.icon, si]);
     const [[{ id: subjectId }]] = await pool.query<RowDataPacket[]>('SELECT id FROM subjects WHERE slug=?', [s.slug]);
     for (const [ti, [title, lvl, mins]] of s.topics.entries()) {
       const slug = slugify(title);
       const n = notes[s.slug]?.[slug];
       await pool.query(
-        `INSERT INTO topics (subject_id, slug, title, level, est_minutes, notes, sort_order) VALUES (?,?,?,?,?,?,?)
-         ON DUPLICATE KEY UPDATE title=VALUES(title), level=VALUES(level), est_minutes=VALUES(est_minutes), notes=VALUES(notes), sort_order=VALUES(sort_order)`,
+        `INSERT INTO topics (subject_id, slug, title, level, est_minutes, notes, sort_order, source) VALUES (?,?,?,?,?,?,?,'seed')
+         ON DUPLICATE KEY UPDATE ${keepAdmin(['title', 'level', 'est_minutes', 'notes', 'sort_order'])}`,
         [subjectId, slug, title, LEVEL[lvl], mins, n ? JSON.stringify(n) : null, ti]);
       const [[{ id }]] = await pool.query<RowDataPacket[]>('SELECT id FROM topics WHERE subject_id=? AND slug=?', [subjectId, slug]);
       topicId.set(`${s.slug}/${slug}`, id);
@@ -62,8 +65,10 @@ async function seedLessons() {
     }
     const l = parsed.data;
     const topic = tid(l.subject, l.topic);
+    const [[existing]] = await pool.query<RowDataPacket[]>('SELECT source FROM lessons WHERE topic_id=?', [topic]);
+    if (existing?.source === 'admin') { console.log(`  skipped ${path.basename(f)} (edited in admin)`); continue; }
     await pool.query(
-      `INSERT INTO lessons (topic_id, title, summary, duration_sec, video_url) VALUES (?,?,?,?,?)
+      `INSERT INTO lessons (topic_id, title, summary, duration_sec, video_url, source) VALUES (?,?,?,?,?,'seed')
        ON DUPLICATE KEY UPDATE title=VALUES(title), summary=VALUES(summary), duration_sec=VALUES(duration_sec), video_url=VALUES(video_url)`,
       [topic, l.title, l.summary, l.durationSec ?? 150, l.videoUrl ?? null]);
     const [[{ id }]] = await pool.query<RowDataPacket[]>('SELECT id FROM lessons WHERE topic_id=?', [topic]);
@@ -92,6 +97,8 @@ async function seedQuestions() {
       for (const q of qs) {
         const key = questionKey(q);
         keys.push(key);
+        const [[existing]] = await pool.query<RowDataPacket[]>('SELECT source FROM questions WHERE topic_id=? AND content_key=?', [topic, key]);
+        if (existing?.source === 'admin') continue; // edited in admin: keep the admin's version
         await pool.query(
           `INSERT INTO questions (topic_id, content_key, source, type, statement, code, correct_answer, explanation, difficulty) VALUES (?,?,'seed',?,?,?,?,?,?)
            ON DUPLICATE KEY UPDATE type=VALUES(type), statement=VALUES(statement), code=VALUES(code), correct_answer=VALUES(correct_answer), explanation=VALUES(explanation), difficulty=VALUES(difficulty)`,
@@ -139,9 +146,10 @@ async function seedMockTemplate() {
   const p = path.join(root, 'mock-template.json');
   if (!fs.existsSync(p)) return;
   const t = readJson(p);
-  const [rows] = await pool.query<RowDataPacket[]>("SELECT id FROM tests WHERE level='mock' AND title=?", [t.title]);
-  if (rows.length) await pool.query('UPDATE tests SET duration_min=?, config=? WHERE id=?', [t.durationMin, JSON.stringify(t), rows[0].id]);
-  else await pool.query("INSERT INTO tests (title, level, duration_min, config) VALUES (?, 'mock', ?, ?)", [t.title, t.durationMin, JSON.stringify(t)]);
+  const [rows] = await pool.query<RowDataPacket[]>("SELECT id, source FROM tests WHERE level='mock' ORDER BY id LIMIT 1");
+  if (rows[0]?.source === 'admin') return console.log('mock template: kept (edited in admin)');
+  if (rows.length) await pool.query('UPDATE tests SET title=?, duration_min=?, config=? WHERE id=?', [t.title, t.durationMin, JSON.stringify(t), rows[0].id]);
+  else await pool.query("INSERT INTO tests (title, level, duration_min, config, source) VALUES (?, 'mock', ?, ?, 'seed')", [t.title, t.durationMin, JSON.stringify(t)]);
   console.log('mock template: ok');
 }
 
