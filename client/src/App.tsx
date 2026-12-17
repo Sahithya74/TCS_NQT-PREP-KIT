@@ -13,7 +13,8 @@ import TestResult from './pages/TestResult'
 import TestRunner from './pages/TestRunner'
 import LessonPage from './pages/LessonPage'
 import Learn from './pages/Learn'
-import Placeholder, { NotFound } from './pages/Placeholder'
+import NotFound from './pages/NotFound'
+import Profile from './pages/Profile'
 import SubjectPage from './pages/SubjectPage'
 import TopicPage from './pages/TopicPage'
 import { Spinner } from './components/ui/States'
@@ -21,6 +22,8 @@ import { applyTheme, useTheme } from './store/theme'
 
 // Monaco is large, so the editor page is loaded only when needed.
 const CodingProblem = lazy(() => import('./pages/CodingProblem'))
+// Recharts is only needed on the analytics page.
+const Analytics = lazy(() => import('./pages/Analytics'))
 
 export default function App() {
   const theme = useTheme((s) => s.theme)
@@ -51,8 +54,8 @@ export default function App() {
           <Route path="/revision/notes" element={<RevisionNotes />} />
           <Route path="/revision/mistakes" element={<PracticePage key="mistakes" source="mistakes" />} />
           <Route path="/revision/bookmarks" element={<PracticePage key="bookmarks" source="bookmarks" />} />
-          <Route path="/analytics" element={<Placeholder title="Analytics" text="Progress charts and recommendations are coming in Phase 6." />} />
-          <Route path="/profile" element={<Placeholder title="Profile" text="Profile settings and learning history are coming in Phase 6." />} />
+          <Route path="/analytics" element={<Suspense fallback={<Spinner label="Loading charts…" />}><Analytics /></Suspense>} />
+          <Route path="/profile" element={<Profile />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
