@@ -40,3 +40,11 @@ export interface Summary {
   weakTopics: { topicSlug: string; title: string; subjectSlug: string; subjectTitle: string; accuracy: number; attempts: number }[]
   recentTests: { id: number; label: string; score: number; total: number; createdAt: string }[]
 }
+
+export type QType = 'mcq' | 'numeric' | 'fill' | 'match' | 'output' | 'logic'
+export interface Question {
+  id: number; type: QType; statement: string; code: string | null; difficulty: 'easy' | 'medium' | 'hard'
+  topic: string; subject: string; options?: string[]; left?: string[]; right?: string[]
+}
+export type Answer = string | number | string[]
+export interface CheckResult { correct: boolean; correctAnswer: string; correctValue: number | null; explanation: string }
