@@ -1,7 +1,8 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { AppShell } from './components/layout/AppShell'
 import { ForgotPassword, Login, Signup } from './pages/Auth'
+import CodingLab from './pages/CodingLab'
 import Dashboard from './pages/Dashboard'
 import Flashcards from './pages/Flashcards'
 import Revision, { RevisionNotes } from './pages/Revision'
@@ -15,7 +16,11 @@ import Learn from './pages/Learn'
 import Placeholder, { NotFound } from './pages/Placeholder'
 import SubjectPage from './pages/SubjectPage'
 import TopicPage from './pages/TopicPage'
+import { Spinner } from './components/ui/States'
 import { applyTheme, useTheme } from './store/theme'
+
+// Monaco is large, so the editor page is loaded only when needed.
+const CodingProblem = lazy(() => import('./pages/CodingProblem'))
 
 export default function App() {
   const theme = useTheme((s) => s.theme)
@@ -39,7 +44,8 @@ export default function App() {
           <Route path="/tests/run" element={<TestRunner />} />
           <Route path="/tests/result" element={<TestResult />} />
           <Route path="/tests/result/:id" element={<TestResult />} />
-          <Route path="/coding" element={<Placeholder title="Coding Lab" text="The coding editor and problem library are coming in Phase 6." />} />
+          <Route path="/coding" element={<CodingLab />} />
+          <Route path="/coding/:slug" element={<Suspense fallback={<Spinner label="Loading editor…" />}><CodingProblem /></Suspense>} />
           <Route path="/flashcards" element={<Flashcards />} />
           <Route path="/revision" element={<Revision />} />
           <Route path="/revision/notes" element={<RevisionNotes />} />
