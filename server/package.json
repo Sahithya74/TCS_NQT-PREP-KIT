@@ -10,7 +10,8 @@
     "migrate": "tsx src/db/migrate.ts",
     "seed": "tsx src/db/seed.ts",
     "typecheck": "tsc --noEmit",
-    "db:start": "powershell -ExecutionPolicy Bypass -File scripts/start-local-mysql.ps1"
+    "db:start": "powershell -ExecutionPolicy Bypass -File scripts/start-local-mysql.ps1",
+    "test": "tsx --test src/**/*.test.ts"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
