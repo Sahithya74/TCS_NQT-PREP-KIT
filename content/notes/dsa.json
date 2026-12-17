@@ -1,0 +1,239 @@
+{
+  "arrays": {
+    "intro": "Arrays are the most common data structure in coding rounds. Many problems are about scanning an array efficiently.",
+    "concept": "Arrays give O(1) access by index but O(n) insertion or deletion in the middle, because elements must shift. Many array problems are solved in one pass by keeping a running value (maximum, sum, count).",
+    "formulas": ["Access O(1), search O(n) (O(log n) if sorted), insert/delete in middle O(n)"],
+    "examples": [
+      { "q": "Find the maximum of [4, 9, 2, 7] in one pass.", "steps": ["Start with best = 4.", "9 > 4 → best = 9; 2 and 7 are smaller."], "answer": "9" }
+    ],
+    "mistakes": ["Initialising the maximum to 0 when the array may contain only negative numbers."],
+    "recap": ["One pass with a running value solves many problems.", "Initialise with the first element.", "Think about empty arrays."]
+  },
+  "strings": {
+    "intro": "String problems include reversing, palindromes, anagrams and counting characters.",
+    "concept": "Treat a string as an array of characters. Frequency counts (an array of 26, or a hash map) solve anagram and duplicate problems in O(n).",
+    "examples": [
+      { "q": "Are 'listen' and 'silent' anagrams?", "steps": ["Count each letter in both words.", "Both have e, i, l, n, s, t once each."], "answer": "Yes" }
+    ],
+    "mistakes": ["Building a new string inside a loop in Java/Python (each concatenation copies the string)."],
+    "recap": ["Frequency array for letters.", "Two pointers for palindromes.", "Use StringBuilder / list join for building strings."]
+  },
+  "singly-linked-lists": {
+    "intro": "A linked list stores elements in nodes; each node points to the next one.",
+    "concept": "Insertion at the head is O(1), but accessing the k-th element is O(k) because you must walk from the head. Always handle the empty list and single-node list.",
+    "formulas": ["Insert at head O(1); search O(n); delete a known node's successor O(1)"],
+    "examples": [
+      { "q": "How do you find the middle of a linked list in one pass?", "steps": ["Move a slow pointer one step and a fast pointer two steps at a time.", "When fast reaches the end, slow is at the middle."], "answer": "Slow/fast pointer technique" }
+    ],
+    "mistakes": ["Losing the rest of the list by overwriting next before saving it."],
+    "recap": ["Save next before changing links.", "Slow/fast pointers for middle and cycle detection.", "Check null before dereferencing."]
+  },
+  "doubly-linked-lists": {
+    "intro": "Each node in a doubly linked list points to both the next and the previous node.",
+    "concept": "Two-way links allow O(1) deletion when you have a pointer to the node, and traversal in both directions, at the cost of extra memory per node.",
+    "examples": [
+      { "q": "How many pointers must change to delete a middle node X?", "steps": ["X.prev.next = X.next.", "X.next.prev = X.prev."], "answer": "2" }
+    ],
+    "mistakes": ["Updating only next pointers and forgetting prev."],
+    "recap": ["Two links per node.", "Update both directions.", "Used in LRU caches with a hash map."]
+  },
+  "circular-linked-lists": {
+    "intro": "In a circular linked list the last node points back to the first.",
+    "concept": "There is no null at the end, so traversal stops when you come back to the starting node. Useful for round-robin scheduling.",
+    "examples": [
+      { "q": "How do you know you've visited every node of a circular list?", "steps": ["Start at head and move forward.", "Stop when the current node is head again."], "answer": "Stop when you return to the start node" }
+    ],
+    "mistakes": ["Looping until null, which never comes — an infinite loop."],
+    "recap": ["Stop condition: back at the start.", "Tail.next = head."]
+  },
+  "stacks": {
+    "intro": "A stack is Last In, First Out (LIFO): the last item pushed is the first popped.",
+    "concept": "push and pop work at the top in O(1). Stacks power function calls, undo, expression evaluation and bracket matching.",
+    "examples": [
+      { "q": "Is '([)]' balanced?", "steps": ["Push '(' then '['.", "')' arrives but the top is '[' — mismatch."], "answer": "No" }
+    ],
+    "mistakes": ["Popping from an empty stack (underflow)."],
+    "recap": ["LIFO.", "Bracket matching, undo, recursion.", "Check empty before pop."]
+  },
+  "queues": {
+    "intro": "A queue is First In, First Out (FIFO): items leave in the order they arrived.",
+    "concept": "enqueue at the rear and dequeue at the front, both O(1) with a linked list or circular array. Queues are used in BFS and scheduling.",
+    "formulas": ["Circular array: rear = (rear + 1) % capacity"],
+    "examples": [
+      { "q": "Enqueue 1, 2, 3, then dequeue twice. What is at the front?", "steps": ["Dequeue removes 1, then 2."], "answer": "3" }
+    ],
+    "mistakes": ["Using a plain array where dequeue shifts all elements (O(n))."],
+    "recap": ["FIFO.", "Circular array avoids shifting.", "BFS uses a queue."]
+  },
+  "priority-queues": {
+    "intro": "A priority queue always removes the highest-priority (or lowest) element first.",
+    "concept": "It is usually implemented with a binary heap: insert and remove are O(log n), and peeking at the top is O(1).",
+    "examples": [
+      { "q": "How do you find the k largest numbers in a stream efficiently?", "steps": ["Keep a min-heap of size k.", "If a new number is larger than the heap's minimum, replace the minimum."], "answer": "Min-heap of size k: O(n log k)" }
+    ],
+    "mistakes": ["Sorting the whole array (O(n log n)) when only the top k are needed."],
+    "recap": ["Heap-based: O(log n) insert/remove.", "Top-k problems → heap of size k."]
+  },
+  "hashing": {
+    "intro": "Hashing stores key–value pairs for fast lookup.",
+    "concept": "A hash function maps a key to a bucket. Average insert, delete and search are O(1). Collisions are handled by chaining or open addressing.",
+    "examples": [
+      { "q": "Find two numbers in [2, 7, 11, 15] that add up to 9.", "steps": ["Scan: for 2 store it; for 7 check if 9 − 7 = 2 is stored — yes."], "answer": "2 and 7 (O(n) with a hash set)" }
+    ],
+    "mistakes": ["Assuming worst-case O(1) — many collisions can make it O(n)."],
+    "recap": ["Average O(1) lookup.", "Use a set/map to remember what you've seen.", "Collisions: chaining or probing."]
+  },
+  "trees": {
+    "intro": "A tree is a hierarchy of nodes with one root and no cycles.",
+    "concept": "Binary trees have at most two children per node. Traversals: preorder (root, left, right), inorder (left, root, right), postorder (left, right, root), level order (by level, using a queue).",
+    "formulas": ["Max nodes at level L (root = 0): 2^L", "Max nodes in a binary tree of height h (levels 0…h): 2^(h+1) − 1"],
+    "examples": [
+      { "q": "For root 1 with left child 2 and right child 3, give the preorder and inorder traversals.", "steps": ["Preorder: root, left, right → 1 2 3.", "Inorder: left, root, right → 2 1 3."], "answer": "Preorder 1 2 3; inorder 2 1 3" }
+    ],
+    "mistakes": ["Mixing up pre-, in- and post-order."],
+    "recap": ["Pre: root first; In: root middle; Post: root last.", "Level order uses a queue.", "Most tree problems are recursive."]
+  },
+  "binary-search-trees": {
+    "intro": "A binary search tree keeps smaller keys in the left subtree and larger keys in the right subtree.",
+    "concept": "Search, insert and delete take O(h), where h is the height: O(log n) if balanced, O(n) if skewed. Inorder traversal of a BST gives the keys in sorted order.",
+    "examples": [
+      { "q": "Insert 50, 30, 70, 20, 40 into an empty BST. What is the inorder traversal?", "steps": ["Inorder of a BST is sorted order."], "answer": "20 30 40 50 70" }
+    ],
+    "mistakes": ["Assuming BST operations are always O(log n) — sorted insertions make a skewed tree."],
+    "recap": ["Left < node < right.", "Inorder = sorted.", "Balanced height keeps it O(log n)."]
+  },
+  "heaps": {
+    "intro": "A heap is a complete binary tree where each parent is ≥ its children (max-heap) or ≤ them (min-heap).",
+    "concept": "Heaps are stored in arrays. For index i (0-based): left child 2i + 1, right child 2i + 2, parent (i − 1) / 2. Building a heap from n elements takes O(n).",
+    "formulas": ["Insert / extract: O(log n)", "Peek: O(1)", "Heap sort: O(n log n)"],
+    "examples": [
+      { "q": "In a 0-indexed heap array, where are the children of index 3?", "steps": ["Left = 2 × 3 + 1 = 7, right = 8."], "answer": "Indices 7 and 8" }
+    ],
+    "mistakes": ["Thinking a heap is sorted — only the parent–child order is guaranteed."],
+    "recap": ["Array-based complete tree.", "Children at 2i + 1 and 2i + 2.", "Great for priority queues and top-k."]
+  },
+  "graphs": {
+    "intro": "A graph is a set of vertices connected by edges. Roads, networks and dependencies are graphs.",
+    "concept": "Store graphs as an adjacency list (memory O(V + E), best for sparse graphs) or an adjacency matrix (O(V²), fast edge checks). Edges can be directed or undirected, weighted or unweighted.",
+    "formulas": ["Undirected graph: sum of degrees = 2E", "Max edges in a simple undirected graph: V(V − 1)/2"],
+    "examples": [
+      { "q": "A simple undirected graph has 5 vertices. What is the maximum number of edges?", "steps": ["5 × 4 / 2."], "answer": "10" }
+    ],
+    "mistakes": ["Forgetting to mark visited nodes, which loops forever on cycles."],
+    "recap": ["Adjacency list for sparse graphs.", "Track visited nodes.", "Directed vs undirected changes the algorithms."]
+  },
+  "bfs": {
+    "intro": "Breadth-first search explores a graph level by level from a starting node.",
+    "concept": "Use a queue: visit the start, then all its neighbours, then their neighbours. In an unweighted graph, BFS finds the shortest path (fewest edges).",
+    "formulas": ["Time O(V + E) with an adjacency list"],
+    "examples": [
+      { "q": "Why use BFS rather than DFS for the shortest path in an unweighted grid?", "steps": ["BFS reaches all cells at distance d before any at distance d + 1."], "answer": "The first time BFS reaches the target, it is by a shortest path" }
+    ],
+    "mistakes": ["Marking nodes visited when dequeued instead of when enqueued, which adds duplicates."],
+    "recap": ["Queue + visited set.", "Shortest path in unweighted graphs.", "Mark visited when you enqueue."]
+  },
+  "dfs": {
+    "intro": "Depth-first search goes as deep as possible along one path before backtracking.",
+    "concept": "Implement with recursion or an explicit stack. DFS is used for connected components, cycle detection, topological sort and exploring all paths.",
+    "formulas": ["Time O(V + E) with an adjacency list"],
+    "examples": [
+      { "q": "How do you count connected components in an undirected graph?", "steps": ["Loop over all vertices.", "Each time you find an unvisited vertex, run DFS from it and add 1 to the count."], "answer": "Number of DFS starts = number of components" }
+    ],
+    "mistakes": ["Deep recursion on large graphs can overflow the stack — use an explicit stack if needed."],
+    "recap": ["Stack or recursion.", "Components, cycles, topological sort.", "Mark visited on entry."]
+  },
+  "searching": {
+    "intro": "Searching finds whether and where a value appears.",
+    "concept": "Linear search checks every element: O(n). Binary search works only on sorted data and halves the range each step: O(log n).",
+    "examples": [
+      { "q": "At most how many comparisons does binary search need for 1000 sorted items?", "steps": ["2^10 = 1024 ≥ 1000, so about 10 halvings."], "answer": "About 10" }
+    ],
+    "mistakes": ["Binary search on unsorted data.", "mid = (low + high) / 2 can overflow in some languages — use low + (high − low) / 2."],
+    "recap": ["Sorted → binary search.", "Update low = mid + 1 / high = mid − 1 carefully.", "O(log n) vs O(n)."]
+  },
+  "sorting": {
+    "intro": "Sorting arranges data in order and often makes the rest of a problem easier.",
+    "concept": "Simple sorts (bubble, selection, insertion) are O(n²). Merge sort is O(n log n) and stable; quick sort is O(n log n) on average but O(n²) in the worst case; heap sort is O(n log n) and in place.",
+    "formulas": ["Insertion sort is O(n) on already-sorted input", "Merge sort needs O(n) extra space"],
+    "examples": [
+      { "q": "Which sort is best for an almost-sorted array?", "steps": ["Insertion sort only moves elements that are out of place.", "Few moves are needed when the data is nearly sorted."], "answer": "Insertion sort" }
+    ],
+    "mistakes": ["Assuming quick sort is always O(n log n)."],
+    "recap": ["Know the best, average and worst cases.", "Stable sorts keep equal items in their original order.", "Use the language's built-in sort in coding rounds."]
+  },
+  "two-pointers": {
+    "intro": "Two pointers move through an array (often from both ends) to avoid nested loops.",
+    "concept": "On a sorted array, put one pointer at each end. If the sum is too small, move the left pointer right; if too large, move the right pointer left. Each step removes one candidate, so the scan is O(n).",
+    "examples": [
+      { "q": "In the sorted array [1, 3, 4, 6, 9], find a pair with sum 10.", "steps": ["1 + 9 = 10 — found immediately."], "answer": "1 and 9" }
+    ],
+    "mistakes": ["Using two pointers on unsorted data for pair sums."],
+    "recap": ["Sort first if needed.", "Move the pointer that fixes the comparison.", "O(n) instead of O(n²)."]
+  },
+  "sliding-window": {
+    "intro": "A sliding window keeps a range of the array and moves it forward, updating a running result.",
+    "concept": "For a fixed window of size k, add the element entering and subtract the one leaving instead of recomputing the sum. For variable windows, grow the right end and shrink the left end while a condition is broken.",
+    "examples": [
+      { "q": "Find the maximum sum of any 3 consecutive elements in [2, 1, 5, 1, 3, 2].", "steps": ["Window sums: 8, 7, 9, 6.", "Each new sum = old sum + entering − leaving."], "answer": "9" }
+    ],
+    "mistakes": ["Recomputing each window from scratch (O(nk))."],
+    "recap": ["Add the new element, remove the old one.", "Variable windows: expand right, shrink left.", "O(n) overall."]
+  },
+  "prefix-sum": {
+    "intro": "A prefix sum array lets you get the sum of any range in O(1) after O(n) preparation.",
+    "concept": "prefix[i] is the sum of the first i elements. The sum of elements from l to r (inclusive, 0-based) is prefix[r + 1] − prefix[l].",
+    "formulas": ["prefix[0] = 0, prefix[i + 1] = prefix[i] + a[i]", "sum(l..r) = prefix[r + 1] − prefix[l]"],
+    "examples": [
+      { "q": "a = [3, 1, 4, 1, 5]. Find the sum of a[1..3].", "steps": ["prefix = [0, 3, 4, 8, 9, 14].", "prefix[4] − prefix[1] = 9 − 3."], "answer": "6" }
+    ],
+    "mistakes": ["Off-by-one errors between prefix indices and array indices."],
+    "recap": ["Build once in O(n).", "Each range query is O(1).", "Keep prefix one longer than the array."]
+  },
+  "greedy-algorithms": {
+    "intro": "A greedy algorithm makes the locally best choice at each step.",
+    "concept": "Greedy works only when local choices lead to a global optimum, e.g. activity selection (pick the earliest-finishing activity). Always check with a counterexample.",
+    "examples": [
+      { "q": "Activities (start, end): (1, 3), (2, 5), (4, 6), (6, 7). How many can one person attend without overlap?", "steps": ["Sort by end time.", "Pick (1, 3), then (4, 6), then (6, 7)."], "answer": "3" }
+    ],
+    "mistakes": ["Using greedy for problems that need dynamic programming (e.g. coin change with coins 1, 3, 4 for amount 6: greedy gives 4 + 1 + 1, but 3 + 3 is better)."],
+    "recap": ["Sort by the right key.", "Prove or test with counterexamples.", "If greedy fails, try DP."]
+  },
+  "recursion": {
+    "intro": "Recursion in DSA breaks a problem into smaller subproblems of the same type.",
+    "concept": "Define the result for size n using results for smaller sizes, plus a base case. Divide-and-conquer algorithms (merge sort, binary search) are recursive.",
+    "formulas": ["Merge sort: T(n) = 2T(n/2) + O(n) → O(n log n)", "Binary search: T(n) = T(n/2) + O(1) → O(log n)"],
+    "examples": [
+      { "q": "How many calls does a naive recursive Fibonacci make for fib(5)?", "steps": ["Calls: fib(5) → fib(4), fib(3) … the tree has 15 calls."], "answer": "15 (exponential growth — use memoisation)" }
+    ],
+    "mistakes": ["Recomputing the same subproblem many times."],
+    "recap": ["Base case + smaller subproblem.", "Recurrences give the complexity.", "Overlapping subproblems → memoise."]
+  },
+  "backtracking": {
+    "intro": "Backtracking builds a solution step by step and undoes a step when it leads to a dead end.",
+    "concept": "Choose an option, recurse, then undo the choice. Prune branches early when they cannot lead to a valid answer. Used for permutations, subsets, N-Queens and Sudoku.",
+    "examples": [
+      { "q": "How many subsets does {a, b, c} have?", "steps": ["Each element is either included or not: 2 × 2 × 2."], "answer": "8" }
+    ],
+    "mistakes": ["Forgetting to undo the choice before trying the next option."],
+    "recap": ["Choose → explore → undo.", "Prune early.", "Usually exponential, so inputs are small."]
+  },
+  "dynamic-programming": {
+    "intro": "Dynamic programming solves problems with overlapping subproblems by storing answers instead of recomputing them.",
+    "concept": "Define a state (what dp[i] means), a transition (how dp[i] uses smaller states) and base cases. Solve top-down with memoisation or bottom-up with a table.",
+    "examples": [
+      { "q": "Climbing stairs: you can climb 1 or 2 steps. How many ways to climb 5 steps?", "steps": ["ways[n] = ways[n − 1] + ways[n − 2], ways[1] = 1, ways[2] = 2.", "ways: 1, 2, 3, 5, 8."], "answer": "8" }
+    ],
+    "mistakes": ["Starting to code before defining what dp[i] means."],
+    "recap": ["State, transition, base case.", "Memoise or tabulate.", "Classic problems: knapsack, LCS, coin change."]
+  },
+  "basic-graph-algorithms": {
+    "intro": "Beyond BFS and DFS, coding rounds use shortest-path, spanning-tree and ordering algorithms.",
+    "concept": "Dijkstra finds shortest paths with non-negative weights using a priority queue. Topological sort orders the nodes of a directed acyclic graph so every edge goes forward. Kruskal and Prim find a minimum spanning tree.",
+    "formulas": ["Dijkstra with a heap: O((V + E) log V)", "A spanning tree of V vertices has V − 1 edges"],
+    "examples": [
+      { "q": "A connected graph has 6 vertices. How many edges are in any spanning tree?", "steps": ["A spanning tree on V vertices has V − 1 edges."], "answer": "5" }
+    ],
+    "mistakes": ["Using Dijkstra with negative edge weights."],
+    "recap": ["Dijkstra: non-negative weights.", "Topological sort: DAGs only.", "MST: V − 1 edges, minimum total weight."]
+  }
+}
