@@ -1,0 +1,13 @@
+{
+  "title": "Full TCS NQT Practice Mock",
+  "durationMin": 190,
+  "source": "Structure follows the publicly described TCS NQT hiring pattern (Foundation 75 min + Advanced 115 min). Patterns change between drives. Administrators should update this template from the latest official TCS notification.",
+  "disclaimer": "Practice mock with original questions. Not an official TCS test and not previous-year questions.",
+  "sections": [
+    { "key": "numerical", "name": "Numerical Ability", "part": "Foundation", "minutes": 25, "questions": 20, "subjects": ["numerical-ability"] },
+    { "key": "verbal", "name": "Verbal Ability", "part": "Foundation", "minutes": 25, "questions": 25, "subjects": ["verbal-ability"] },
+    { "key": "reasoning", "name": "Reasoning Ability", "part": "Foundation", "minutes": 25, "questions": 20, "subjects": ["reasoning-ability"] },
+    { "key": "advanced", "name": "Advanced Quantitative & Reasoning", "part": "Advanced", "minutes": 25, "questions": 15, "subjects": ["advanced-quant", "advanced-reasoning"] },
+    { "key": "coding", "name": "Advanced Coding", "part": "Advanced", "minutes": 90, "questions": 2, "type": "coding" }
+  ]
+}
