@@ -1,0 +1,134 @@
+[
+  {
+    "slug": "sum-of-digits", "title": "Sum of Digits", "difficulty": "easy", "tags": ["math", "loops"],
+    "description": "Read a non-negative integer N and print the sum of its digits.\n\nInput: one integer N (0 ≤ N ≤ 10^18)\nOutput: the sum of the digits of N",
+    "samples": [
+      { "input": "1234", "output": "10", "explanation": "1 + 2 + 3 + 4 = 10" },
+      { "input": "9", "output": "9" },
+      { "input": "1005", "output": "6" }
+    ],
+    "hints": ["n % 10 gives the last digit.", "n // 10 (integer division) removes the last digit.", "Repeat until n becomes 0, adding each digit to a running total."],
+    "solution": "Keep a total = 0. While n > 0: add n % 10 to total, then set n = n // 10. Print total. Each loop removes one digit, so it runs once per digit: O(number of digits).",
+    "starter": { "python": "n = int(input())\n\n# compute the sum of digits of n\n\nprint(n)\n" }
+  },
+  {
+    "slug": "reverse-number", "title": "Reverse a Number", "difficulty": "easy", "tags": ["math", "loops"],
+    "description": "Read a non-negative integer N and print its digits in reverse order as a number (leading zeros disappear).\n\nInput: one integer N\nOutput: N reversed",
+    "samples": [
+      { "input": "1230", "output": "321", "explanation": "Reversed digits are 0321, which is the number 321." },
+      { "input": "45", "output": "54" },
+      { "input": "7", "output": "7" }
+    ],
+    "hints": ["Build the answer digit by digit: rev = rev * 10 + (n % 10).", "Then drop the last digit of n with integer division by 10."],
+    "solution": "rev = 0; while n > 0: rev = rev * 10 + n % 10; n //= 10. Print rev. Multiplying by 10 shifts rev left one place before adding the next digit.",
+    "starter": { "python": "n = int(input())\n\n# reverse the digits of n\n\nprint(n)\n" }
+  },
+  {
+    "slug": "palindrome-string", "title": "Palindrome String", "difficulty": "easy", "tags": ["strings", "two-pointers"],
+    "description": "Read a single word (lowercase letters only). Print \"Yes\" if it reads the same forwards and backwards, otherwise print \"No\".",
+    "samples": [
+      { "input": "madam", "output": "Yes" },
+      { "input": "hello", "output": "No" },
+      { "input": "a", "output": "Yes" }
+    ],
+    "hints": ["Compare the first and last characters, then move inwards.", "Use two indices: i from the start and j from the end. Stop when they meet."],
+    "solution": "Two pointers: i = 0, j = len − 1. While i < j, if s[i] != s[j] print No and stop; otherwise i++, j−−. If the loop finishes, print Yes. O(n) time, O(1) extra space.",
+    "starter": { "python": "s = input().strip()\n\n# check whether s is a palindrome\n\nprint(\"Yes\")\n" }
+  },
+  {
+    "slug": "count-vowels", "title": "Count Vowels", "difficulty": "easy", "tags": ["strings"],
+    "description": "Read one line of text and print how many vowels (a, e, i, o, u, upper or lower case) it contains.",
+    "samples": [
+      { "input": "Hello World", "output": "3" },
+      { "input": "TCS NQT", "output": "0" },
+      { "input": "Education", "output": "5" }
+    ],
+    "hints": ["Convert each character to lowercase before checking.", "Check membership in the set {a, e, i, o, u}."],
+    "solution": "Loop over every character, lowercase it, and add 1 to a counter when it is in \"aeiou\". O(length of the line).",
+    "starter": { "python": "line = input()\n\n# count the vowels in line\n\nprint(0)\n" }
+  },
+  {
+    "slug": "second-largest", "title": "Second Largest Element", "difficulty": "easy", "tags": ["arrays"],
+    "description": "Read N, then N integers on the next line. Print the second largest DISTINCT value. If it does not exist, print -1.",
+    "samples": [
+      { "input": "5\n10 20 4 45 99", "output": "45" },
+      { "input": "3\n7 7 7", "output": "-1", "explanation": "All values are equal, so there is no second largest distinct value." },
+      { "input": "4\n1 2 3 3", "output": "2" }
+    ],
+    "hints": ["Track two variables: largest and second.", "When you find a new largest, the old largest becomes second.", "Ignore values equal to the current largest."],
+    "solution": "largest = second = −infinity. For each x: if x > largest, then second = largest and largest = x; else if largest > x > second, second = x. If second is still −infinity print −1, else print second. Single pass, O(n).",
+    "starter": { "python": "n = int(input())\na = list(map(int, input().split()))\n\n# find the second largest distinct value\n\nprint(-1)\n" }
+  },
+  {
+    "slug": "prime-check", "title": "Prime or Not", "difficulty": "easy", "tags": ["math"],
+    "description": "Read an integer N (1 ≤ N ≤ 10^9). Print \"Prime\" if N is prime, otherwise \"Not Prime\". Remember: 1 is not prime.",
+    "samples": [
+      { "input": "7", "output": "Prime" },
+      { "input": "1", "output": "Not Prime" },
+      { "input": "21", "output": "Not Prime" }
+    ],
+    "hints": ["You only need to test divisors up to √N.", "Handle N < 2 separately."],
+    "solution": "If n < 2: Not Prime. Otherwise test d = 2, 3, … while d × d ≤ n; if any d divides n, it is Not Prime. If none does, it is Prime. O(√n): for n = 10^9 that is about 31,623 checks.",
+    "starter": { "python": "n = int(input())\n\n# decide whether n is prime\n\nprint(\"Prime\")\n" }
+  },
+  {
+    "slug": "nth-fibonacci", "title": "N-th Fibonacci Number", "difficulty": "easy", "tags": ["dynamic-programming", "loops"],
+    "description": "The Fibonacci sequence is F(0) = 0, F(1) = 1, F(n) = F(n−1) + F(n−2). Read N (0 ≤ N ≤ 90) and print F(N).",
+    "samples": [
+      { "input": "10", "output": "55" },
+      { "input": "1", "output": "1" },
+      { "input": "0", "output": "0" }
+    ],
+    "hints": ["Plain recursion repeats work and gets very slow for N = 90.", "Keep only the last two values and move forward N times."],
+    "solution": "a, b = 0, 1; repeat N times: a, b = b, a + b. Print a. This is O(N) time and O(1) space. Use 64-bit integers (long in Java/C) because F(90) is about 2.9 × 10^18.",
+    "starter": { "python": "n = int(input())\n\n# compute the n-th Fibonacci number\n\nprint(0)\n" }
+  },
+  {
+    "slug": "rotate-array", "title": "Rotate Array Right by K", "difficulty": "medium", "tags": ["arrays"],
+    "description": "Read N and K on the first line, then N integers. Rotate the array to the right by K positions and print it space-separated. K can be larger than N.",
+    "samples": [
+      { "input": "5 2\n1 2 3 4 5", "output": "4 5 1 2 3" },
+      { "input": "3 4\n1 2 3", "output": "3 1 2", "explanation": "Rotating by 4 is the same as rotating by 4 % 3 = 1." },
+      { "input": "4 0\n9 8 7 6", "output": "9 8 7 6" }
+    ],
+    "hints": ["First reduce K with K = K % N.", "The last K elements move to the front.", "In-place trick: reverse the whole array, then reverse the first K and the remaining N − K separately."],
+    "solution": "k %= n. The answer is a[n−k:] followed by a[:n−k]. In-place version: reverse(all), reverse(0..k−1), reverse(k..n−1). O(n) time.",
+    "starter": { "python": "n, k = map(int, input().split())\na = list(map(int, input().split()))\n\n# rotate a to the right by k\n\nprint(*a)\n" }
+  },
+  {
+    "slug": "max-subarray-sum", "title": "Maximum Subarray Sum", "difficulty": "medium", "tags": ["arrays", "dynamic-programming"],
+    "description": "Read N, then N integers. Print the largest possible sum of a contiguous, non-empty subarray.",
+    "samples": [
+      { "input": "9\n-2 1 -3 4 -1 2 1 -5 4", "output": "6", "explanation": "The subarray 4 −1 2 1 has sum 6." },
+      { "input": "3\n-1 -2 -3", "output": "-1" },
+      { "input": "4\n2 3 -1 5", "output": "9" }
+    ],
+    "hints": ["At each position, decide: extend the previous subarray or start fresh here?", "current = max(x, current + x); best = max(best, current). This is Kadane's algorithm."],
+    "solution": "Kadane's algorithm: current = best = a[0]. For each later x: current = max(x, current + x); best = max(best, current). Print best. It works because a negative running sum can never help a later subarray. O(n) time, O(1) space.",
+    "starter": { "python": "n = int(input())\na = list(map(int, input().split()))\n\n# find the maximum subarray sum\n\nprint(0)\n" }
+  },
+  {
+    "slug": "balanced-brackets", "title": "Balanced Brackets", "difficulty": "medium", "tags": ["stacks", "strings"],
+    "description": "Read a string made of the characters ( ) [ ] { }. Print \"Balanced\" if every bracket is closed by the same type in the correct order, otherwise \"Not Balanced\".",
+    "samples": [
+      { "input": "{[()]}", "output": "Balanced" },
+      { "input": "([)]", "output": "Not Balanced" },
+      { "input": "(((", "output": "Not Balanced" }
+    ],
+    "hints": ["Push every opening bracket onto a stack.", "For a closing bracket, the top of the stack must be its matching opener.", "At the end, the stack must be empty."],
+    "solution": "Use a stack. For an opener, push it. For a closer, if the stack is empty or the top is not its matching opener → Not Balanced; else pop. After the loop, Balanced only if the stack is empty. O(n).",
+    "starter": { "python": "s = input().strip()\n\n# check the brackets with a stack\n\nprint(\"Balanced\")\n" }
+  },
+  {
+    "slug": "count-pairs-with-sum", "title": "Count Pairs with Given Sum", "difficulty": "medium", "tags": ["hashing", "arrays"],
+    "description": "Read N and TARGET on the first line, then N integers. Print how many index pairs (i, j) with i < j satisfy a[i] + a[j] = TARGET.",
+    "samples": [
+      { "input": "5 6\n1 5 7 -1 5", "output": "3", "explanation": "Pairs: (1, 5), (1, 5) and (7, −1)." },
+      { "input": "4 2\n1 1 1 1", "output": "6" },
+      { "input": "3 10\n1 2 3", "output": "0" }
+    ],
+    "hints": ["The brute force with two loops is O(n²). Can you do it in one pass?", "While scanning, keep a hash map of how many times each value has appeared so far.", "For each x, add count[TARGET − x] to the answer, then record x."],
+    "solution": "Scan left to right with a frequency map seen. For each x: answer += seen[target − x]; then seen[x] += 1. Each pair is counted exactly once (when its second element is reached). O(n) time, O(n) space.",
+    "starter": { "python": "n, target = map(int, input().split())\na = list(map(int, input().split()))\n\n# count pairs that add up to target\n\nprint(0)\n" }
+  }
+]
