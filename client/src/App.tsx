@@ -3,6 +3,8 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { AppShell } from './components/layout/AppShell'
 import { ForgotPassword, Login, Signup } from './pages/Auth'
 import Dashboard from './pages/Dashboard'
+import Flashcards from './pages/Flashcards'
+import Revision, { RevisionNotes } from './pages/Revision'
 import Landing from './pages/Landing'
 import PracticePage from './pages/PracticePage'
 import TestCentre from './pages/TestCentre'
@@ -32,14 +34,17 @@ export default function App() {
           <Route path="/learn/:subject" element={<SubjectPage />} />
           <Route path="/learn/:subject/:topic" element={<TopicPage />} />
           <Route path="/lesson/:id" element={<LessonPage />} />
-          <Route path="/practice/:subject/:topic" element={<PracticePage />} />
+          <Route path="/practice/:subject/:topic" element={<PracticePage key="topic" />} />
           <Route path="/tests" element={<TestCentre />} />
           <Route path="/tests/run" element={<TestRunner />} />
           <Route path="/tests/result" element={<TestResult />} />
           <Route path="/tests/result/:id" element={<TestResult />} />
           <Route path="/coding" element={<Placeholder title="Coding Lab" text="The coding editor and problem library are coming in Phase 6." />} />
-          <Route path="/flashcards" element={<Placeholder title="Flashcards" text="Flip-card recall practice is coming in Phase 5." />} />
-          <Route path="/revision" element={<Placeholder title="Revision Centre" text="Automatic mistake and weak-topic revision is coming in Phase 5." />} />
+          <Route path="/flashcards" element={<Flashcards />} />
+          <Route path="/revision" element={<Revision />} />
+          <Route path="/revision/notes" element={<RevisionNotes />} />
+          <Route path="/revision/mistakes" element={<PracticePage key="mistakes" source="mistakes" />} />
+          <Route path="/revision/bookmarks" element={<PracticePage key="bookmarks" source="bookmarks" />} />
           <Route path="/analytics" element={<Placeholder title="Analytics" text="Progress charts and recommendations are coming in Phase 6." />} />
           <Route path="/profile" element={<Placeholder title="Profile" text="Profile settings and learning history are coming in Phase 6." />} />
           <Route path="*" element={<NotFound />} />
