@@ -112,7 +112,7 @@ function Tree({ v, step }: { v: Extract<Visual, { kind: 'tree' }>; step: number 
                 ? <rect x={n.x - 18} y={n.y - 18} width="36" height="36" rx="8" fill="var(--surface)" stroke={color(n.gender)} strokeWidth="2.5" />
                 : <circle cx={n.x} cy={n.y} r="18" fill="var(--surface)" stroke={color(n.gender)} strokeWidth="2.5" />}
               <text x={n.x} y={n.y + 5} textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--text)">{n.label.slice(0, 2)}</text>
-              <text x={n.x} y={n.y + 34} textAnchor="middle" fontSize="11" fill="var(--muted)">{n.label}</text>
+              {n.label.length > 2 && <text x={n.x} y={n.y + 34} textAnchor="middle" fontSize="11" fill="var(--muted)" stroke="var(--surface)" strokeWidth="4" paintOrder="stroke" strokeLinejoin="round">{n.label}</text>}
             </motion.g>
           )
         })}
