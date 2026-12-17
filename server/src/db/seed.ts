@@ -7,6 +7,7 @@ import 'dotenv/config';
 import fs from 'node:fs';
 import path from 'node:path';
 import bcrypt from 'bcryptjs';
+import crypto from 'node:crypto';
 import type { ResultSetHeader, RowDataPacket } from 'mysql2';
 import { pool } from './pool.js';
 import { slugify } from '../lib/slug.js';
@@ -77,21 +78,32 @@ async function seedLessons() {
   console.log(`lessons: ${files.length}`);
 }
 
+/** Stable identity for a seeded question: explicit "key", else a hash of its statement. */
+const questionKey = (q: { key?: string; statement: string }) =>
+  q.key ?? crypto.createHash('sha1').update(q.statement.trim()).digest('hex').slice(0, 20);
+
 async function seedQuestions() {
   let count = 0;
   for (const f of jsonFiles(path.join(root, 'questions'))) {
     const { subject, topics } = readJson(f);
     for (const [topicSlug, qs] of Object.entries<any[]>(topics)) {
       const topic = tid(subject, topicSlug);
-      await pool.query('DELETE FROM questions WHERE topic_id=?', [topic]);
+      const keys: string[] = [];
       for (const q of qs) {
-        const [ins] = await pool.query<ResultSetHeader>(
-          'INSERT INTO questions (topic_id, type, statement, code, correct_answer, explanation, difficulty) VALUES (?,?,?,?,?,?,?)',
-          [topic, q.type ?? 'mcq', q.statement, q.code ?? null, String(q.answer), q.explanation, q.difficulty ?? 'easy']);
+        const key = questionKey(q);
+        keys.push(key);
+        await pool.query(
+          `INSERT INTO questions (topic_id, content_key, source, type, statement, code, correct_answer, explanation, difficulty) VALUES (?,?,'seed',?,?,?,?,?,?)
+           ON DUPLICATE KEY UPDATE type=VALUES(type), statement=VALUES(statement), code=VALUES(code), correct_answer=VALUES(correct_answer), explanation=VALUES(explanation), difficulty=VALUES(difficulty)`,
+          [topic, key, q.type ?? 'mcq', q.statement, q.code ?? null, String(q.answer), q.explanation, q.difficulty ?? 'easy']);
+        const [[{ id }]] = await pool.query<RowDataPacket[]>('SELECT id FROM questions WHERE topic_id=? AND content_key=?', [topic, key]);
+        await pool.query('DELETE FROM question_options WHERE question_id=?', [id]);
         for (const [i, o] of (q.options ?? []).entries())
-          await pool.query('INSERT INTO question_options (question_id, position, text) VALUES (?,?,?)', [ins.insertId, i, o]);
+          await pool.query('INSERT INTO question_options (question_id, position, text) VALUES (?,?,?)', [id, i, o]);
         count++;
       }
+      // Remove only seeded questions that were dropped from the file; admin-created ones stay.
+      await pool.query("DELETE FROM questions WHERE topic_id=? AND source='seed' AND (content_key IS NULL OR content_key NOT IN (?))", [topic, keys.length ? keys : ['']]);
     }
   }
   console.log(`questions: ${count}`);
@@ -101,8 +113,12 @@ async function seedFlashcards() {
   const p = path.join(root, 'flashcards.json');
   if (!fs.existsSync(p)) return;
   const cards: { category: string; front: string; back: string }[] = readJson(p);
-  await pool.query('DELETE FROM flashcards');
-  for (const c of cards) await pool.query('INSERT INTO flashcards (category, front, back) VALUES (?,?,?)', [c.category, c.front, c.back]);
+  for (const c of cards)
+    await pool.query("INSERT INTO flashcards (category, front, back, source) VALUES (?,?,?,'seed') ON DUPLICATE KEY UPDATE back=VALUES(back)", [c.category, c.front, c.back]);
+  // Remove seeded cards no longer in the file (reviews of kept cards are preserved).
+  const [existing] = await pool.query<RowDataPacket[]>("SELECT id, category, front FROM flashcards WHERE source='seed'");
+  const wanted = new Set(cards.map((c) => c.category + ' >> ' + c.front));
+  for (const e of existing) if (!wanted.has(e.category + ' >> ' + e.front)) await pool.query('DELETE FROM flashcards WHERE id=?', [e.id]);
   console.log(`flashcards: ${cards.length}`);
 }
 
