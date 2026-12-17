@@ -1,0 +1,93 @@
+{
+  "subject": "verbal-ability",
+  "_note": "Original practice questions written for this platform. Not previous-year or official TCS questions.",
+  "topics": {
+    "parts-of-speech": [
+      {"type":"mcq","difficulty":"easy","statement":"In the sentence 'She sings beautifully.', what part of speech is 'beautifully'?","options":["Adjective","Adverb","Noun","Verb"],"answer":1,"explanation":"'Beautifully' describes how she sings (a verb), so it is an adverb."},
+      {"type":"mcq","difficulty":"easy","statement":"Which word is a conjunction in: 'I wanted to go, but it was raining.'?","options":["wanted","go","but","raining"],"answer":2,"explanation":"'But' joins two clauses and shows contrast, so it is a conjunction."}
+    ],
+    "tenses": [
+      {"type":"mcq","difficulty":"easy","statement":"Choose the correct option: 'I ___ him yesterday.'","options":["have met","met","had been meeting","meet"],"answer":1,"explanation":"'Yesterday' is a finished past time, so use the simple past 'met'. The present perfect cannot be used with a specific past time."},
+      {"type":"mcq","difficulty":"medium","statement":"Choose the correct option: 'By the time we reached the station, the train ___.'","options":["left","has left","had left","was leaving"],"answer":2,"explanation":"The train left before we reached — the earlier of two past actions takes the past perfect 'had left'."},
+      {"type":"mcq","difficulty":"medium","statement":"Choose the correct option: 'I will call you when I ___ home.'","options":["will reach","reach","reached","would reach"],"answer":1,"explanation":"In time clauses with 'when', 'if' or 'as soon as' about the future, use the simple present: 'when I reach'."}
+    ],
+    "subject-verb-agreement": [
+      {"type":"mcq","difficulty":"easy","statement":"Choose the correct verb: 'Each of the students ___ a laptop.'","options":["have","has","are having","were having"],"answer":1,"explanation":"'Each' is singular, so it takes the singular verb 'has'."},
+      {"type":"mcq","difficulty":"medium","statement":"Choose the correct verb: 'Neither the manager nor the employees ___ aware of the change.'","options":["was","were","is","has been"],"answer":1,"explanation":"With 'neither… nor', the verb agrees with the nearer subject, 'employees' (plural): 'were'."},
+      {"type":"mcq","difficulty":"medium","statement":"Choose the correct verb: 'The teacher, along with her students, ___ visiting the museum.'","options":["are","is","were","have been"],"answer":1,"explanation":"Phrases like 'along with' don't change the subject. The subject is 'the teacher' (singular), so 'is'."}
+    ],
+    "articles": [
+      {"type":"mcq","difficulty":"easy","statement":"Fill in the blank: 'She is ___ university student.'","options":["a","an","the","no article"],"answer":0,"explanation":"'University' begins with a 'yu' (consonant) sound, so it takes 'a'."},
+      {"type":"mcq","difficulty":"easy","statement":"Fill in the blank: 'It took me ___ hour to finish.'","options":["a","an","the","no article"],"answer":1,"explanation":"The h in 'hour' is silent, so it starts with a vowel sound and takes 'an'."}
+    ],
+    "prepositions": [
+      {"type":"mcq","difficulty":"easy","statement":"Fill in the blank: 'He is very good ___ solving puzzles.'","options":["in","at","on","with"],"answer":1,"explanation":"The fixed expression is 'good at'."},
+      {"type":"mcq","difficulty":"medium","statement":"Which sentence is correct?","options":["We discussed about the plan.","We discussed the plan.","We discussed on the plan.","We discussed over the plan."],"answer":1,"explanation":"'Discuss' takes a direct object with no preposition: 'discussed the plan'."}
+    ],
+    "conjunctions": [
+      {"type":"mcq","difficulty":"easy","statement":"Fill in the blank: 'Neither the bus ___ the train was on time.'","options":["or","nor","and","but"],"answer":1,"explanation":"'Neither' pairs with 'nor'."},
+      {"type":"mcq","difficulty":"medium","statement":"Which sentence is correct?","options":["Although he was tired, but he kept working.","Although he was tired, he kept working.","Although he was tired, yet but he kept working.","He was tired although, he kept working."],"answer":1,"explanation":"'Although' already shows contrast, so 'but' must not be added."}
+    ],
+    "active-and-passive-voice": [
+      {"type":"mcq","difficulty":"easy","statement":"Change to passive voice: 'The cat chased the mouse.'","options":["The mouse was chased by the cat.","The mouse is chased by the cat.","The mouse has been chased by the cat.","The cat was chased by the mouse."],"answer":0,"explanation":"Simple past active → 'was/were + past participle'. The object 'the mouse' becomes the subject."},
+      {"type":"mcq","difficulty":"medium","statement":"Change to passive voice: 'They are painting the house.'","options":["The house is painted by them.","The house is being painted by them.","The house was being painted by them.","The house has been painted by them."],"answer":1,"explanation":"Present continuous → 'is/are being + past participle'."}
+    ],
+    "direct-and-indirect-speech": [
+      {"type":"mcq","difficulty":"easy","statement":"Change to indirect speech: He said, 'I am busy.'","options":["He said that he is busy.","He said that he was busy.","He said that I was busy.","He said that he had been busy."],"answer":1,"explanation":"After a past reporting verb, 'am' shifts back to 'was', and 'I' becomes 'he'."},
+      {"type":"mcq","difficulty":"medium","statement":"Change to indirect speech: She asked me, 'Where are you going?'","options":["She asked me where was I going.","She asked me where I was going.","She asked me where am I going.","She asked me that where I was going."],"answer":1,"explanation":"Reported questions use statement word order (subject before verb) and backshift the tense: 'where I was going'."}
+    ],
+    "error-spotting": [
+      {"type":"mcq","difficulty":"medium","statement":"Find the part with an error: (A) One of my friends / (B) have gone / (C) to Canada for higher studies. / (D) No error","options":["A","B","C","D"],"answer":1,"explanation":"The subject is 'one' (singular), so it should be 'has gone'."},
+      {"type":"mcq","difficulty":"medium","statement":"Find the part with an error: (A) The furniture in the new office / (B) are very / (C) comfortable. / (D) No error","options":["A","B","C","D"],"answer":1,"explanation":"'Furniture' is an uncountable (singular) noun, so the verb should be 'is'."},
+      {"type":"mcq","difficulty":"medium","statement":"Find the part with an error: (A) She has been working here / (B) since five years / (C) and loves her job. / (D) No error","options":["A","B","C","D"],"answer":1,"explanation":"Use 'for' with a period of time and 'since' with a point in time: 'for five years'."}
+    ],
+    "sentence-correction": [
+      {"type":"mcq","difficulty":"medium","statement":"Choose the best replacement for the part in brackets: 'If I [was] you, I would accept the offer.'","options":["was","were","am","had been"],"answer":1,"explanation":"In hypothetical (unreal) conditions, formal English uses 'were' for all subjects: 'If I were you'."},
+      {"type":"mcq","difficulty":"medium","statement":"Choose the best replacement for the part in brackets: 'He is one of those people who [never gives] up.'","options":["never gives","never give","never given","has never give"],"answer":1,"explanation":"'Who' refers to 'people' (plural), so the verb must be plural: 'never give'."}
+    ],
+    "sentence-completion": [
+      {"type":"mcq","difficulty":"easy","statement":"Fill in the blank: 'Despite the heavy rain, the match was not ___.'","options":["played","cancelled","won","enjoyed"],"answer":1,"explanation":"'Despite' signals contrast: in spite of rain, the match went ahead, i.e. it was not cancelled."},
+      {"type":"mcq","difficulty":"medium","statement":"Fill in the blank: 'The new manager was so ___ that even small mistakes in the report did not escape her notice.'","options":["careless","meticulous","generous","impatient"],"answer":1,"explanation":"Noticing even small mistakes shows great attention to detail — 'meticulous'."}
+    ],
+    "synonyms": [
+      {"type":"mcq","difficulty":"easy","statement":"Choose the word closest in meaning to ABUNDANT.","options":["scarce","plentiful","tiny","rare"],"answer":1,"explanation":"Abundant means existing in large quantities — plentiful."},
+      {"type":"mcq","difficulty":"medium","statement":"Choose the word closest in meaning to CANDID.","options":["frank","secretive","polite","angry"],"answer":0,"explanation":"Candid means open and honest — frank."},
+      {"type":"mcq","difficulty":"medium","statement":"Choose the word closest in meaning to OBSOLETE.","options":["modern","outdated","useful","complex"],"answer":1,"explanation":"Obsolete means no longer in use — outdated."}
+    ],
+    "antonyms": [
+      {"type":"mcq","difficulty":"easy","statement":"Choose the word opposite in meaning to ANCIENT.","options":["old","modern","historic","aged"],"answer":1,"explanation":"Ancient means very old; the opposite is modern."},
+      {"type":"mcq","difficulty":"medium","statement":"Choose the word opposite in meaning to FRUGAL.","options":["thrifty","careful","extravagant","simple"],"answer":2,"explanation":"Frugal means careful with money; the opposite is extravagant. 'Thrifty' is a synonym."}
+    ],
+    "idioms-and-phrases": [
+      {"type":"mcq","difficulty":"easy","statement":"What does the idiom 'to break the ice' mean?","options":["to damage something","to start a conversation in an awkward situation","to end a friendship","to work very hard"],"answer":1,"explanation":"'Break the ice' means to ease tension and start a conversation, for example when meeting new people."},
+      {"type":"mcq","difficulty":"medium","statement":"What does 'a blessing in disguise' mean?","options":["a hidden gift","a good thing that seemed bad at first","a false friend","a lucky guess"],"answer":1,"explanation":"It describes something that looks unfortunate at first but turns out to be good."}
+    ],
+    "one-word-substitution": [
+      {"type":"mcq","difficulty":"easy","statement":"One word for 'a person who can speak many languages':","options":["linguist","polyglot","translator","orator"],"answer":1,"explanation":"Poly- (many) + -glot (tongue): a polyglot speaks many languages. A linguist studies language."},
+      {"type":"mcq","difficulty":"medium","statement":"One word for 'the inability to sleep':","options":["insomnia","amnesia","anaemia","nostalgia"],"answer":0,"explanation":"Insomnia is the inability to fall or stay asleep."}
+    ],
+    "reading-comprehension": [
+      {"type":"mcq","difficulty":"medium","statement":"Passage: 'Remote work saves commuting time and lets many people focus better. However, without regular contact, some employees feel isolated, and teams find it harder to share ideas informally.' What is the main idea?","options":["Remote work should be banned.","Remote work has clear benefits but also social drawbacks.","Commuting is the biggest problem at work.","Teams always share ideas better online."],"answer":1,"explanation":"The passage gives benefits (time, focus) and drawbacks (isolation, fewer informal ideas). Only option B covers both."},
+      {"type":"mcq","difficulty":"medium","statement":"Passage: 'Remote work saves commuting time and lets many people focus better. However, without regular contact, some employees feel isolated, and teams find it harder to share ideas informally.' Which statement can be inferred?","options":["All employees prefer working from the office.","Informal idea sharing happens more easily with regular contact.","Remote workers are less productive.","Commuting improves focus."],"answer":1,"explanation":"The passage says teams find informal sharing harder without regular contact, which implies it is easier with contact. The other options go beyond or against the text."}
+    ],
+    "para-jumbles": [
+      {"type":"mcq","difficulty":"medium","statement":"Arrange into a paragraph: (P) As a result, traffic jams became common. (Q) The city's population doubled in ten years. (R) The government then built a metro line. (S) But the roads were not widened.","options":["QSPR","QPSR","SQPR","QRSP"],"answer":0,"explanation":"Q introduces the topic. S adds a problem ('but the roads were not widened'), P gives the result, and R gives the response ('then built a metro')."},
+      {"type":"mcq","difficulty":"medium","statement":"Which sentence is the best opening? (A) This made it popular with students. (B) However, it was expensive at first. (C) A new learning app was launched last year. (D) Therefore, the price was reduced.","options":["A","B","C","D"],"answer":2,"explanation":"A, B and D refer back to something already mentioned ('this', 'however', 'therefore'). C introduces the topic."}
+    ],
+    "cloze-test": [
+      {"type":"mcq","difficulty":"medium","statement":"Fill in the blank: 'The new library was ___ by the community; within a month, thousands of people had become members.'","options":["ignored","welcomed","criticised","closed"],"answer":1,"explanation":"Thousands joining within a month shows a positive response — 'welcomed'."},
+      {"type":"mcq","difficulty":"medium","statement":"Fill in the blank: 'Regular exercise improves both physical and mental health; ___, many people find it hard to stay consistent.'","options":["therefore","however","moreover","similarly"],"answer":1,"explanation":"The second clause contrasts with the first (benefits vs difficulty), so 'however'."}
+    ],
+    "sentence-arrangement": [
+      {"type":"mcq","difficulty":"easy","statement":"Arrange to form a sentence: (P) to the market (Q) went (R) my mother (S) yesterday","options":["RQPS","RPQS","QRPS","SRPQ"],"answer":0,"explanation":"Subject (my mother) + verb (went) + place (to the market) + time (yesterday)."},
+      {"type":"mcq","difficulty":"medium","statement":"Arrange to form a sentence: (P) the results were announced (Q) the students cheered (R) when (S) loudly","options":["QSRP","RPQS","Both QSRP and RPQS are acceptable","PRQS"],"answer":2,"explanation":"'The students cheered loudly when the results were announced' (QSRP) and 'When the results were announced, the students cheered loudly' (RPQS) are both correct sentences."}
+    ],
+    "word-usage": [
+      {"type":"mcq","difficulty":"easy","statement":"Choose the correct word: 'The new rule will ___ everyone in the office.'","options":["effect","affect","afect","effects"],"answer":1,"explanation":"We need a verb meaning 'influence': affect. 'Effect' is usually a noun (a result)."},
+      {"type":"mcq","difficulty":"medium","statement":"Choose the correct word: 'Honesty is a ___ I never compromise on.'","options":["principal","principle","principel","principally"],"answer":1,"explanation":"A principle is a rule or belief. A principal is the head of a school or a main amount."}
+    ],
+    "paragraph-completion": [
+      {"type":"mcq","difficulty":"medium","statement":"Choose the best ending: 'Small daily habits add up. Reading ten pages a day comes to about 3,600 pages a year. Saving a little each week grows into a useful fund. ___'","options":["Therefore, consistent small actions can lead to large results.","Reading is boring for many people.","Banks offer many types of accounts.","Some books are very long."],"answer":0,"explanation":"The paragraph builds the idea that small regular actions accumulate. Option A concludes that idea; the others change the topic."}
+    ]
+  }
+}
