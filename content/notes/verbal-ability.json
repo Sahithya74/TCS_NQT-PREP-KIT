@@ -1,0 +1,234 @@
+{
+  "parts-of-speech": {
+    "intro": "Every word in a sentence plays a role. Knowing the role helps you spot errors quickly.",
+    "concept": "Nouns name things, pronouns replace nouns, verbs show actions or states, adjectives describe nouns, adverbs describe verbs, adjectives or other adverbs, prepositions show relationships, conjunctions join, and interjections express feeling.",
+    "definitions": [
+      { "term": "Noun", "meaning": "Person, place, thing or idea (city, honesty)" },
+      { "term": "Adjective", "meaning": "Describes a noun (a quick reply)" },
+      { "term": "Adverb", "meaning": "Describes a verb, adjective or adverb (replied quickly)" }
+    ],
+    "examples": [
+      { "q": "Identify the adverb: 'She speaks English very fluently.'", "steps": ["'fluently' describes how she speaks (verb).", "'very' describes 'fluently' (an adverb)."], "answer": "Both 'very' and 'fluently' are adverbs" }
+    ],
+    "mistakes": ["Using an adjective where an adverb is needed: 'He drives careful' → 'He drives carefully'."],
+    "recap": ["Ask what job the word does in this sentence.", "The same word can be a different part of speech in another sentence."]
+  },
+  "tenses": {
+    "intro": "Tense tells when an action happens. Most error-spotting questions include at least one tense mistake.",
+    "concept": "There are three times (past, present, future) and four aspects (simple, continuous, perfect, perfect continuous). Time words in the sentence usually decide the correct tense.",
+    "formulas": ["Present perfect: has/have + V3 (no fixed past time)", "Past perfect: had + V3 (the earlier of two past actions)", "Future: will + V1; in 'if/when' clauses about the future, use the present tense"],
+    "examples": [
+      { "q": "Correct the sentence: 'I have seen him yesterday.'", "steps": ["'yesterday' is a finished past time.", "Present perfect cannot be used with a finished past time, so use simple past."], "answer": "I saw him yesterday." }
+    ],
+    "mistakes": ["Present perfect with 'yesterday', 'last year', 'ago'.", "'When he will come, I will tell him' → 'When he comes, I will tell him'."],
+    "recap": ["Look for time markers.", "Had + V3 for the earlier past action.", "No 'will' after 'if/when' for future conditions."]
+  },
+  "subject-verb-agreement": {
+    "intro": "A singular subject takes a singular verb and a plural subject takes a plural verb.",
+    "concept": "Find the real subject, ignoring phrases between the subject and the verb such as 'along with', 'as well as' or 'of the students'.",
+    "formulas": ["Each / every / either / neither + singular verb", "'Either… or' / 'neither… nor': the verb agrees with the nearer subject", "'The number of' + singular; 'a number of' + plural"],
+    "examples": [
+      { "q": "Choose: 'The quality of the mangoes (was / were) good.'", "steps": ["The subject is 'quality', not 'mangoes'.", "'Quality' is singular."], "answer": "was" }
+    ],
+    "mistakes": ["Matching the verb to the nearest noun instead of the subject.", "Treating 'each of the boys' as plural."],
+    "recap": ["Find the true subject first.", "Ignore 'along with / as well as' phrases.", "Nearer subject rule for either/or and neither/nor."]
+  },
+  "articles": {
+    "intro": "Articles (a, an, the) are small words that are easy to get wrong.",
+    "concept": "'A' and 'an' are for one non-specific thing; choose by sound, not spelling. 'The' points to something specific or already known.",
+    "formulas": ["'an' before a vowel sound: an hour, an MBA", "'a' before a consonant sound: a university, a one-day trip", "'the' with unique things, superlatives and ordinals: the sun, the best, the first"],
+    "examples": [
+      { "q": "Fill in: 'He is ___ honest man.'", "steps": ["'honest' starts with a silent h, so it starts with a vowel sound."], "answer": "an" }
+    ],
+    "mistakes": ["'an university' — university starts with a 'yu' sound, so it takes 'a'."],
+    "recap": ["Sound decides a/an.", "'The' for specific, unique or superlative.", "No article before most proper nouns and general plurals."]
+  },
+  "prepositions": {
+    "intro": "Prepositions link nouns to other words and show time, place or direction.",
+    "concept": "Many prepositions are fixed by usage, so learn them in pairs with the words they follow.",
+    "formulas": ["Time: at 5 pm, on Monday, in June / in 2024", "Fixed pairs: good at, interested in, depend on, different from, consist of"],
+    "examples": [
+      { "q": "Correct the sentence: 'She is good in mathematics.'", "steps": ["The fixed pair is 'good at'."], "answer": "She is good at mathematics." }
+    ],
+    "mistakes": ["'discuss about' — discuss takes no preposition.", "'married with' → 'married to'."],
+    "recap": ["at (point), on (day/surface), in (period/inside).", "Learn verb + preposition pairs.", "Some verbs take no preposition: discuss, enter, reach."]
+  },
+  "conjunctions": {
+    "intro": "Conjunctions join words, phrases or clauses and show how ideas relate.",
+    "concept": "Coordinating conjunctions (and, but, or, so) join equal parts. Subordinating conjunctions (because, although, unless) join a dependent clause to a main clause. Paired conjunctions must be used correctly.",
+    "formulas": ["Correct pairs: either… or, neither… nor, not only… but also, both… and, although… (no 'but')"],
+    "examples": [
+      { "q": "Correct the sentence: 'Although it was raining, but we went out.'", "steps": ["'Although' already shows contrast.", "Remove 'but'."], "answer": "Although it was raining, we went out." }
+    ],
+    "mistakes": ["Using 'although' and 'but' together.", "'Neither… or' instead of 'neither… nor'."],
+    "recap": ["One contrast word per sentence.", "Learn the correct pairs.", "Keep parallel structure after paired conjunctions."]
+  },
+  "active-and-passive-voice": {
+    "intro": "In active voice the subject does the action; in passive voice the subject receives it.",
+    "concept": "To make a passive sentence, the object becomes the subject, and the verb becomes a form of 'be' + past participle. The tense of 'be' follows the tense of the original verb.",
+    "formulas": ["Simple present: writes → is written", "Present continuous: is writing → is being written", "Present perfect: has written → has been written", "Modals: can write → can be written"],
+    "examples": [
+      { "q": "Change to passive: 'The chef is cooking dinner.'", "steps": ["Object 'dinner' becomes the subject.", "Present continuous → is being + V3."], "answer": "Dinner is being cooked by the chef." }
+    ],
+    "mistakes": ["Changing the tense while converting.", "Forgetting 'being' in continuous tenses."],
+    "recap": ["Object → subject.", "be (same tense) + V3.", "Add 'by + doer' only when needed."]
+  },
+  "direct-and-indirect-speech": {
+    "intro": "Indirect speech reports what someone said without quoting their exact words.",
+    "concept": "When the reporting verb is in the past, shift tenses one step back and change pronouns and time words to fit the reporter's point of view.",
+    "formulas": ["is → was, has → had, will → would, can → could", "today → that day, tomorrow → the next day, here → there", "Questions: use 'if/whether' or the question word, and normal word order"],
+    "examples": [
+      { "q": "Report: He said, 'I am tired.'", "steps": ["'said' is past, so 'am' becomes 'was'.", "'I' becomes 'he'."], "answer": "He said that he was tired." }
+    ],
+    "mistakes": ["Keeping question word order in reported questions: 'She asked where was I going' → 'where I was going'."],
+    "recap": ["Backshift tenses after a past reporting verb.", "Change pronouns and time words.", "Reported questions use statement word order."]
+  },
+  "error-spotting": {
+    "intro": "Error spotting asks you to find the part of a sentence that contains a grammatical error.",
+    "concept": "Check the sentence in a fixed order: subject–verb agreement, tense, pronouns, articles, prepositions, then word choice. Most sentences have exactly one error, or none.",
+    "examples": [
+      { "q": "Find the error: 'Each of the players (A) / have been given (B) / a new kit (C) / No error (D).'", "steps": ["Subject is 'each', which is singular.", "'have been given' should be 'has been given'."], "answer": "B" }
+    ],
+    "mistakes": ["Reading only the underlined part — errors often depend on words elsewhere in the sentence.", "Choosing 'No error' too quickly."],
+    "recap": ["Use a checklist: agreement, tense, pronoun, article, preposition.", "Read the whole sentence before deciding."]
+  },
+  "sentence-correction": {
+    "intro": "Sentence correction gives a sentence with an underlined part and asks for the best replacement.",
+    "concept": "Find the error first, then pick the option that fixes it without adding a new one. The best option is grammatical, clear and concise.",
+    "examples": [
+      { "q": "Improve: 'He is one of the best players who has played for the team.'", "steps": ["'who' refers to 'players' (plural).", "So the verb must be plural: 'have played'."], "answer": "who have played" }
+    ],
+    "mistakes": ["Picking the longest or most formal-sounding option.", "Fixing one error while introducing another."],
+    "recap": ["Identify the error before reading options.", "Eliminate options that keep the error.", "Prefer the shortest correct option."]
+  },
+  "sentence-completion": {
+    "intro": "Sentence completion asks for the word or phrase that best fits a blank.",
+    "concept": "Use clue words. 'Although', 'but' and 'however' signal contrast; 'and', 'because' and 'so' signal agreement or cause.",
+    "examples": [
+      { "q": "Fill in: 'Although the task was ___, she finished it in an hour.'", "steps": ["'Although' signals contrast with finishing quickly.", "So the task must have seemed hard."], "answer": "difficult (or daunting)" }
+    ],
+    "mistakes": ["Ignoring the signal word.", "Choosing a word that fits grammatically but not in meaning."],
+    "recap": ["Predict the meaning before looking at options.", "Check tone and grammar of the chosen word."]
+  },
+  "synonyms": {
+    "intro": "Synonym questions test vocabulary: find the word closest in meaning.",
+    "concept": "Think of how the word is used in a sentence, then choose the option that could replace it without changing the meaning. Roots and prefixes help with unfamiliar words.",
+    "definitions": [
+      { "term": "benevolent", "meaning": "kind, generous" },
+      { "term": "candid", "meaning": "frank, honest" },
+      { "term": "meticulous", "meaning": "very careful about details" },
+      { "term": "obsolete", "meaning": "no longer in use" }
+    ],
+    "examples": [
+      { "q": "Choose the synonym of 'ABUNDANT': scarce, plentiful, rare, empty.", "steps": ["Abundant means existing in large quantities."], "answer": "plentiful" }
+    ],
+    "mistakes": ["Picking a word that is related but not equal in meaning."],
+    "recap": ["Use the word in a sentence.", "Eliminate antonyms first.", "Learn common roots: bene- (good), mal- (bad)."]
+  },
+  "antonyms": {
+    "intro": "Antonym questions ask for the word opposite in meaning.",
+    "concept": "Find the meaning first, then look for the option that reverses it. Watch for distractors that are synonyms.",
+    "definitions": [
+      { "term": "transparent", "meaning": "opposite: opaque" },
+      { "term": "frugal", "meaning": "opposite: extravagant" },
+      { "term": "humble", "meaning": "opposite: arrogant" }
+    ],
+    "examples": [
+      { "q": "Choose the antonym of 'ANCIENT': old, modern, historic, aged.", "steps": ["Ancient means very old.", "Opposite: new, recent."], "answer": "modern" }
+    ],
+    "mistakes": ["Choosing the synonym because it looks familiar."],
+    "recap": ["Meaning first, then reverse it.", "Synonym options are traps."]
+  },
+  "idioms-and-phrases": {
+    "intro": "Idioms are phrases whose meaning is different from the meanings of their individual words.",
+    "concept": "Learn common idioms with a short example sentence. In the exam, pick the meaning that fits the idiom's usual use.",
+    "definitions": [
+      { "term": "Break the ice", "meaning": "start a conversation in an awkward situation" },
+      { "term": "A blessing in disguise", "meaning": "something that seems bad but turns out good" },
+      { "term": "Hit the nail on the head", "meaning": "describe exactly what is causing a problem" },
+      { "term": "Call it a day", "meaning": "stop working for now" }
+    ],
+    "examples": [
+      { "q": "What does 'to burn the midnight oil' mean?", "steps": ["It describes staying up late, usually to work or study."], "answer": "To work or study late into the night" }
+    ],
+    "mistakes": ["Taking the literal meaning of the words."],
+    "recap": ["Learn idioms in context.", "Literal options are usually wrong."]
+  },
+  "one-word-substitution": {
+    "intro": "Replace a phrase with a single word that means the same thing.",
+    "concept": "Most answers come from common word families: people, fear (phobias), government, study of (-logy) and killing (-cide).",
+    "definitions": [
+      { "term": "Philanthropist", "meaning": "a person who helps others, especially by giving money" },
+      { "term": "Omniscient", "meaning": "knowing everything" },
+      { "term": "Insomnia", "meaning": "inability to sleep" },
+      { "term": "Autobiography", "meaning": "life story written by the person themselves" }
+    ],
+    "examples": [
+      { "q": "One word for 'a person who can speak many languages'.", "steps": ["poly- = many, -glot = tongue/language."], "answer": "Polyglot" }
+    ],
+    "mistakes": ["Confusing similar words such as 'biography' and 'autobiography'."],
+    "recap": ["Learn prefixes and suffixes.", "Group words by theme to remember them."]
+  },
+  "reading-comprehension": {
+    "intro": "Reading comprehension gives a short passage and asks about its main idea, details, tone and inferences.",
+    "concept": "Read the questions first, then the passage. Answers must be supported by the text, not by outside knowledge.",
+    "formulas": ["Main idea: what the whole passage is about", "Inference: what must be true based on the text", "Tone: the author's attitude (critical, neutral, optimistic)"],
+    "examples": [
+      { "q": "If a passage lists the benefits of remote work and ends with a warning about isolation, what is the tone?", "steps": ["It is mostly positive but includes a caution."], "answer": "Balanced / cautiously positive" }
+    ],
+    "mistakes": ["Choosing an option that is true in real life but not stated in the passage.", "Picking extreme words (always, never) without support."],
+    "recap": ["Questions first, then passage.", "Prove every answer from the text.", "Avoid extreme options."]
+  },
+  "para-jumbles": {
+    "intro": "Para jumbles give shuffled sentences that must be ordered into a coherent paragraph.",
+    "concept": "Find the opening sentence (introduces the topic, no pronoun reference), then link pairs using pronouns, connectors and time order.",
+    "formulas": ["Openers: general statements, no 'he/this/however' at the start", "Links: pronoun → its noun; 'however/therefore' → the idea before it"],
+    "examples": [
+      { "q": "Which is the best opener? (A) This made the plan expensive. (B) The city planned a new metro line. (C) However, the costs grew.", "steps": ["A and C refer back to something earlier.", "B introduces the topic."], "answer": "B" }
+    ],
+    "mistakes": ["Starting with a sentence that begins with a pronoun or connector."],
+    "recap": ["Find the opener, then mandatory pairs.", "Use options to eliminate quickly."]
+  },
+  "cloze-test": {
+    "intro": "A cloze test is a passage with several blanks; each blank has its own options.",
+    "concept": "Read the whole passage once for meaning. Then fill each blank using grammar (part of speech, tense) and context (tone, logic).",
+    "examples": [
+      { "q": "'The new policy was widely ___; most citizens supported it.' Options: criticised, welcomed, ignored.", "steps": ["The second half says most citizens supported it.", "So the blank must be positive."], "answer": "welcomed" }
+    ],
+    "mistakes": ["Filling blanks one by one without reading the full passage."],
+    "recap": ["Skim the passage first.", "Check grammar and meaning for each blank.", "Re-read with all answers filled in."]
+  },
+  "sentence-arrangement": {
+    "intro": "Sentence arrangement asks you to reorder parts of a single sentence (or a few sentences) correctly.",
+    "concept": "Find the subject and main verb, then attach phrases that describe them. Connectors and pronouns show what must come next.",
+    "examples": [
+      { "q": "Arrange: (P) to the market (Q) went (R) my mother (S) yesterday.", "steps": ["Subject: my mother (R). Verb: went (Q).", "Then where: to the market (P), then when: yesterday (S)."], "answer": "RQPS" }
+    ],
+    "mistakes": ["Ignoring standard order: subject–verb–object–place–time."],
+    "recap": ["Start with the subject.", "Place → time is the usual order.", "Check that the final sentence reads naturally."]
+  },
+  "word-usage": {
+    "intro": "Word usage questions test commonly confused words and whether a word is used correctly.",
+    "concept": "Many pairs look or sound alike but have different meanings. Learn them with examples.",
+    "definitions": [
+      { "term": "affect / effect", "meaning": "affect is usually a verb (to influence); effect is usually a noun (a result)" },
+      { "term": "principal / principle", "meaning": "principal: head or main; principle: a rule or belief" },
+      { "term": "lose / loose", "meaning": "lose: fail to keep; loose: not tight" },
+      { "term": "complement / compliment", "meaning": "complement: complete; compliment: praise" }
+    ],
+    "examples": [
+      { "q": "Choose: 'The new rule will (affect / effect) everyone.'", "steps": ["We need a verb meaning 'influence'."], "answer": "affect" }
+    ],
+    "mistakes": ["Choosing by sound instead of meaning."],
+    "recap": ["Learn confused pairs with examples.", "Check the part of speech needed."]
+  },
+  "paragraph-completion": {
+    "intro": "Paragraph completion asks which sentence best ends (or fills a gap in) a paragraph.",
+    "concept": "The right sentence continues the paragraph's main idea and tone. It should not introduce a new topic or contradict what came before.",
+    "examples": [
+      { "q": "A paragraph explains that regular exercise improves sleep and mood. Which ending fits best?", "steps": ["The ending should sum up or extend the benefits.", "An option about diet alone would bring in a new topic."], "answer": "The option that concludes that exercise supports overall well-being" }
+    ],
+    "mistakes": ["Choosing a sentence that is true but off-topic."],
+    "recap": ["Stay on the main idea.", "Match the tone.", "Avoid new topics in conclusions."]
+  }
+}
