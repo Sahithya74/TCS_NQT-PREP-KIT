@@ -4,6 +4,7 @@ import { AppShell } from './components/layout/AppShell'
 import { ForgotPassword, Login, Signup } from './pages/Auth'
 import Dashboard from './pages/Dashboard'
 import Landing from './pages/Landing'
+import PracticePage from './pages/PracticePage'
 import LessonPage from './pages/LessonPage'
 import Learn from './pages/Learn'
 import Placeholder, { NotFound } from './pages/Placeholder'
@@ -28,7 +29,7 @@ export default function App() {
           <Route path="/learn/:subject" element={<SubjectPage />} />
           <Route path="/learn/:subject/:topic" element={<TopicPage />} />
           <Route path="/lesson/:id" element={<LessonPage />} />
-          <Route path="/practice/:subject/:topic" element={<Placeholder title="Practice" text="Topic practice with explanations is coming in Phase 4." />} />
+          <Route path="/practice/:subject/:topic" element={<PracticePage />} />
           <Route path="/tests" element={<Placeholder title="Test Centre" text="Topic, subject, sectional and full mock tests are coming in Phase 4." />} />
           <Route path="/coding" element={<Placeholder title="Coding Lab" text="The coding editor and problem library are coming in Phase 6." />} />
           <Route path="/flashcards" element={<Placeholder title="Flashcards" text="Flip-card recall practice is coming in Phase 5." />} />
