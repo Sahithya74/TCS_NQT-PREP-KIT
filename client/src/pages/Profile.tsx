@@ -1,9 +1,9 @@
-import { BookOpen, CheckCircle2, ClipboardCheck, LogOut, Moon, Sun, Trash2, UserRound } from 'lucide-react'
+import { BookOpen, CheckCircle2, ClipboardCheck, LogOut, Moon, Shield, Sun, Trash2, UserRound } from 'lucide-react'
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { usePrefs } from '../components/lesson/LessonPlayer'
 import { Badge } from '../components/ui/Badge'
-import { Button } from '../components/ui/Button'
+import { Button, LinkButton } from '../components/ui/Button'
 import { Card } from '../components/ui/Card'
 import { Field } from '../components/ui/Field'
 import { EmptyState, ErrorState, Spinner } from '../components/ui/States'
@@ -176,7 +176,12 @@ export default function Profile() {
           <h1 className="text-2xl font-bold sm:text-3xl">Profile</h1>
           <p className="mt-1 text-muted">Your account, study goal and preferences.</p>
         </div>
-        {user && <Button variant="secondary" onClick={() => { logout(); navigate('/') }}><LogOut className="size-4" />Log out</Button>}
+        {user && (
+          <div className="flex gap-2">
+            {user.role === 'admin' && <LinkButton to="/admin" variant="secondary"><Shield className="size-4" />Admin</LinkButton>}
+            <Button variant="secondary" onClick={() => { logout(); navigate('/') }}><LogOut className="size-4" />Log out</Button>
+          </div>
+        )}
       </header>
 
       {!user ? (

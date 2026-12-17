@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react'
+import { lazy, Suspense, useEffect, type ReactNode } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { AppShell } from './components/layout/AppShell'
 import { ForgotPassword, Login, Signup } from './pages/Auth'
@@ -24,6 +24,15 @@ import { applyTheme, useTheme } from './store/theme'
 const CodingProblem = lazy(() => import('./pages/CodingProblem'))
 // Recharts is only needed on the analytics page.
 const Analytics = lazy(() => import('./pages/Analytics'))
+// The admin CMS is only for admins, so students never download it.
+const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'))
+const AdminOverview = lazy(() => import('./pages/admin/Overview'))
+const AdminSyllabus = lazy(() => import('./pages/admin/Syllabus'))
+const AdminLessons = lazy(() => import('./pages/admin/Lessons'))
+const AdminQuestions = lazy(() => import('./pages/admin/Questions'))
+const AdminMockTemplate = lazy(() => import('./pages/admin/MockTemplate'))
+const AdminStudents = lazy(() => import('./pages/admin/Students'))
+const lazyPage = (el: ReactNode) => <Suspense fallback={<Spinner />}>{el}</Suspense>
 
 export default function App() {
   const theme = useTheme((s) => s.theme)
@@ -56,6 +65,14 @@ export default function App() {
           <Route path="/revision/bookmarks" element={<PracticePage key="bookmarks" source="bookmarks" />} />
           <Route path="/analytics" element={<Suspense fallback={<Spinner label="Loading charts…" />}><Analytics /></Suspense>} />
           <Route path="/profile" element={<Profile />} />
+          <Route path="/admin" element={lazyPage(<AdminLayout />)}>
+            <Route index element={lazyPage(<AdminOverview />)} />
+            <Route path="syllabus" element={lazyPage(<AdminSyllabus />)} />
+            <Route path="lessons" element={lazyPage(<AdminLessons />)} />
+            <Route path="questions" element={lazyPage(<AdminQuestions />)} />
+            <Route path="mock" element={lazyPage(<AdminMockTemplate />)} />
+            <Route path="students" element={lazyPage(<AdminStudents />)} />
+          </Route>
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
