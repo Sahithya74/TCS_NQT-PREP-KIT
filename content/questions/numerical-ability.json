@@ -1,0 +1,56 @@
+{
+  "subject": "numerical-ability",
+  "_note": "Original practice questions written for this platform. Not previous-year or official TCS questions.",
+  "topics": {
+    "percentages": [
+      {
+        "type": "mcq", "difficulty": "easy",
+        "statement": "A student scores 36 marks out of 45. What is the percentage score?",
+        "options": ["72%", "80%", "75%", "85%"], "answer": 1,
+        "explanation": "Percentage = (36 ÷ 45) × 100. 36/45 simplifies to 4/5, and 4/5 × 100 = 80%."
+      },
+      {
+        "type": "numeric", "difficulty": "easy",
+        "statement": "What is 15% of 240?",
+        "answer": 36,
+        "explanation": "10% of 240 = 24 and 5% = 12, so 15% = 24 + 12 = 36. (Or 0.15 × 240 = 36.)"
+      },
+      {
+        "type": "match", "difficulty": "easy",
+        "statement": "Match each fraction with its percentage.",
+        "options": ["1/2 => 50%", "1/4 => 25%", "1/5 => 20%", "1/8 => 12.5%"], "answer": "pairs",
+        "explanation": "Divide numerator by denominator and multiply by 100: 1/2 = 50%, 1/4 = 25%, 1/5 = 20%, 1/8 = 12.5%. These are worth memorising."
+      },
+      {
+        "type": "mcq", "difficulty": "easy",
+        "statement": "A phone priced at ₹12,000 is sold at a 15% discount. What is the selling price?",
+        "options": ["₹10,000", "₹10,200", "₹10,800", "₹11,850"], "answer": 1,
+        "explanation": "With 15% off you pay 85%. 85% of 12,000 = 0.85 × 12,000 = ₹10,200."
+      },
+      {
+        "type": "numeric", "difficulty": "medium",
+        "statement": "A town's population grows from 40,000 to 46,000. What is the percentage increase? (Enter the number only.)",
+        "answer": 15,
+        "explanation": "Change = 46,000 − 40,000 = 6,000. Compare with the ORIGINAL: (6,000 ÷ 40,000) × 100 = 15%."
+      },
+      {
+        "type": "fill", "difficulty": "medium",
+        "statement": "If A is 25% more than B, then B is ____% less than A. (Enter the number only.)",
+        "answer": "20||20%",
+        "explanation": "Take B = 100, so A = 125. B is 25 less than A, and compared with A that is (25 ÷ 125) × 100 = 20%. The base changes, so the answer is not 25%."
+      },
+      {
+        "type": "mcq", "difficulty": "medium",
+        "statement": "A price is increased by 20% and then decreased by 20%. What is the net change?",
+        "options": ["No change", "4% decrease", "4% increase", "2% decrease"], "answer": 1,
+        "explanation": "Start at 100 → +20% = 120 → −20% of 120 = −24 → 96. Net 4% decrease. Shortcut for +x% then −x%: a loss of x²/100 % = 400/100 = 4%."
+      },
+      {
+        "type": "numeric", "difficulty": "hard",
+        "statement": "After spending 30% of his salary on rent and 25% of the remainder on food, Ravi has ₹15,750 left. What is his salary in rupees?",
+        "answer": 30000,
+        "explanation": "After rent, 70% remains. After food, 75% of that remains: 0.70 × 0.75 = 0.525 of the salary. So salary = 15,750 ÷ 0.525 = ₹30,000."
+      }
+    ]
+  }
+}
