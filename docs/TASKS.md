@@ -28,8 +28,8 @@
 - [x] Full mock (configurable template, timer, navigator, mark for review, auto-submit, results)
 
 ## Phase 5 – Revision
-- [ ] Flashcards
-- [ ] Revision Centre + bookmarks
+- [x] Flashcards
+- [x] Revision Centre + bookmarks
 
 ## Phase 6 – Coding & analytics
 - [ ] Monaco coding lab (clearly labelled simulated preview)
