@@ -1,8 +1,9 @@
-import { NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import {
   BarChart3, BookOpen, Home, Layers, LogIn, LogOut, Moon, RotateCcw, Shield, Sun, Terminal, Timer, User,
 } from 'lucide-react'
 import { useAuth } from '../../store/auth'
+import { ErrorBoundary } from '../ErrorBoundary'
 import { useTheme } from '../../store/theme'
 
 const NAV = [
@@ -41,6 +42,7 @@ const linkCls = ({ isActive }: { isActive: boolean }) =>
 export function AppShell() {
   const { user, logout } = useAuth()
   const nav = useNavigate()
+  const { pathname } = useLocation()
   return (
     <div className="min-h-screen lg:grid lg:grid-cols-[248px_1fr]">
       <aside className="sticky top-0 hidden h-screen flex-col border-r border-border bg-surface px-4 py-5 lg:flex">
@@ -79,7 +81,7 @@ export function AppShell() {
           <ThemeToggle />
         </header>
         <main className="mx-auto w-full max-w-6xl px-4 pb-28 pt-5 sm:px-6 lg:px-10 lg:pb-12 lg:pt-8">
-          <Outlet />
+          <ErrorBoundary resetKey={pathname}><Outlet /></ErrorBoundary>
         </main>
       </div>
 
