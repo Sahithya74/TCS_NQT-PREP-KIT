@@ -1,0 +1,109 @@
+{
+  "subject": "dsa",
+  "_note": "Original practice questions written for this platform. Not previous-year or official TCS questions.",
+  "topics": {
+    "arrays": [
+      {"type":"mcq","difficulty":"easy","statement":"What is the time complexity of accessing an array element by its index?","options":["O(1)","O(log n)","O(n)","O(n²)"],"answer":0,"explanation":"The address is computed directly from the index (base + i × size)."},
+      {"type":"mcq","difficulty":"easy","statement":"What is the time complexity of inserting an element at the start of an array of n elements?","options":["O(1)","O(log n)","O(n)","O(n²)"],"answer":2,"explanation":"All n existing elements must shift one place to the right."}
+    ],
+    "strings": [
+      {"type":"mcq","difficulty":"easy","statement":"What is the most efficient way to check whether two strings are anagrams?","options":["Compare every permutation","Count character frequencies and compare the counts","Compare their lengths only","Compare the first and last characters"],"answer":1,"explanation":"Counting characters takes O(n). Checking permutations would be exponential."},
+      {"type":"output","difficulty":"easy","statement":"What does this Python code print?","code":"s = \"racecar\"\nprint(s == s[::-1])","answer":"True","explanation":"'racecar' reads the same backwards, so it is a palindrome."}
+    ],
+    "singly-linked-lists": [
+      {"type":"mcq","difficulty":"easy","statement":"What is the time complexity of reaching the k-th node of a singly linked list from the head?","options":["O(1)","O(k)","O(log k)","O(k²)"],"answer":1,"explanation":"There is no direct indexing; you must follow k links."},
+      {"type":"mcq","difficulty":"medium","statement":"Which technique detects a cycle in a linked list using O(1) extra space?","options":["Binary search","Slow and fast pointers (Floyd's algorithm)","Sorting the nodes","A stack of all nodes"],"answer":1,"explanation":"If there's a cycle, a pointer moving two steps will eventually meet a pointer moving one step."}
+    ],
+    "doubly-linked-lists": [
+      {"type":"mcq","difficulty":"easy","statement":"What does each node of a doubly linked list store that a singly linked list node does not?","options":["A pointer to the previous node","The list length","A pointer to the head","An index"],"answer":0,"explanation":"Doubly linked nodes have both next and prev pointers."},
+      {"type":"numeric","difficulty":"medium","statement":"To delete a node from the middle of a doubly linked list, how many existing pointers (in the neighbouring nodes) must be updated?","answer":2,"explanation":"prev.next must skip the node, and next.prev must point back to prev."}
+    ],
+    "circular-linked-lists": [
+      {"type":"mcq","difficulty":"easy","statement":"In a circular singly linked list, where does the last node's next pointer point?","options":["NULL","The head node","Itself","The second node"],"answer":1,"explanation":"The list loops back to the head."},
+      {"type":"mcq","difficulty":"easy","statement":"Which application is a natural fit for a circular linked list?","options":["Round-robin CPU scheduling","Binary search","Sorting","Hash table lookup"],"answer":0,"explanation":"Round-robin cycles through tasks repeatedly, just like walking around a circular list."}
+    ],
+    "stacks": [
+      {"type":"numeric","difficulty":"easy","statement":"Starting with an empty stack: push 1, push 2, push 3, pop, push 4, pop, pop. What is on top now?","answer":1,"explanation":"After pushes: [1, 2, 3]. pop → [1, 2]; push 4 → [1, 2, 4]; pop → [1, 2]; pop → [1]. The top is 1."},
+      {"type":"numeric","difficulty":"medium","statement":"Evaluate the postfix expression: 2 3 4 * +","answer":14,"explanation":"Push 2, 3, 4. '*' pops 4 and 3 and pushes 12. '+' pops 12 and 2 and pushes 14."},
+      {"type":"mcq","difficulty":"easy","statement":"Which problem is usually solved with a stack?","options":["Checking balanced parentheses","Finding the shortest path in an unweighted graph","Scheduling print jobs in arrival order","Finding the median"],"answer":0,"explanation":"Each closing bracket must match the most recent unmatched opening bracket — LIFO."}
+    ],
+    "queues": [
+      {"type":"numeric","difficulty":"easy","statement":"Starting with an empty queue: enqueue 5, enqueue 10, enqueue 15, dequeue, enqueue 20, dequeue. What is at the front now?","answer":15,"explanation":"[5, 10, 15] → dequeue 5 → [10, 15] → enqueue 20 → [10, 15, 20] → dequeue 10 → [15, 20]. The front is 15."},
+      {"type":"mcq","difficulty":"easy","statement":"Which data structure does breadth-first search (BFS) use?","options":["Stack","Queue","Heap","Hash table"],"answer":1,"explanation":"BFS visits nodes in the order they were discovered, which is FIFO."}
+    ],
+    "priority-queues": [
+      {"type":"mcq","difficulty":"easy","statement":"Which data structure is most commonly used to implement a priority queue?","options":["Binary heap","Linked list","Stack","Array sorted after every insert"],"answer":0,"explanation":"A binary heap gives O(log n) insert and remove with O(1) access to the top."},
+      {"type":"mcq","difficulty":"medium","statement":"What is the time complexity of removing the maximum from a binary max-heap of n elements?","options":["O(1)","O(log n)","O(n)","O(n log n)"],"answer":1,"explanation":"The last element moves to the root and sifts down one level at a time — at most the height, log n."}
+    ],
+    "hashing": [
+      {"type":"mcq","difficulty":"easy","statement":"What is the average time complexity of looking up a key in a hash table?","options":["O(1)","O(log n)","O(n)","O(n log n)"],"answer":0,"explanation":"The hash function points straight to the bucket. (The worst case with many collisions is O(n).)"},
+      {"type":"mcq","difficulty":"easy","statement":"What is it called when two different keys hash to the same index?","options":["Overflow","Collision","Underflow","Rehashing"],"answer":1,"explanation":"A collision. It is handled by chaining or open addressing."}
+    ],
+    "trees": [
+      {"type":"mcq","difficulty":"easy","statement":"A binary tree has root A with left child B and right child C. B has a left child D. What is the preorder traversal?","options":["A B D C","D B A C","D B C A","A B C D"],"answer":0,"explanation":"Preorder visits root, then left subtree, then right subtree: A, then B's subtree (B, D), then C."},
+      {"type":"numeric","difficulty":"medium","statement":"What is the maximum number of nodes in a binary tree of height 3, if the root is at height 0?","answer":15,"explanation":"Levels 0 to 3 hold at most 1 + 2 + 4 + 8 = 15 nodes (2^(h+1) − 1)."}
+    ],
+    "binary-search-trees": [
+      {"type":"mcq","difficulty":"easy","statement":"40, 20, 60, 10, 30 are inserted in that order into an empty BST. What is the inorder traversal?","options":["40 20 10 30 60","10 20 30 40 60","10 30 20 60 40","60 40 30 20 10"],"answer":1,"explanation":"Inorder traversal of any BST lists the keys in sorted order."},
+      {"type":"mcq","difficulty":"medium","statement":"What is the worst-case time to search an unbalanced BST with n nodes?","options":["O(1)","O(log n)","O(n)","O(n log n)"],"answer":2,"explanation":"If keys are inserted in sorted order, the tree becomes a chain of height n."}
+    ],
+    "heaps": [
+      {"type":"numeric","difficulty":"easy","statement":"In a heap stored in a 0-indexed array, what is the index of the parent of the element at index 9?","answer":4,"explanation":"Parent = (i − 1) / 2 using integer division: (9 − 1) / 2 = 4."},
+      {"type":"mcq","difficulty":"easy","statement":"Where is the largest element in a max-heap?","options":["At the root (index 0)","At the last index","At a random leaf","In the middle of the array"],"answer":0,"explanation":"Every parent is at least as large as its children, so the maximum is at the root."}
+    ],
+    "graphs": [
+      {"type":"numeric","difficulty":"medium","statement":"An undirected graph has 4 vertices, each with degree 3. How many edges does it have?","answer":6,"explanation":"Sum of degrees = 2 × edges. 4 × 3 = 12, so there are 6 edges."},
+      {"type":"mcq","difficulty":"easy","statement":"How much memory does an adjacency list need for a graph with V vertices and E edges?","options":["O(V)","O(E)","O(V + E)","O(V²)"],"answer":2,"explanation":"One list head per vertex plus one entry per edge (two for undirected)."}
+    ],
+    "bfs": [
+      {"type":"mcq","difficulty":"easy","statement":"In an unweighted graph, what does BFS from a source find?","options":["Shortest paths (fewest edges) to every reachable node","The longest path","A minimum spanning tree","A topological order"],"answer":0,"explanation":"BFS explores level by level, so each node is first reached by a shortest path."},
+      {"type":"mcq","difficulty":"medium","statement":"Graph edges: A–B, A–C, B–D, C–E. Run BFS from A, visiting neighbours in alphabetical order. What is the visit order?","options":["A B C D E","A B D C E","A C E B D","A B C E D"],"answer":0,"explanation":"Level 0: A. Level 1: B, C. Level 2: D (from B), then E (from C)."}
+    ],
+    "dfs": [
+      {"type":"mcq","difficulty":"medium","statement":"Graph edges: A–B, A–C, B–D, C–E. Run recursive DFS from A, visiting neighbours in alphabetical order. What is the visit order?","options":["A B C D E","A B D C E","A C E B D","A D B E C"],"answer":1,"explanation":"A → B → D (dead end, back to B, back to A) → C → E."},
+      {"type":"mcq","difficulty":"easy","statement":"Which task is DFS commonly used for?","options":["Detecting cycles and topological sorting","Finding shortest paths in weighted graphs","Hashing","Balancing a BST"],"answer":0,"explanation":"DFS naturally finds back edges (cycles) and finishing order (topological sort)."}
+    ],
+    "searching": [
+      {"type":"mcq","difficulty":"easy","statement":"What is the time complexity of binary search?","options":["O(1)","O(log n)","O(n)","O(n log n)"],"answer":1,"explanation":"Each comparison halves the search range."},
+      {"type":"mcq","difficulty":"easy","statement":"What must be true of the data for binary search to work?","options":["It must be sorted","It must have no duplicates","It must be stored in a linked list","It must have an even number of elements"],"answer":0,"explanation":"Binary search decides which half to keep by comparing with the middle element, which only works on sorted data."}
+    ],
+    "sorting": [
+      {"type":"mcq","difficulty":"easy","statement":"What is the worst-case time complexity of merge sort?","options":["O(n)","O(n log n)","O(n²)","O(log n)"],"answer":1,"explanation":"Merge sort always splits in half (log n levels) and merges each level in O(n)."},
+      {"type":"mcq","difficulty":"medium","statement":"Which of these sorting algorithms is stable?","options":["Quick sort","Heap sort","Merge sort","Selection sort"],"answer":2,"explanation":"Merge sort keeps equal elements in their original order. The usual versions of the others are not stable."},
+      {"type":"mcq","difficulty":"medium","statement":"What does [5, 1, 4, 2, 8] look like after one pass of bubble sort (ascending)?","options":["[1, 4, 2, 5, 8]","[1, 2, 4, 5, 8]","[1, 5, 4, 2, 8]","[5, 1, 4, 2, 8]"],"answer":0,"explanation":"Swap 5/1, swap 5/4, swap 5/2, no swap 5/8. The largest value bubbles to the end: [1, 4, 2, 5, 8]."}
+    ],
+    "two-pointers": [
+      {"type":"mcq","difficulty":"easy","statement":"Using two pointers, what is the time complexity of finding a pair with a given sum in a sorted array of n elements?","options":["O(n²)","O(n log n)","O(n)","O(log n)"],"answer":2,"explanation":"Each step moves one pointer inward, so there are at most n steps."},
+      {"type":"output","difficulty":"medium","statement":"Two pointers start at both ends of the sorted array [1, 2, 4, 7, 11], looking for a pair that sums to 9. Which pair is found? (Write the two numbers.)","answer":"2 7||2, 7||2,7||(2, 7)","explanation":"1 + 11 = 12 > 9 → move right. 1 + 7 = 8 < 9 → move left. 2 + 7 = 9 → found."}
+    ],
+    "sliding-window": [
+      {"type":"numeric","difficulty":"easy","statement":"Find the maximum sum of any 2 consecutive elements in [4, 2, 7, 1, 8, 3].","answer":11,"explanation":"Window sums: 6, 9, 8, 9, 11. The maximum is 11 (8 + 3)."},
+      {"type":"mcq","difficulty":"easy","statement":"What is the time complexity of finding the maximum sum of k consecutive elements with a sliding window?","options":["O(n)","O(nk)","O(k)","O(n²)"],"answer":0,"explanation":"Each step adds one element and removes one, so the whole scan is O(n)."}
+    ],
+    "prefix-sum": [
+      {"type":"numeric","difficulty":"easy","statement":"a = [2, 4, 6, 8, 10] (0-indexed). Using prefix sums, find the sum of a[1] to a[3].","answer":18,"explanation":"prefix = [0, 2, 6, 12, 20, 30]. Sum = prefix[4] − prefix[1] = 20 − 2 = 18 (4 + 6 + 8)."},
+      {"type":"mcq","difficulty":"easy","statement":"Once a prefix sum array is built, how long does each range-sum query take?","options":["O(1)","O(log n)","O(n)","O(n²)"],"answer":0,"explanation":"One subtraction: prefix[r + 1] − prefix[l]."}
+    ],
+    "greedy-algorithms": [
+      {"type":"numeric","difficulty":"easy","statement":"With coins of 1, 2, 5 and 10, how many coins does the greedy method use to make 28?","answer":5,"explanation":"Take the largest coin each time: 10 + 10 + 5 + 2 + 1 = 28 — five coins."},
+      {"type":"numeric","difficulty":"medium","statement":"With coins of 1, 3 and 4, what is the minimum number of coins needed to make 6? (Greedy gives 4 + 1 + 1.)","answer":2,"explanation":"3 + 3 = 6 uses only 2 coins, so greedy is not optimal for this coin system."}
+    ],
+    "recursion": [
+      {"type":"mcq","difficulty":"medium","statement":"What does the recurrence T(n) = 2T(n/2) + O(n) solve to?","options":["O(n)","O(n log n)","O(n²)","O(log n)"],"answer":1,"explanation":"There are log n levels, each doing O(n) work in total — as in merge sort."},
+      {"type":"mcq","difficulty":"medium","statement":"What is the time complexity of the naive recursive Fibonacci function fib(n) = fib(n − 1) + fib(n − 2)?","options":["O(n)","O(n log n)","O(n²)","Exponential, about O(2ⁿ)"],"answer":3,"explanation":"Each call branches into two, recomputing the same values many times. Memoisation brings it down to O(n)."}
+    ],
+    "backtracking": [
+      {"type":"numeric","difficulty":"easy","statement":"How many permutations does a backtracking algorithm generate for 4 distinct elements?","answer":24,"explanation":"4! = 24."},
+      {"type":"numeric","difficulty":"easy","statement":"How many subsets does a set of 5 elements have (including the empty set)?","answer":32,"explanation":"Each element is either in or out: 2⁵ = 32."}
+    ],
+    "dynamic-programming": [
+      {"type":"numeric","difficulty":"medium","statement":"You can climb 1 or 2 steps at a time. How many different ways are there to climb 6 steps?","answer":13,"explanation":"ways(n) = ways(n − 1) + ways(n − 2) with ways(1) = 1, ways(2) = 2: 1, 2, 3, 5, 8, 13."},
+      {"type":"mcq","difficulty":"easy","statement":"Which two properties make a problem suitable for dynamic programming?","options":["Optimal substructure and overlapping subproblems","Sorted input and unique values","Greedy choice and no recursion","Small input and integer values"],"answer":0,"explanation":"The optimal answer is built from optimal sub-answers, and the same sub-problems repeat, so storing them saves time."}
+    ],
+    "basic-graph-algorithms": [
+      {"type":"mcq","difficulty":"medium","statement":"Dijkstra's algorithm can give wrong answers when the graph has:","options":["Negative edge weights","More than 100 vertices","Undirected edges","Cycles"],"answer":0,"explanation":"Dijkstra assumes that once a node is finalised its distance can't improve, which fails with negative weights."},
+      {"type":"numeric","difficulty":"easy","statement":"How many edges does a minimum spanning tree of a connected graph with 7 vertices have?","answer":6,"explanation":"Any spanning tree on V vertices has V − 1 edges."},
+      {"type":"mcq","difficulty":"easy","statement":"Topological sorting is possible only for which kind of graph?","options":["Directed acyclic graphs","Undirected graphs","Complete graphs","Graphs with negative weights"],"answer":0,"explanation":"A cycle would make it impossible to place every edge's start before its end."}
+    ]
+  }
+}
