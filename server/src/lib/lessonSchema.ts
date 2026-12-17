@@ -33,7 +33,8 @@ const frame = z.object({
 });
 
 const base = {
-  narration: z.array(z.string().min(1).max(400)).min(1).max(8),
+  // Segments are stored joined by newlines, so a segment itself must be a single line.
+  narration: z.array(z.string().min(1).max(400).regex(/^[^\r\n]+$/, 'must be a single line')).min(1).max(8),
   audio: z.array(z.string().url()).optional(),
 };
 
