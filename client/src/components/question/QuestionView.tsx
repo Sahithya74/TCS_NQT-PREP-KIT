@@ -16,8 +16,8 @@ export function isAnswered(q: Question, a: Answer | undefined) {
  * submission) turns on correct/incorrect styling. `review` mode shows a
  * pending answer without feedback (used in timed tests).
  */
-export function QuestionView({ q, answer, onAnswer, result, disabled, index }: {
-  q: Question; answer?: Answer; onAnswer: (a: Answer) => void; result?: CheckResult | null; disabled?: boolean; index?: number
+export function QuestionView({ q, answer, onAnswer, result, disabled, index, skipped }: {
+  q: Question; answer?: Answer; onAnswer: (a: Answer) => void; result?: CheckResult | null; disabled?: boolean; index?: number; skipped?: boolean
 }) {
   const locked = disabled || !!result
   return (
@@ -80,10 +80,10 @@ export function QuestionView({ q, answer, onAnswer, result, disabled, index }: {
       )}
 
       {result && (
-        <div className={`rounded-2xl p-4 ${result.correct ? 'bg-success-soft' : 'bg-danger-soft'}`} role="status">
-          <div className={`flex items-center gap-2 font-bold ${result.correct ? 'text-success' : 'text-danger'}`}>
+        <div className={`rounded-2xl p-4 ${result.correct ? 'bg-success-soft' : skipped ? 'bg-surface-2' : 'bg-danger-soft'}`} role="status">
+          <div className={`flex items-center gap-2 font-bold ${result.correct ? 'text-success' : skipped ? 'text-muted' : 'text-danger'}`}>
             {result.correct ? <CheckCircle2 className="size-5" /> : <XCircle className="size-5" />}
-            {result.correct ? 'Correct!' : 'Not quite'}
+            {result.correct ? 'Correct!' : skipped ? 'Not answered' : 'Not quite'}
           </div>
           {!result.correct && <p className="mt-1 text-sm"><span className="font-semibold">Correct answer:</span> {result.correctAnswer}</p>}
           <p className="mt-2 text-sm leading-relaxed"><span className="font-semibold">How to solve it: </span>{result.explanation}</p>

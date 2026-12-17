@@ -5,6 +5,9 @@ import { ForgotPassword, Login, Signup } from './pages/Auth'
 import Dashboard from './pages/Dashboard'
 import Landing from './pages/Landing'
 import PracticePage from './pages/PracticePage'
+import TestCentre from './pages/TestCentre'
+import TestResult from './pages/TestResult'
+import TestRunner from './pages/TestRunner'
 import LessonPage from './pages/LessonPage'
 import Learn from './pages/Learn'
 import Placeholder, { NotFound } from './pages/Placeholder'
@@ -30,7 +33,10 @@ export default function App() {
           <Route path="/learn/:subject/:topic" element={<TopicPage />} />
           <Route path="/lesson/:id" element={<LessonPage />} />
           <Route path="/practice/:subject/:topic" element={<PracticePage />} />
-          <Route path="/tests" element={<Placeholder title="Test Centre" text="Topic, subject, sectional and full mock tests are coming in Phase 4." />} />
+          <Route path="/tests" element={<TestCentre />} />
+          <Route path="/tests/run" element={<TestRunner />} />
+          <Route path="/tests/result" element={<TestResult />} />
+          <Route path="/tests/result/:id" element={<TestResult />} />
           <Route path="/coding" element={<Placeholder title="Coding Lab" text="The coding editor and problem library are coming in Phase 6." />} />
           <Route path="/flashcards" element={<Placeholder title="Flashcards" text="Flip-card recall practice is coming in Phase 5." />} />
           <Route path="/revision" element={<Placeholder title="Revision Centre" text="Automatic mistake and weak-topic revision is coming in Phase 5." />} />
