@@ -1,6 +1,7 @@
 import { AlertTriangle, BookOpen, ChevronLeft, Clock, Lightbulb, ListChecks, PlayCircle, Sigma, Target } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { BookmarkButton } from '../components/BookmarkButton'
 import { Mascot } from '../components/Mascot'
 import { Badge, levelTone } from '../components/ui/Badge'
 import { LinkButton } from '../components/ui/Button'
@@ -36,7 +37,10 @@ export default function TopicPage() {
           <Badge tone={levelTone[t.level]}>{levelLabel(t.level)}</Badge>
           <span className="inline-flex items-center gap-1"><Clock className="size-3.5" />{t.estMinutes} min</span>
         </div>
-        <h1 className="mt-2 text-3xl font-bold">{t.title}</h1>
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+          <h1 className="text-3xl font-bold">{t.title}</h1>
+          <BookmarkButton kind="topic" refId={t.id} label="Mark as difficult" savedLabel="Marked difficult" />
+        </div>
       </header>
 
       <div className="grid gap-3 sm:grid-cols-2">

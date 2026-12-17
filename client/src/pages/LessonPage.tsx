@@ -1,6 +1,7 @@
 import { ChevronLeft, Clapperboard, Sparkles } from 'lucide-react'
 import { useCallback, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { BookmarkButton } from '../components/BookmarkButton'
 import { LessonPlayer } from '../components/lesson/LessonPlayer'
 import type { Lesson } from '../components/lesson/types'
 import { ErrorState, Spinner } from '../components/ui/States'
@@ -41,6 +42,7 @@ export default function LessonPage() {
               <button onClick={() => setMode('video')} className={`flex items-center gap-1 rounded-lg px-3 py-1.5 ${mode === 'video' ? 'bg-primary-soft text-primary' : 'text-muted'}`}><Clapperboard className="size-4" />Video</button>
             </div>
           )}
+          <BookmarkButton kind="lesson" refId={lesson.id} label="Save lesson" />
           <Link to={topicPath} className="text-primary hover:underline">Skip to notes</Link>
         </div>
       </div>
