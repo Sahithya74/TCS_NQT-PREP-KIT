@@ -1,0 +1,62 @@
+{
+  "subject": "advanced-reasoning",
+  "_note": "Original practice questions written for this platform. Not previous-year or official TCS questions.",
+  "topics": {
+    "complex-seating-arrangements": [
+      {"type":"mcq","difficulty":"hard","statement":"Seven people A–G sit in a row facing North. C is fourth from the left. A is second to the right of C. B is at the right end. D is immediately left of C. E is second from the left. G does not sit next to E. Who sits at the left end?","options":["E","F","G","D"],"answer":1,"explanation":"Seats 1–7: C = 4, A = 6, B = 7, D = 3, E = 2. F and G take seats 1 and 5. G can't be next to E (seat 2), so G = 5 and F = 1."},
+      {"type":"mcq","difficulty":"hard","statement":"Seven people A–G sit in a row facing North. C is fourth from the left. A is second to the right of C. B is at the right end. D is immediately left of C. E is second from the left. G does not sit next to E. Who sits between C and A?","options":["F","G","D","B"],"answer":1,"explanation":"From the arrangement F, E, D, C, G, A, B, the person between C (4) and A (6) is G (5)."}
+    ],
+    "circular-arrangements": [
+      {"type":"mcq","difficulty":"medium","statement":"P, Q, R, S and T sit around a round table facing the centre. Q is immediately to P's left. R is second to P's right. S does not sit next to P. Who is immediately to P's right?","options":["Q","R","S","T"],"answer":3,"explanation":"Facing the centre, left = clockwise and right = anticlockwise. Number seats clockwise from P (0): Q = 1, R = 3. The seats next to P are 1 (Q) and 4. S isn't next to P, so S = 2 and T = 4, immediately to P's right."},
+      {"type":"numeric","difficulty":"easy","statement":"In how many different ways can 6 people sit around a round table?","answer":120,"explanation":"Circular arrangements: (n − 1)! = 5! = 120."}
+    ],
+    "linear-arrangements": [
+      {"type":"mcq","difficulty":"easy","statement":"Eight people sit in a row facing North. M is third from the left and N is second from the right. How many people sit between M and N?","options":["2","3","4","5"],"answer":1,"explanation":"M is at seat 3 and N at seat 7. Seats 4, 5 and 6 are between them: 3 people."},
+      {"type":"mcq","difficulty":"medium","statement":"Five boys V, W, X, Y and Z sit in a row. X is somewhere to the left of Y but to the right of Z. W is to the right of Y. V is at the left end. Who sits in the middle?","options":["Z","X","Y","W"],"answer":1,"explanation":"The order of Z, X, Y, W is fixed left to right, and V takes the left end: V Z X Y W. The middle seat is X."}
+    ],
+    "floor-based-puzzles": [
+      {"type":"mcq","difficulty":"medium","statement":"A, B, C, D and E live on floors 1 (bottom) to 5, one per floor. A lives on floor 3. B lives immediately above A. C lives on an odd-numbered floor below A. D lives above B. On which floor does E live?","options":["1","2","4","5"],"answer":1,"explanation":"A = 3, B = 4, D = 5 (above B), C = 1 (odd and below 3). E takes the remaining floor, 2."},
+      {"type":"mcq","difficulty":"medium","statement":"A, B, C, D and E live on floors 1 (bottom) to 5, one per floor. A lives on floor 3. B lives immediately above A. C lives on an odd-numbered floor below A. D lives above B. Who lives on the top floor?","options":["A","B","D","E"],"answer":2,"explanation":"D lives above B (floor 4), so D is on floor 5."}
+    ],
+    "scheduling-puzzles": [
+      {"type":"mcq","difficulty":"medium","statement":"Four exams — Maths, Physics, Chemistry and English — are held Monday to Thursday, one per day. English is on Thursday. Physics is the day before Chemistry. Maths is not on Monday. On which day is Maths?","options":["Monday","Tuesday","Wednesday","Thursday"],"answer":2,"explanation":"Mon–Wed hold Maths, Physics and Chemistry. Physics–Chemistry must be consecutive and Maths can't be Monday, so Physics = Mon, Chemistry = Tue, Maths = Wed."},
+      {"type":"mcq","difficulty":"medium","statement":"Four exams — Maths, Physics, Chemistry and English — are held Monday to Thursday, one per day. English is on Thursday. Physics is the day before Chemistry. Maths is not on Monday. Which exam is on Monday?","options":["Maths","Physics","Chemistry","English"],"answer":1,"explanation":"From the only valid schedule (Physics, Chemistry, Maths, English), Monday is Physics."}
+    ],
+    "matrix-arrangements": [
+      {"type":"mcq","difficulty":"medium","statement":"Ajay, Bina and Chen live in Delhi, Pune and Goa (one each) and work as a doctor, a teacher and an engineer (one each). The doctor lives in Goa. Bina is a teacher. Ajay lives in Pune. Chen is not an engineer. What is Ajay's job?","options":["Doctor","Teacher","Engineer","Cannot be determined"],"answer":2,"explanation":"Bina is the teacher and Chen isn't the engineer, so Chen is the doctor and Ajay is the engineer."},
+      {"type":"mcq","difficulty":"medium","statement":"Ajay, Bina and Chen live in Delhi, Pune and Goa (one each) and work as a doctor, a teacher and an engineer (one each). The doctor lives in Goa. Bina is a teacher. Ajay lives in Pune. Chen is not an engineer. Where does Bina live?","options":["Delhi","Pune","Goa","Cannot be determined"],"answer":0,"explanation":"Chen is the doctor, so Chen lives in Goa. Ajay lives in Pune, leaving Delhi for Bina."}
+    ],
+    "advanced-blood-relations": [
+      {"type":"mcq","difficulty":"medium","statement":"P + Q means P is the mother of Q; P − Q means P is the brother of Q; P × Q means P is the father of Q. What does A × B − C mean?","options":["A is the father of C","A is the brother of C","A is the uncle of C","A is the grandfather of C"],"answer":0,"explanation":"A is the father of B, and B is the brother of C, so C is also A's child: A is the father of C."},
+      {"type":"mcq","difficulty":"medium","statement":"M is the only son of N. O is N's wife. P is O's only daughter-in-law. How is P related to N?","options":["Daughter","Daughter-in-law","Sister","Niece"],"answer":1,"explanation":"N and O's only son is M, so O's daughter-in-law P is M's wife — and therefore N's daughter-in-law."}
+    ],
+    "complex-direction-problems": [
+      {"type":"mcq","difficulty":"medium","statement":"Early one morning, Ravi notices that his shadow falls exactly to his right. Which direction is Ravi facing?","options":["North","South","East","West"],"answer":1,"explanation":"In the morning the sun is in the East, so shadows fall to the West. If West is on Ravi's right, he is facing South."},
+      {"type":"numeric","difficulty":"hard","statement":"A man walks 3 km South, turns left and walks 12 km, turns left and walks 10 km, then turns right and walks 12 km. How far (in km) is he from his starting point?","answer":25,"explanation":"Facing South, a left turn means East. Moves: South 3, East 12, North 10, East 12 → 24 km East and 7 km North of the start. Distance = √(24² + 7²) = 25 km."}
+    ],
+    "advanced-coding-decoding": [
+      {"type":"mcq","difficulty":"medium","statement":"In a code, 'sun is bright' is 'la ma pa', 'bright and clear' is 'pa ra ta', and 'sun and moon' is 'ma ra ka'. What is the code for 'sun'?","options":["la","ma","pa","ra"],"answer":1,"explanation":"'sun' is in sentences 1 and 3; the only code common to both is 'ma'."},
+      {"type":"mcq","difficulty":"medium","statement":"In a code, 'sun is bright' is 'la ma pa', 'bright and clear' is 'pa ra ta', and 'sun and moon' is 'ma ra ka'. What is the code for 'is'?","options":["la","ma","pa","ta"],"answer":0,"explanation":"'sun' = ma and 'bright' = pa (common to sentences 1 and 2). The remaining code in sentence 1 is 'la'."}
+    ],
+    "number-and-letter-patterns": [
+      {"type":"numeric","difficulty":"medium","statement":"Rows follow the same rule: (2, 3, 13), (4, 1, 17), (3, 5, ?). Find the missing number.","answer":34,"explanation":"Third number = first² + second²: 4 + 9 = 13, 16 + 1 = 17, so 9 + 25 = 34."},
+      {"type":"mcq","difficulty":"easy","statement":"Find the next term: AB2, CD4, EF6, ?","options":["GH8","GH7","FG8","HI8"],"answer":0,"explanation":"Letter pairs continue in order (AB, CD, EF, GH) and the number increases by 2."}
+    ],
+    "logical-deductions": [
+      {"type":"mcq","difficulty":"medium","statement":"If it is a holiday, the office is closed. Today the office is open. What follows?","options":["Today is a holiday.","Today is not a holiday.","The office is closed tomorrow.","Nothing can be concluded."],"answer":1,"explanation":"Contrapositive: if the office is not closed, it is not a holiday."},
+      {"type":"mcq","difficulty":"medium","statement":"Everyone who passed the test received a badge. Meera received a badge. What follows?","options":["Meera passed the test.","Meera did not pass the test.","It cannot be determined whether Meera passed.","Everyone received a badge."],"answer":2,"explanation":"The rule only says passing leads to a badge. Badges might be given for other reasons too, so we can't reverse it (converse fallacy)."}
+    ],
+    "advanced-syllogisms": [
+      {"type":"mcq","difficulty":"hard","statement":"Statements: Only a few pens are blue. All blue things are costly. Conclusions: I. Some pens are costly. II. All pens being blue is a possibility.","options":["Only I follows","Only II follows","Both follow","Neither follows"],"answer":0,"explanation":"'Only a few pens are blue' means some pens are blue and some are not. The blue pens are costly, so I follows. II contradicts 'only a few'."},
+      {"type":"mcq","difficulty":"hard","statement":"Statements: Some cats are dogs. No dog is a rat. Conclusions: I. Some cats are not rats. II. All cats being rats is a possibility.","options":["Only I follows","Only II follows","Both follow","Neither follows"],"answer":0,"explanation":"The cats that are dogs cannot be rats, so some cats are not rats (I). That also makes 'all cats are rats' impossible, so II does not follow."}
+    ],
+    "data-sufficiency": [
+      {"type":"mcq","difficulty":"medium","statement":"Among A, B, C and D, who is the heaviest? (I) A is heavier than both B and C. (II) D is lighter than C.","options":["I alone is sufficient","II alone is sufficient","Both together are needed","Neither is sufficient"],"answer":2,"explanation":"I alone says nothing about D. II alone says nothing about A or B. Together: A > C > D and A > B, so A is the heaviest."},
+      {"type":"mcq","difficulty":"easy","statement":"What day of the week was 10 March? (I) 3 March was a Monday. (II) March has 31 days.","options":["I alone is sufficient","II alone is sufficient","Both together are needed","Neither is sufficient"],"answer":0,"explanation":"10 March is exactly 7 days after 3 March, so it was also a Monday. II adds nothing."}
+    ],
+    "constraint-based-puzzles": [
+      {"type":"mcq","difficulty":"medium","statement":"Choose exactly 3 of P, Q, R, S, T. Rules: if P is chosen, Q must be chosen; R and S cannot both be chosen; T must be chosen. Which selection is valid?","options":["P, Q, T","P, R, T","R, S, T","P, R, S"],"answer":0,"explanation":"P, R, T breaks rule 1 (no Q). R, S, T breaks rule 2. P, R, S breaks rules 1, 2 and 3. Only P, Q, T satisfies all rules."},
+      {"type":"mcq","difficulty":"hard","statement":"Choose exactly 3 of P, Q, R, S, T. Rules: if P is chosen, Q must be chosen; R and S cannot both be chosen; T must be chosen. If P is not chosen, which must be true?","options":["Q is chosen","R is chosen","S is chosen","R and S are both chosen"],"answer":0,"explanation":"T is fixed, so two more come from Q, R, S. R and S can't both be chosen, so the pair must include Q."}
+    ]
+  }
+}
