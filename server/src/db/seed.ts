@@ -12,6 +12,7 @@ import type { ResultSetHeader, RowDataPacket } from 'mysql2';
 import { pool } from './pool.js';
 import { slugify } from '../lib/slug.js';
 import { lessonSchema } from '../lib/lessonSchema.js';
+import { notesSchema, questionInput } from '../lib/contentSchemas.js';
 
 const root = path.resolve('../content');
 const readJson = (p: string) => JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -44,6 +45,14 @@ async function seedSyllabus() {
         [subjectId, slug, title, LEVEL[lvl], mins, n ? JSON.stringify(n) : null, ti]);
       const [[{ id }]] = await pool.query<RowDataPacket[]>('SELECT id FROM topics WHERE subject_id=? AND slug=?', [subjectId, slug]);
       topicId.set(`${s.slug}/${slug}`, id);
+    }
+  }
+  // Catch typos in notes files: every key must be a real topic and match the notes schema.
+  for (const [subject, bySlug] of Object.entries(notes)) {
+    for (const [slug, n] of Object.entries(bySlug)) {
+      if (!topicId.has(`${subject}/${slug}`)) throw new Error(`notes/${subject}.json: unknown topic "${slug}"`);
+      const ok = notesSchema.safeParse(n);
+      if (!ok.success) throw new Error(`notes/${subject}.json ${slug}: ${ok.error.issues[0].path.join('.')} ${ok.error.issues[0].message}`);
     }
   }
   console.log(`syllabus: ${subjects.length} subjects, ${topicId.size} topics`);
@@ -95,6 +104,14 @@ async function seedQuestions() {
       const topic = tid(subject, topicSlug);
       const keys: string[] = [];
       for (const q of qs) {
+        const check = questionInput.safeParse({
+          topicId: topic, type: q.type ?? 'mcq', difficulty: q.difficulty ?? 'easy', statement: q.statement,
+          code: q.code ?? null, options: q.options ?? [], answer: String(q.answer), explanation: q.explanation,
+        });
+        if (!check.success) {
+          const i = check.error.issues[0];
+          throw new Error(`${path.basename(f)} ${topicSlug}: "${String(q.statement).slice(0, 50)}…" ${i.path.join('.')}: ${i.message}`);
+        }
         const key = questionKey(q);
         keys.push(key);
         const [[existing]] = await pool.query<RowDataPacket[]>('SELECT source FROM questions WHERE topic_id=? AND content_key=?', [topic, key]);
