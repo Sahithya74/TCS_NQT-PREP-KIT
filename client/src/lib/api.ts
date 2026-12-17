@@ -1,10 +1,14 @@
 import { useAuth } from '../store/auth'
 
+export interface Issue { path: string; message: string }
+
 export class ApiError extends Error {
   status: number
-  constructor(status: number, message: string) {
+  issues: Issue[]
+  constructor(status: number, message: string, issues: Issue[] = []) {
     super(message)
     this.status = status
+    this.issues = issues
   }
 }
 
@@ -30,7 +34,7 @@ export async function api<T>(path: string, init: RequestInit & { json?: unknown 
   if (!res.ok) {
     if (res.status === 401 && token) useAuth.getState().logout()
     const first = data.issues?.[0]
-    throw new ApiError(res.status, first ? `${first.path}: ${first.message}` : data.error ?? 'Request failed')
+    throw new ApiError(res.status, first ? `${first.path}: ${first.message}` : data.error ?? 'Request failed', data.issues ?? [])
   }
   return data as T
 }
