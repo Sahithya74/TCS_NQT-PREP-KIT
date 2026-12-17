@@ -1,0 +1,131 @@
+{
+  "complex-seating-arrangements": {
+    "intro": "Complex arrangements combine positions with extra attributes (profession, city, colour) and some people facing different directions.",
+    "concept": "Fix definite positions first, then create cases for uncertain clues and eliminate cases with later clues. Keep a table of attributes next to the diagram.",
+    "examples": [
+      { "q": "Six people sit in a row; some face North and some South. P is second from the left end and faces South. Who is to P's right?", "steps": ["P faces South, so P's right is towards the left end of the row (viewer's left).", "The person at the left end is to P's right."], "answer": "The person at the left end" }
+    ],
+    "mistakes": ["Applying 'right' as the viewer's right for someone facing South."],
+    "recap": ["Draw arrows for facing directions.", "Branch into cases and prune them.", "Attributes in a side table."]
+  },
+  "circular-arrangements": {
+    "intro": "People sit around a round or square table, usually facing the centre.",
+    "concept": "Facing the centre, a person's right is anticlockwise and left is clockwise. Fix one person to remove rotational duplicates.",
+    "formulas": ["n people in a circle: (n − 1)! arrangements"],
+    "examples": [
+      { "q": "A, B, C, D sit around a round table facing the centre. B is immediately right of A; C is opposite A. Where is D?", "steps": ["Place A. B is anticlockwise next to A.", "C is opposite A; the remaining seat is clockwise next to A."], "answer": "D is immediately left of A" }
+    ],
+    "mistakes": ["Using clockwise for 'right' when people face the centre."],
+    "recap": ["Facing centre: right = anticlockwise.", "Fix one person first."]
+  },
+  "linear-arrangements": {
+    "intro": "People sit in one or two rows; questions ask about neighbours, ends and distances.",
+    "concept": "Number the seats 1 to n and translate each clue into seat numbers. 'Between' and 'gap of two people' become exact distances.",
+    "examples": [
+      { "q": "In a row of 7, X sits third from the right end. What is X's position from the left?", "steps": ["Position from left = 7 − 3 + 1."], "answer": "5th" }
+    ],
+    "mistakes": ["Off-by-one errors when converting 'n people between' to seat numbers (gap of n means positions differ by n + 1)."],
+    "recap": ["Number the seats.", "n people between → positions differ by n + 1."]
+  },
+  "floor-based-puzzles": {
+    "intro": "People live on floors of a building; clues relate floors with 'above', 'below' and gaps.",
+    "concept": "Draw floors from the bottom (floor 1) upward. 'Immediately above' means the next floor; 'above' alone means any higher floor.",
+    "examples": [
+      { "q": "A 5-floor building. M lives on an even floor directly above N. N is not on floor 1. Where does M live?", "steps": ["M on an even floor: 2 or 4.", "If M is on 2, N is on 1 — not allowed.", "So M is on 4 and N on 3."], "answer": "Floor 4" }
+    ],
+    "mistakes": ["Treating 'above' as 'immediately above'."],
+    "recap": ["Bottom floor = 1 unless told otherwise.", "Separate 'above' from 'immediately above'."]
+  },
+  "scheduling-puzzles": {
+    "intro": "Events are placed on days, months or time slots under given constraints.",
+    "concept": "List the slots in order, then place the most constrained events first. Track 'before/after' clues with arrows.",
+    "examples": [
+      { "q": "Three meetings P, Q, R are on Mon, Tue, Wed. Q is after P; R is not on Wed; P is not on Mon. Order?", "steps": ["P isn't Monday and Q must come after P, so P is Tuesday and Q is Wednesday.", "R takes Monday."], "answer": "Mon R, Tue P, Wed Q" }
+    ],
+    "mistakes": ["Placing a flexible event first and creating dead ends."],
+    "recap": ["Most constrained first.", "Before/after → arrows on a timeline."]
+  },
+  "matrix-arrangements": {
+    "intro": "Matrix puzzles link two or three attributes per person (e.g. person–city–job).",
+    "concept": "Use a grid for each pair of attributes. Each ✓ forces ✗ in the rest of its row and column.",
+    "examples": [
+      { "q": "Three people (A, B, C) have three jobs (doctor, pilot, chef). A is not the pilot; the chef is B. What is A's job?", "steps": ["B is the chef.", "A is not the pilot, so A is the doctor."], "answer": "Doctor" }
+    ],
+    "mistakes": ["Not crossing out the rest of a row after placing a ✓."],
+    "recap": ["One ✓ per row and column.", "Propagate ✗ marks immediately."]
+  },
+  "advanced-blood-relations": {
+    "intro": "Coded relations (A + B means A is the father of B) and multi-generation trees.",
+    "concept": "Decode each symbol into a relation, draw each link, and mark gender only when it is fixed by a relation (father, sister).",
+    "examples": [
+      { "q": "A × B means A is the sister of B; A + B means A is the father of B. What does P + Q × R mean?", "steps": ["P is the father of Q.", "Q is the sister of R, so R is also P's child."], "answer": "P is the father of R" }
+    ],
+    "mistakes": ["Assuming R's gender — it is not given."],
+    "recap": ["Decode, draw, then answer.", "Genders only from explicit relations."]
+  },
+  "complex-direction-problems": {
+    "intro": "Multi-step direction problems with angles, shadows or several people.",
+    "concept": "Plot each move on coordinates (East = +x, North = +y). Shadows: in the morning the sun is in the East, so shadows fall to the West; in the evening shadows fall to the East.",
+    "examples": [
+      { "q": "In the morning, Ravi faces the sun. His shadow falls to his…", "steps": ["Morning sun is in the East; Ravi faces East.", "His shadow falls West, which is behind him."], "answer": "Back" }
+    ],
+    "mistakes": ["Forgetting that sunrise is in the East."],
+    "recap": ["Use coordinates for many steps.", "Morning shadow West, evening shadow East."]
+  },
+  "advanced-coding-decoding": {
+    "intro": "Advanced coding uses mixed rules, sentence codes or symbol substitution.",
+    "concept": "For sentence codes, compare two sentences: the common word gets the common code. For letter codes, check position shifts, reversal and opposite letters together.",
+    "examples": [
+      { "q": "'sky is blue' is 'ta na ro' and 'blue is deep' is 'na ro ki'. What is the code for 'sky'?", "steps": ["Common words: 'is' and 'blue' ↔ common codes 'na' and 'ro'.", "'sky' is left with 'ta'."], "answer": "ta" }
+    ],
+    "mistakes": ["Assuming the code order matches the word order."],
+    "recap": ["Compare sentences to isolate words.", "Code order is usually shuffled."]
+  },
+  "number-and-letter-patterns": {
+    "intro": "Pattern questions use grids or figures where numbers or letters follow a hidden rule.",
+    "concept": "Check rows, then columns, then diagonals. Typical rules: sum, product, difference, or position values of letters.",
+    "examples": [
+      { "q": "Row: 3, 4, 25; row: 5, 12, 169; row: 6, 8, ?", "steps": ["3² + 4² = 25; 5² + 12² = 169.", "6² + 8² = 100."], "answer": "100" }
+    ],
+    "mistakes": ["Checking only one row before applying a rule."],
+    "recap": ["Rows, columns, diagonals.", "Verify the rule on every complete row."]
+  },
+  "logical-deductions": {
+    "intro": "Deduction questions give rules (if–then statements) and ask what must be true.",
+    "concept": "'If A then B' means A guarantees B. Its contrapositive 'If not B then not A' is equally true. The converse 'If B then A' is not guaranteed.",
+    "formulas": ["Valid: A → B, A ⇒ B", "Valid: A → B, not B ⇒ not A", "Invalid: A → B, B ⇒ A"],
+    "examples": [
+      { "q": "If it rains, the match is cancelled. The match was not cancelled. What follows?", "steps": ["Contrapositive: not cancelled → it did not rain."], "answer": "It did not rain" }
+    ],
+    "mistakes": ["Reversing the condition (the converse fallacy)."],
+    "recap": ["Contrapositive is always valid.", "Converse and inverse are not."]
+  },
+  "advanced-syllogisms": {
+    "intro": "Syllogisms with 'only a few', 'possibility' conclusions and three or more statements.",
+    "concept": "A 'possibility' conclusion follows if at least one valid diagram makes it true. A definite conclusion must hold in all diagrams.",
+    "formulas": ["'Only a few A are B' = some A are B and some A are not B", "'All A being B is a possibility' follows unless a statement rules it out"],
+    "examples": [
+      { "q": "Some cats are dogs. No dog is a rat. Can 'All cats being rats' be a possibility?", "steps": ["Some cats are dogs, and those cats cannot be rats.", "So not all cats can be rats."], "answer": "No, it is not possible" }
+    ],
+    "mistakes": ["Treating a possibility as a definite conclusion, or the other way round."],
+    "recap": ["Definite: true in every diagram.", "Possible: true in at least one valid diagram."]
+  },
+  "data-sufficiency": {
+    "intro": "Advanced data sufficiency uses puzzles, rankings or relations in the statements.",
+    "concept": "Test each statement independently. If neither works alone, combine them. You only need a unique answer, not the answer itself.",
+    "examples": [
+      { "q": "Who is the tallest of A, B and C? (I) A is taller than B. (II) C is taller than A.", "steps": ["I alone leaves C unknown; II alone leaves B unknown.", "Together: C > A > B."], "answer": "Both statements together are needed" }
+    ],
+    "mistakes": ["Letting statement I influence how you judge statement II alone."],
+    "recap": ["Alone, alone, then together.", "Unique answer = sufficient."]
+  },
+  "constraint-based-puzzles": {
+    "intro": "Puzzles where choices must satisfy rules such as 'if X is chosen, Y must be chosen' or 'X and Z cannot both be chosen'.",
+    "concept": "Write each rule as a short symbol. Test each option against every rule and eliminate violations.",
+    "examples": [
+      { "q": "Choose 2 of P, Q, R, S. If P is chosen, Q must be chosen. R and S cannot both be chosen. Is {P, R} valid?", "steps": ["P is chosen but Q is not — rule 1 fails."], "answer": "No" }
+    ],
+    "mistakes": ["Checking only the first rule."],
+    "recap": ["Symbolise the rules.", "Eliminate options rule by rule."]
+  }
+}
