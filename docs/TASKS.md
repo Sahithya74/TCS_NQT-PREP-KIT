@@ -9,23 +9,23 @@
 - [x] Full syllabus content (7 subjects, ~150 topics)
 - [x] Content API: subjects, topics, lessons, lesson progress
 - [x] Database migrated and seeded; API smoke-tested end to end
-- [ ] Client scaffold (Vite, React, TS, Tailwind, Router, Zustand)
-- [ ] Design system (lavender/violet, light + dark), layout, sidebar + mobile bottom nav
-- [ ] Landing, auth pages, dashboard, subject cards, subject & topic pages
+- [x] Client scaffold (Vite, React, TS, Tailwind, Router, Zustand)
+- [x] Design system (lavender/violet, light + dark), layout, sidebar + mobile bottom nav
+- [x] Landing, auth pages, dashboard, subject cards, subject & topic pages
 
 ## Phase 2 – Lesson engine
-- [ ] Lesson schema (scene types: explain, formula, example, codeTrace, visual, checkpoint)
-- [ ] LessonPlayer + scene templates, TTS narration, captions, transcript, speed/volume
-- [ ] Percentages reference lesson end to end
+- [x] Lesson schema (scene types: explain, formula, example, codeTrace, visual, checkpoint)
+- [x] LessonPlayer + scene templates, TTS narration, captions, transcript, speed/volume
+- [x] Percentages reference lesson end to end
 
 ## Phase 3 – Content
 - [ ] ~13 more flagship micro-lessons
 - [ ] Short text notes for every topic
 
 ## Phase 4 – Practice & tests
-- [ ] Practice engine (MCQ, numeric, fill, match, output prediction) with explanations and retry
-- [ ] Topic / subject / sectional tests
-- [ ] Full mock (configurable template, timer, navigator, mark for review, auto-submit, results)
+- [x] Practice engine (MCQ, numeric, fill, match, output prediction) with explanations and retry
+- [x] Topic / subject / sectional tests
+- [x] Full mock (configurable template, timer, navigator, mark for review, auto-submit, results)
 
 ## Phase 5 – Revision
 - [ ] Flashcards
