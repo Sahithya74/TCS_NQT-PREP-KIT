@@ -1,0 +1,120 @@
+{
+  "subject": "reasoning-ability",
+  "topic": "blood-relations",
+  "title": "Blood relations: draw, don't guess",
+  "summary": "A simple family-tree notation turns confusing sentences into a picture you can read in seconds.",
+  "durationSec": 150,
+  "scenes": [
+    {
+      "type": "visual",
+      "heading": "The notation",
+      "visual": {
+        "kind": "tree",
+        "nodes": [
+          { "id": "h", "label": "Husband", "x": 140, "y": 50, "gender": "m" },
+          { "id": "w", "label": "Wife", "x": 260, "y": 50, "gender": "f" },
+          { "id": "s", "label": "Son", "x": 140, "y": 170, "gender": "m", "at": 2 },
+          { "id": "d", "label": "Daughter", "x": 260, "y": 170, "gender": "f", "at": 2 }
+        ],
+        "edges": [
+          { "from": "h", "to": "w", "type": "marriage", "at": 1 },
+          { "from": "h", "to": "s", "type": "child", "at": 2 },
+          { "from": "w", "to": "d", "type": "child", "at": 2 },
+          { "from": "s", "to": "d", "type": "sibling", "at": 3 }
+        ]
+      },
+      "points": [
+        { "text": "Square = male · Circle = female", "at": 0 },
+        { "text": "Double line = married", "at": 1 },
+        { "text": "Vertical line = parent → child", "at": 2 },
+        { "text": "Dashed line = siblings", "at": 3 }
+      ],
+      "narration": [
+        "Never solve blood relations in your head. Draw them. Use a square for a male and a circle for a female.",
+        "A double line joins a married couple.",
+        "Lines going down connect parents to their children.",
+        "And a dashed line joins brothers and sisters."
+      ]
+    },
+    {
+      "type": "visual",
+      "heading": "Example: “my grandfather's only son”",
+      "visual": {
+        "kind": "tree",
+        "nodes": [
+          { "id": "g", "label": "Grandfather", "x": 200, "y": 30, "gender": "m", "at": 1 },
+          { "id": "f", "label": "Father", "x": 200, "y": 110, "gender": "m", "at": 1 },
+          { "id": "r", "label": "Riya", "x": 140, "y": 190, "gender": "f" },
+          { "id": "m", "label": "Man", "x": 260, "y": 190, "gender": "m", "at": 2, "highlight": 3 }
+        ],
+        "edges": [
+          { "from": "g", "to": "f", "type": "child", "at": 1 },
+          { "from": "f", "to": "r", "type": "child", "at": 1 },
+          { "from": "f", "to": "m", "type": "child", "at": 2 },
+          { "from": "r", "to": "m", "type": "sibling", "at": 3 }
+        ]
+      },
+      "points": [{ "text": "Answer: the man is Riya's brother", "at": 3 }],
+      "narration": [
+        "Pointing to a man, Riya says: he is the son of my grandfather's only son. Start from Riya.",
+        "Riya's grandfather's only son must be Riya's father.",
+        "The man is a son of Riya's father.",
+        "So he shares a father with Riya. He is Riya's brother."
+      ]
+    },
+    {
+      "type": "visual",
+      "heading": "Example: a chain of relations",
+      "visual": {
+        "kind": "tree",
+        "nodes": [
+          { "id": "e", "label": "E", "x": 200, "y": 25, "gender": "f", "at": 3 },
+          { "id": "d", "label": "D", "x": 200, "y": 85, "gender": "m", "at": 2, "highlight": 4 },
+          { "id": "c", "label": "C", "x": 200, "y": 145, "gender": "f", "at": 1 },
+          { "id": "a", "label": "A", "x": 140, "y": 200, "gender": "f", "highlight": 4 },
+          { "id": "b", "label": "B", "x": 260, "y": 200, "gender": "u" }
+        ],
+        "edges": [
+          { "from": "a", "to": "b", "type": "sibling" },
+          { "from": "c", "to": "a", "type": "child", "at": 1 },
+          { "from": "c", "to": "b", "type": "child", "at": 1 },
+          { "from": "d", "to": "c", "type": "child", "at": 2 },
+          { "from": "e", "to": "d", "type": "child", "at": 3 }
+        ]
+      },
+      "points": [{ "text": "A is D's granddaughter", "at": 4 }],
+      "narration": [
+        "A is B's sister. We don't know B's gender, so B gets a neutral circle.",
+        "C is B's mother, so C is A's mother too.",
+        "D is C's father.",
+        "E is D's mother. E is extra information. You don't need it to answer.",
+        "The question asks how A is related to D. D is the father of A's mother, so A is D's granddaughter."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "question": "Pointing to a woman, Arun says, “Her mother is the only daughter of my mother.” How is the woman related to Arun?",
+      "options": ["Sister", "Daughter", "Niece", "Cousin"],
+      "answer": 2,
+      "explanation": "The only daughter of Arun's mother is Arun's sister. The woman is his sister's daughter, so she is his niece.",
+      "narration": [
+        "Now you try. Pointing to a woman, Arun says: her mother is the only daughter of my mother. How is she related to Arun?"
+      ]
+    },
+    {
+      "type": "explain",
+      "heading": "Recap",
+      "mood": "happy",
+      "points": [
+        { "text": "Always draw. Square = male, circle = female", "at": 0 },
+        { "text": "Start from the speaker and work outwards", "at": 1 },
+        { "text": "Don't assume gender from a name", "at": 2 }
+      ],
+      "narration": [
+        "Recap. Always draw the tree using squares and circles.",
+        "Start from the person speaking and decode one relation at a time.",
+        "And never assume someone's gender unless the question tells you."
+      ]
+    }
+  ]
+}

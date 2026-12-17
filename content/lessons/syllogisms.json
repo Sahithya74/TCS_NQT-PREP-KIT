@@ -1,0 +1,111 @@
+{
+  "subject": "reasoning-ability",
+  "topic": "syllogisms",
+  "title": "Syllogisms with circles",
+  "summary": "Turn each statement into a Venn diagram and check whether a conclusion is forced in every possible picture.",
+  "durationSec": 150,
+  "scenes": [
+    {
+      "type": "visual",
+      "heading": "“All A are B”",
+      "visual": {
+        "kind": "circles",
+        "circles": [
+          { "label": "Animals", "cx": 200, "cy": 125, "r": 100, "tone": "accent" },
+          { "label": "Cats", "cx": 200, "cy": 155, "r": 50, "tone": "primary", "at": 1 }
+        ],
+        "note": "All cats are animals"
+      },
+      "points": [
+        { "text": "Treat each statement as true, even if it sounds odd", "at": 0 },
+        { "text": "All A are B → A sits inside B", "at": 1 }
+      ],
+      "narration": [
+        "In syllogisms, treat every statement as true, even if it sounds strange in real life.",
+        "All cats are animals means the cats circle sits completely inside the animals circle."
+      ]
+    },
+    {
+      "type": "visual",
+      "heading": "“Some A are B”",
+      "visual": {
+        "kind": "circles",
+        "circles": [
+          { "label": "Pens", "cx": 150, "cy": 120, "r": 85, "tone": "accent" },
+          { "label": "Blue things", "cx": 250, "cy": 120, "r": 85, "tone": "primary" }
+        ],
+        "note": "Some pens are blue"
+      },
+      "points": [
+        { "text": "Some A are B → the circles overlap", "at": 0 },
+        { "text": "“Some” means at least one. It could even be all", "at": 1 }
+      ],
+      "narration": [
+        "Some pens are blue means the two circles overlap. At least one pen is in the blue area.",
+        "Careful: some means at least one. It doesn't say that some pens are not blue."
+      ]
+    },
+    {
+      "type": "visual",
+      "heading": "“No A are B”",
+      "visual": {
+        "kind": "circles",
+        "circles": [
+          { "label": "Fish", "cx": 110, "cy": 120, "r": 75, "tone": "accent" },
+          { "label": "Birds", "cx": 290, "cy": 120, "r": 75, "tone": "primary" }
+        ],
+        "note": "No fish are birds"
+      },
+      "points": [{ "text": "No A are B → the circles don't touch", "at": 0 }],
+      "narration": [
+        "No fish are birds means the circles are completely separate. They share nothing."
+      ]
+    },
+    {
+      "type": "visual",
+      "heading": "Checking a conclusion",
+      "visual": {
+        "kind": "circles",
+        "circles": [
+          { "label": "Animals", "cx": 200, "cy": 120, "r": 105, "tone": "accent", "at": 1 },
+          { "label": "Pets", "cx": 200, "cy": 140, "r": 70, "tone": "primary" },
+          { "label": "Dogs", "cx": 200, "cy": 165, "r": 35, "tone": "success" }
+        ]
+      },
+      "points": [
+        { "text": "All dogs are pets. All pets are animals.", "at": 0 },
+        { "text": "Conclusion: All dogs are animals ✓ follows", "at": 2 }
+      ],
+      "narration": [
+        "Statements: all dogs are pets. Dogs go inside pets.",
+        "All pets are animals. Pets, with dogs inside, go inside animals.",
+        "Conclusion: all dogs are animals. The dogs circle can't escape the animals circle, so this conclusion definitely follows."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "question": "All roses are flowers. Some flowers are red. Does “Some roses are red” definitely follow?",
+      "options": ["Yes, it definitely follows", "No, it doesn't necessarily follow"],
+      "answer": 1,
+      "explanation": "The red flowers could be outside the roses circle. A conclusion follows only if it's true in every possible diagram.",
+      "narration": [
+        "Try this. All roses are flowers. Some flowers are red. Does it follow that some roses are red?"
+      ]
+    },
+    {
+      "type": "explain",
+      "heading": "Recap",
+      "mood": "happy",
+      "points": [
+        { "text": "All → inside · Some → overlap · No → apart", "at": 0 },
+        { "text": "A conclusion follows only if it's true in EVERY diagram", "at": 1 },
+        { "text": "Try to draw a picture that breaks it", "at": 2 }
+      ],
+      "narration": [
+        "Recap. All means inside, some means overlap, and no means apart.",
+        "A conclusion follows only if it's true in every diagram you could draw.",
+        "So always try to draw one picture that breaks the conclusion. If you can, it doesn't follow."
+      ]
+    }
+  ]
+}

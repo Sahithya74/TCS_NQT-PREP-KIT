@@ -1,0 +1,109 @@
+{
+  "subject": "reasoning-ability",
+  "topic": "number-series",
+  "title": "Cracking number series",
+  "summary": "A four-step checklist: differences, ratios, squares and cubes, then alternating series.",
+  "durationSec": 150,
+  "scenes": [
+    {
+      "type": "visual",
+      "heading": "Step 1: check the differences",
+      "visual": {
+        "kind": "sequence",
+        "items": [2, 6, 12, 20, 30, 42],
+        "diffs": [
+          { "text": "+4", "at": 1 }, { "text": "+6", "at": 1 }, { "text": "+8", "at": 1 }, { "text": "+10", "at": 1 }, { "text": "+12", "at": 2 }
+        ],
+        "revealLastAt": 2
+      },
+      "points": [{ "text": "Differences grow by 2 each time", "at": 1 }],
+      "narration": [
+        "Every number series hides a rule. Always start by writing the differences between neighbours.",
+        "Here they are 4, 6, 8 and 10. The differences themselves go up by 2.",
+        "So the next difference is 12, and 30 plus 12 gives 42."
+      ]
+    },
+    {
+      "type": "visual",
+      "heading": "Step 2: try a ratio",
+      "visual": {
+        "kind": "sequence",
+        "items": [3, 6, 12, 24, 48, 96],
+        "diffs": [
+          { "text": "×2", "at": 1 }, { "text": "×2", "at": 1 }, { "text": "×2", "at": 1 }, { "text": "×2", "at": 1 }, { "text": "×2", "at": 2 }
+        ],
+        "revealLastAt": 2
+      },
+      "points": [{ "text": "Numbers growing fast? Divide instead of subtract", "at": 1 }],
+      "narration": [
+        "If the numbers grow very quickly, differences won't help much. Try dividing each term by the one before.",
+        "3, 6, 12, 24, 48. Each term is double the last.",
+        "So the next term is 48 times 2, which is 96."
+      ]
+    },
+    {
+      "type": "visual",
+      "heading": "Step 3: look for squares and cubes",
+      "visual": {
+        "kind": "sequence",
+        "items": [2, 5, 10, 17, 26, 37],
+        "diffs": [
+          { "text": "+3", "at": 1 }, { "text": "+5", "at": 1 }, { "text": "+7", "at": 1 }, { "text": "+9", "at": 1 }, { "text": "+11", "at": 2 }
+        ],
+        "revealLastAt": 2
+      },
+      "points": [
+        { "text": "Know squares to 30 and cubes to 15", "at": 0 },
+        { "text": "Odd-number differences → squares nearby: n² + 1", "at": 1 }
+      ],
+      "narration": [
+        "Some series are built on squares or cubes. Learn squares up to 30 and cubes up to 15.",
+        "2, 5, 10, 17, 26. The differences are odd numbers, a sign of squares. Each term is a square plus 1: 1 plus 1, 4 plus 1, 9 plus 1, and so on.",
+        "The next is 6 squared plus 1, which is 37."
+      ]
+    },
+    {
+      "type": "visual",
+      "heading": "Step 4: two series in one",
+      "visual": {
+        "kind": "sequence",
+        "items": [1, 10, 3, 20, 5, 30, 7, 40],
+        "revealLastAt": 2
+      },
+      "points": [
+        { "text": "Odd positions: 1, 3, 5, 7", "at": 1 },
+        { "text": "Even positions: 10, 20, 30, 40", "at": 1 }
+      ],
+      "narration": [
+        "If nothing fits, the series may be two series woven together.",
+        "Read every other number. The odd positions go 1, 3, 5, 7. The even positions go 10, 20, 30.",
+        "The missing term is in an even position, so it's 40."
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "question": "Find the next number: 5, 11, 23, 47, ?",
+      "options": ["94", "95", "96", "71"],
+      "answer": 1,
+      "explanation": "Each term is (previous × 2) + 1: 5→11→23→47→95.",
+      "narration": [
+        "Your turn. 5, 11, 23, 47. What comes next? Hint: these grow fast, so try the ratio."
+      ]
+    },
+    {
+      "type": "explain",
+      "heading": "Recap: the checklist",
+      "mood": "happy",
+      "points": [
+        { "text": "1. Differences (and differences of differences)", "at": 0 },
+        { "text": "2. Ratios when numbers grow fast", "at": 0 },
+        { "text": "3. Squares, cubes, ±1 nearby", "at": 1 },
+        { "text": "4. Alternating series", "at": 1 }
+      ],
+      "narration": [
+        "Here's your checklist. First differences, then ratios.",
+        "Then squares and cubes, then alternating series. Work through it in order and most series crack within a minute."
+      ]
+    }
+  ]
+}
