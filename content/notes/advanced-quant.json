@@ -1,0 +1,200 @@
+{
+  "advanced-number-system": {
+    "intro": "Advanced number questions focus on remainders of large powers, factors and divisibility.",
+    "concept": "Find a small power that leaves remainder 1 (or another easy value), then reduce the big power using it.",
+    "formulas": ["Number of factors of p^a × q^b × … = (a + 1)(b + 1)…", "Fermat: if p is prime and a is not a multiple of p, a^(p−1) leaves remainder 1 when divided by p"],
+    "examples": [
+      { "q": "Find the remainder when 2^100 is divided by 7.", "steps": ["2³ = 8 leaves remainder 1 when divided by 7.", "100 = 3 × 33 + 1, so 2^100 = (2³)^33 × 2.", "Remainder = 1^33 × 2."], "answer": "2" }
+    ],
+    "mistakes": ["Multiplying out large powers instead of reducing them."],
+    "recap": ["Look for a power that gives remainder 1.", "Factor count from prime powers.", "Remainders can be multiplied and reduced step by step."]
+  },
+  "advanced-percentages": {
+    "intro": "Advanced percentage questions combine several changes: price and consumption, population growth, or successive changes.",
+    "concept": "Expenditure = price × consumption. To keep expenditure fixed when the price rises by r%, consumption must fall by r ÷ (100 + r) × 100 %.",
+    "formulas": ["Keep spending fixed after an r% price rise: reduce consumption by r/(100 + r) × 100 %", "Population after n years at r%: P(1 + r/100)ⁿ"],
+    "examples": [
+      { "q": "The price of sugar rises 25%. By what percent must a family cut consumption to keep spending the same?", "steps": ["25 ÷ 125 × 100."], "answer": "20%" }
+    ],
+    "mistakes": ["Answering 25% — the base changes after the rise."],
+    "recap": ["Product stays fixed → use r/(100 + r).", "Chain successive changes with multipliers."]
+  },
+  "advanced-profit-and-loss": {
+    "intro": "Advanced profit questions include false weights, successive discounts and mixed transactions.",
+    "concept": "With a false weight, the shopkeeper's gain comes from giving less than he charges for.",
+    "formulas": ["False weight gain % = error ÷ (true weight − error) × 100", "Successive discounts a% and b% = a + b − ab/100 overall"],
+    "examples": [
+      { "q": "A shopkeeper sells at cost price but uses a 900 g weight for 1 kg. Find his gain.", "steps": ["He gives 900 g and charges for 1000 g.", "Gain = 100 ÷ 900 × 100."], "answer": "11.11% (11 1⁄9 %)" }
+    ],
+    "mistakes": ["Dividing the error by 1000 instead of 900."],
+    "recap": ["Gain on what is actually given.", "Combine discounts with a + b − ab/100."]
+  },
+  "ratio-and-proportion": {
+    "intro": "Advanced ratio questions use mean and third proportionals and direct or inverse variation.",
+    "concept": "If a, b, c are in continued proportion then b² = ac, so b is the mean proportional. Inverse variation means the product stays constant.",
+    "formulas": ["Mean proportional of a and c = √(ac)", "Third proportional to a and b = b² ÷ a", "Direct variation: x/y constant; inverse: xy constant"],
+    "examples": [
+      { "q": "Find the mean proportional of 4 and 9.", "steps": ["√(4 × 9) = √36."], "answer": "6" }
+    ],
+    "mistakes": ["Mixing up mean proportional and third proportional."],
+    "recap": ["b² = ac for continued proportion.", "Inverse variation: product is constant."]
+  },
+  "advanced-time-and-work": {
+    "intro": "Advanced work problems include partial work, people joining or leaving, and wages shared by work done.",
+    "concept": "Find each person's rate. When someone leaves, compute work done so far, then finish the remainder at the new rate. Wages are shared in the ratio of work done.",
+    "formulas": ["B alone = 1 ÷ (1/(A + B) − 1/A)", "Wages ∝ work done = rate × days worked"],
+    "examples": [
+      { "q": "A and B together finish a job in 10 days; A alone takes 15 days. How long would B alone take?", "steps": ["B's rate = 1/10 − 1/15 = (3 − 2)/30 = 1/30."], "answer": "30 days" }
+    ],
+    "mistakes": ["Subtracting days instead of rates."],
+    "recap": ["Work with rates.", "Handle each phase of the job separately."]
+  },
+  "pipes-and-cisterns": {
+    "intro": "Advanced cistern questions often include a leak that slows the filling.",
+    "concept": "A leak is an emptying pipe. Compare the time without and with the leak to find the leak's rate.",
+    "formulas": ["Leak rate = 1/(time without leak) − 1/(time with leak)"],
+    "examples": [
+      { "q": "A pipe fills a tank in 6 hours, but because of a leak it takes 8 hours. How long would the leak take to empty a full tank?", "steps": ["Leak rate = 1/6 − 1/8 = (4 − 3)/24 = 1/24."], "answer": "24 hours" }
+    ],
+    "mistakes": ["Adding the leak's rate instead of subtracting it."],
+    "recap": ["Leaks are negative rates.", "Difference of rates gives the leak."]
+  },
+  "advanced-speed-and-distance": {
+    "intro": "Advanced speed questions cover races, circular tracks and relative motion.",
+    "concept": "In a race, when the winner finishes, compare the distances both covered in the same time — that gives the speed ratio.",
+    "formulas": ["A beats B by x m in a d m race: speed A : B = d : (d − x)", "Circular track, opposite directions: first meeting time = length ÷ (sum of speeds)"],
+    "examples": [
+      { "q": "In a 100 m race A beats B by 20 m. Find the ratio of their speeds.", "steps": ["When A runs 100 m, B runs 80 m.", "Ratio = 100 : 80."], "answer": "5 : 4" }
+    ],
+    "mistakes": ["Using time ratios as speed ratios — they are inverses."],
+    "recap": ["Same time → distance ratio = speed ratio.", "Same distance → time ratio is the inverse."]
+  },
+  "mixtures-and-alligation": {
+    "intro": "Advanced mixture questions include repeated removal and replacement.",
+    "concept": "Each time x litres of mixture are replaced with water, the amount of the original liquid is multiplied by (1 − x/total).",
+    "formulas": ["Remaining = initial × (1 − x/total)ⁿ after n replacements"],
+    "examples": [
+      { "q": "From 40 L of milk, 4 L is removed and replaced with water. This is done twice. How much milk remains?", "steps": ["Each step keeps 36/40 = 0.9 of the milk.", "40 × 0.9 × 0.9 = 40 × 0.81."], "answer": "32.4 L" }
+    ],
+    "mistakes": ["Subtracting 4 L of milk each time — the second removal takes out a mixture, not pure milk."],
+    "recap": ["Use the multiplier (1 − x/total).", "Raise it to the number of replacements."]
+  },
+  "simple-and-compound-interest": {
+    "intro": "Questions compare simple and compound interest or work backwards from the difference.",
+    "concept": "Compound interest earns interest on interest, so CI exceeds SI from the second year onwards.",
+    "formulas": ["2 years: CI − SI = P(r/100)²", "3 years: CI − SI = P r² (300 + r) ÷ 100³"],
+    "examples": [
+      { "q": "Find CI − SI on ₹8000 at 5% for 3 years.", "steps": ["8000 × 25 × 305 ÷ 1,000,000.", "= 8000 × 7625 ÷ 1,000,000."], "answer": "₹61" }
+    ],
+    "mistakes": ["Using the 2-year shortcut for 3 years."],
+    "recap": ["Learn both difference formulas.", "Verify with A = P(1 + r/100)ⁿ when in doubt."]
+  },
+  "algebra": {
+    "intro": "Algebra questions use identities to find values without solving for each variable.",
+    "concept": "Express what is asked in terms of what is given, using identities.",
+    "formulas": ["a² + b² = (a + b)² − 2ab", "a³ + b³ = (a + b)³ − 3ab(a + b)", "a² − b² = (a + b)(a − b)", "If x + 1/x = k, then x² + 1/x² = k² − 2"],
+    "examples": [
+      { "q": "If a + b = 5 and ab = 6, find a² + b².", "steps": ["(a + b)² − 2ab = 25 − 12."], "answer": "13" }
+    ],
+    "mistakes": ["Solving for a and b separately when an identity is faster."],
+    "recap": ["Rewrite the target using known sums and products.", "Memorise the core identities."]
+  },
+  "linear-equations": {
+    "intro": "Linear equation questions turn word problems into one or two simple equations.",
+    "concept": "For two unknowns you need two independent equations. Solve by elimination or substitution.",
+    "examples": [
+      { "q": "x + y = 10 and x − y = 4. Find x and y.", "steps": ["Add the equations: 2x = 14, so x = 7.", "y = 10 − 7."], "answer": "x = 7, y = 3" }
+    ],
+    "mistakes": ["Sign errors when moving terms across the equals sign."],
+    "recap": ["One equation per unknown.", "Check the answer in both equations."]
+  },
+  "quadratic-equations": {
+    "intro": "A quadratic equation has the form ax² + bx + c = 0 and up to two real roots.",
+    "concept": "Factorise when possible; otherwise use the formula. The discriminant b² − 4ac tells you the nature of the roots.",
+    "formulas": ["x = (−b ± √(b² − 4ac)) ÷ 2a", "Sum of roots = −b/a, product = c/a", "D > 0: two real roots; D = 0: equal roots; D < 0: no real roots"],
+    "examples": [
+      { "q": "Solve x² − 5x + 6 = 0.", "steps": ["Find two numbers with product 6 and sum −5: −2 and −3.", "(x − 2)(x − 3) = 0."], "answer": "x = 2 or x = 3" }
+    ],
+    "mistakes": ["Sign errors: the sum of roots is −b/a, not b/a."],
+    "recap": ["Try factorising first.", "Use sum and product to check roots."]
+  },
+  "inequalities": {
+    "intro": "Inequality questions compare expressions or find the range of a variable.",
+    "concept": "Solve like equations, but reverse the inequality sign when multiplying or dividing by a negative number.",
+    "examples": [
+      { "q": "Solve −2x > 6.", "steps": ["Divide both sides by −2 and reverse the sign."], "answer": "x < −3" }
+    ],
+    "mistakes": ["Forgetting to flip the sign for a negative multiplier."],
+    "recap": ["Negative multiplier → flip the sign.", "Check boundary values on a number line."]
+  },
+  "geometry": {
+    "intro": "Advanced geometry uses circle theorems, tangents and similar triangles.",
+    "concept": "Similar triangles have side ratios k : 1 and area ratios k² : 1. A tangent is perpendicular to the radius at the point of contact.",
+    "formulas": ["Area ratio of similar figures = (side ratio)²", "Tangents from an external point are equal in length", "Angle at the centre = 2 × angle at the circumference on the same arc"],
+    "examples": [
+      { "q": "Two similar triangles have corresponding sides in the ratio 2 : 3. Find the ratio of their areas.", "steps": ["Square the side ratio."], "answer": "4 : 9" }
+    ],
+    "mistakes": ["Using the side ratio directly for areas."],
+    "recap": ["Areas scale with k², volumes with k³.", "Radius ⟂ tangent."]
+  },
+  "mensuration": {
+    "intro": "Advanced mensuration includes combined solids and percentage changes in dimensions.",
+    "concept": "When every length scales by k, area scales by k² and volume by k³.",
+    "formulas": ["Frustum volume = ⅓πh(R² + r² + Rr)", "% change in volume when all lengths grow by r% = (1 + r/100)³ − 1"],
+    "examples": [
+      { "q": "The radius of a sphere increases by 10%. By what percent does its volume increase?", "steps": ["Volume ∝ r³, so the factor is 1.1³ = 1.331."], "answer": "33.1%" }
+    ],
+    "mistakes": ["Assuming volume grows by the same percentage as the radius."],
+    "recap": ["Length × k → area × k², volume × k³.", "Break combined solids into known shapes."]
+  },
+  "permutations-and-combinations": {
+    "intro": "Advanced counting adds restrictions: items together, items apart, or fixed positions.",
+    "concept": "For 'together', tie the items into one block and multiply by their internal arrangements. For 'never together', subtract the 'together' count from the total.",
+    "formulas": ["Together: (n − k + 1)! × k!", "Never together = total − together"],
+    "examples": [
+      { "q": "In how many ways can 5 people sit in a row if two particular people must sit together?", "steps": ["Treat the pair as one unit: 4 units → 4! = 24.", "The pair can swap: × 2!."], "answer": "48" }
+    ],
+    "mistakes": ["Forgetting the internal arrangements of the block."],
+    "recap": ["Block method for 'together'.", "Complement for 'not together'."]
+  },
+  "probability": {
+    "intro": "Advanced probability uses complements, conditional probability and multiple draws.",
+    "concept": "'At least one' is usually easiest as 1 − P(none). Without replacement, the total decreases after each draw.",
+    "formulas": ["P(at least one) = 1 − P(none)", "P(A | B) = P(A and B) ÷ P(B)"],
+    "examples": [
+      { "q": "A fair coin is tossed 3 times. What is the probability of at least one head?", "steps": ["P(no heads) = (1/2)³ = 1/8.", "1 − 1/8."], "answer": "7/8" }
+    ],
+    "mistakes": ["Listing cases for 'at least one' and missing some."],
+    "recap": ["Use the complement.", "Adjust totals when drawing without replacement."]
+  },
+  "advanced-data-interpretation": {
+    "intro": "Advanced DI combines two or more charts and asks multi-step questions.",
+    "concept": "Link the charts through a common quantity (e.g. total sales and percentage share). Approximate early when options allow.",
+    "formulas": ["Value from a pie chart = total × share% ÷ 100", "Average annual growth (compound) over n years = (final/initial)^(1/n) − 1"],
+    "examples": [
+      { "q": "Revenue grew from 100 to 121 over two years at a constant rate. What is the yearly growth rate?", "steps": ["121/100 = 1.21 = 1.1²."], "answer": "10% per year" }
+    ],
+    "mistakes": ["Dividing total growth by the number of years for compound growth."],
+    "recap": ["Find the link between charts.", "Approximate, then check close options."]
+  },
+  "caselet-di": {
+    "intro": "Caselets present data as a paragraph instead of a chart.",
+    "concept": "Convert the paragraph into a table or Venn diagram first. Then answer questions from the table.",
+    "formulas": ["Two sets: neither = total − (A + B − both)"],
+    "examples": [
+      { "q": "Of 60 students, 35 like tea, 30 like coffee and 10 like both. How many like neither?", "steps": ["At least one = 35 + 30 − 10 = 55.", "Neither = 60 − 55."], "answer": "5" }
+    ],
+    "mistakes": ["Answering from memory of the paragraph instead of building a table."],
+    "recap": ["Paragraph → table.", "Use Venn diagrams for overlaps."]
+  },
+  "statistics": {
+    "intro": "Advanced statistics covers spread: range, variance and standard deviation.",
+    "concept": "Adding a constant to every value shifts the mean but does not change the spread. Multiplying every value by k multiplies the mean and the SD by k.",
+    "formulas": ["Variance = mean of squares − square of mean", "SD = √variance"],
+    "examples": [
+      { "q": "Every value in a data set is increased by 5. What happens to the mean and the standard deviation?", "steps": ["The mean shifts by 5.", "The gaps between values don't change, so the SD stays the same."], "answer": "Mean +5, SD unchanged" }
+    ],
+    "mistakes": ["Adding the constant to the SD as well."],
+    "recap": ["Shift changes the centre only.", "Scaling changes both centre and spread."]
+  }
+}
